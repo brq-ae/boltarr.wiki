@@ -7,6 +7,20 @@
 - [[First Scan]]
 - [[Configuration]]
 
+**Features**
+- [[Scanning]]
+- [[Scheduled Scans]]
+- [[Hosts]]
+- [[Services and Monitoring]]
+- [[Change Tracking and Alerts]]
+- [[Topology and VLANs]]
+- [[SSH Keys]]
+
+**Integrations**
+- [[Notifications]]
+- [[Public Status Page]]
+- [[AI Assistant]]
+
 **Help**
 - [[Troubleshooting]]
 
