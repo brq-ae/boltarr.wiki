@@ -1,5 +1,10 @@
 # Scanning
 
+![Boltarr scan history](https://github.com/user-attachments/assets/1054db17-8d73-4c23-97e5-d43ae6f02c75)
+
+*Scan history — completed runs alongside skipped ones, each with the reason it was skipped.*
+
+
 The **Scans** tab has four sub-tabs: **Run · Schedules · History · Changes**.
 
 ## Run — the nmap builder

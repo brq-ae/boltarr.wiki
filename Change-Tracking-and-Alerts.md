@@ -1,5 +1,10 @@
 # Change Tracking & Alerts
 
+![Boltarr change feed](https://github.com/user-attachments/assets/82380e08-14a3-4521-a965-10a250699a29)
+
+*The change feed — new hosts, opened/closed ports, MAC and hostname changes, and up/down transitions.*
+
+
 Boltarr diffs every scan against the last known state, records what changed, and can notify you. Two stages: **record** → **alert**.
 
 > Everything is always recorded to the Changes feed; **alerts are the subset that push to ntfy**.

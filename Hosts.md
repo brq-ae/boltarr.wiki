@@ -1,5 +1,10 @@
 # Hosts & Devices
 
+![Boltarr Hosts table](https://github.com/user-attachments/assets/ee027a76-4c23-4b8a-a8c9-e7a52219f4b0)
+
+*Every discovered host with type, MAC/vendor, OS guess, open ports, last seen, a liveness dot and a static/dynamic badge.*
+
+
 The **Hosts** tab is a sortable, filterable table of every discovered or manually-added device — IP, hostname, MAC, vendor, type, open ports, last seen, plus a **liveness dot** (green online / red offline / grey unknown) and a **static/dynamic** badge.
 
 Filter by text or by classification; click any column header to sort. Click a row to open the **detail panel** at the bottom (info, ports, services, changes, uptime, SSH).

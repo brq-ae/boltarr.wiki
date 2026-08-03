@@ -1,5 +1,10 @@
 # Configuration
 
+![Boltarr settings](https://github.com/user-attachments/assets/106e52e6-70f8-4beb-8344-3dadedfcbe49)
+
+*Settings, grouped into collapsible sections you expand one at a time.*
+
+
 Almost everything is configured from **⚙ Settings** in the UI. Under the hood it's stored in **`data/config.yaml`**. For Docker, environment variables can override the file (handy for AI setup).
 
 - **Database + settings:** `data/boltarr.db` and `data/config.yaml` (keep the `./data` volume).

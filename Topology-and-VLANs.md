@@ -2,6 +2,10 @@
 
 ## Topology graph
 
+![Boltarr topology graph](https://github.com/user-attachments/assets/3160b436-bf27-490f-8357-4627a36f12c7)
+
+*Solid links are wired (with negotiated speeds), dashed are Wi-Fi, and dotted links are containers pinned to their host.*
+
 The **Topology** tab is an interactive graph of your network (Cytoscape).
 
 - **Drag** nodes to arrange them — the layout is saved.

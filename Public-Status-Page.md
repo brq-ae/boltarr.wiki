@@ -1,5 +1,10 @@
 # Public Status Page
 
+![Boltarr public status page](https://github.com/user-attachments/assets/de5f4f5a-3a1a-4767-b672-d9cbd43aa170)
+
+*The sanitized public page — public names, up/down, uptime and last-hour tick bars. No IPs, ports, or internal detail.*
+
+
 Boltarr can feed a **separate, public status page** — showing your users what's up — **without exposing Boltarr itself** (which holds your network map and SSH keys).
 
 Boltarr only ever pushes a **sanitized** summary — public name, up/down, uptime, ticks — **never IPs, ports, or internal detail** — one-way, over your LAN, to a small separate status app.

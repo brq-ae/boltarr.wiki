@@ -1,5 +1,10 @@
 # Services & Monitoring
 
+![Boltarr Services list with detail panel](https://github.com/user-attachments/assets/bd917b32-de46-41e8-ba4a-6379ac138ae5)
+
+*Monitored services with live status; the detail panel shows uptime (24h / 7d / 30d) and recent outages.*
+
+
 Track the services each host runs, watch them (and the hosts themselves) go up and down, and see uptime history.
 
 ## Services registry

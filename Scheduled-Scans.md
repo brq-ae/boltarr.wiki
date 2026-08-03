@@ -1,5 +1,10 @@
 # Scheduled Scans
 
+![Boltarr scan schedules](https://github.com/user-attachments/assets/7fb34011-4b63-40d1-bb96-8dc161601153)
+
+*Each schedule shows its target, profile, timing window, last run and a next-run countdown.*
+
+
 **Scans → Schedules** runs scans for you automatically. Findings flow straight into **[[Change Tracking and Alerts]]**, so a schedule keeps your map current and pings you when something changes.
 
 Create as many schedules as you like — e.g. a light hourly sweep plus a heavy nightly deep scan.
