@@ -20,9 +20,11 @@ Turn on **monitoring** for a service (its detail panel) and Boltarr probes it on
 - **URL present** → HTTP(S) GET; any response = up. Connect error/timeout = down.
 - **Host + port** → a TCP connection test.
 
+The **probe interval** is configurable in **Settings → 📱 Notifications** — *"Probe each service every N seconds"* (**15–600s, default 60**). A longer interval is lighter but slower to notice an outage (detection is accurate to about ±the interval, and a blip shorter than it can be missed); the down-alert grace can't fire faster than one probe. This interval also sets the width of one tick on the status page's **1-hour** bar (one tick per probe).
+
 Results:
-- A live **up/down dot** in the services table (flips on the first failed check).
-- **Uptime %** for the last **24h / 7d / 30d** + a list of recent **outages**, in the detail panel. History is kept ~31 days and pruned automatically.
+- A live **up/down dot** in the services table (flips on the first failed check). The monitor's verdict can also drive the service's shown status (running/stopped).
+- **Uptime %** for the last **24h / 7d / 30d** + a list of recent **outages**, in the detail panel. History is kept ~31 days and pruned automatically. You can **reset** a service's uptime baseline from its detail panel to start its history fresh.
 - **Alerts** (via **[[Notifications]]**): a **down** alert fires once a service has been continuously down past the grace period (`alert after service down for`), and a **recovery** alert when it comes back. Quiet hours are respected.
 
 ## Host up/down & uptime (liveness)

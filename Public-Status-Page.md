@@ -29,7 +29,7 @@ The status app is a tiny container in the repo under [`statuspage/`](https://git
 
 **3. Configure the push** in **Settings → 🌐 Public status page:** Enabled, the status app **URL** (e.g. `http://status-host:12102`), and the shared **Token** (same value as the app's `.env`). **Push now** to verify.
 
-Boltarr pushes on any status change plus a ~60s heartbeat.
+Boltarr pushes on any status change plus a heartbeat at least every ~60s — so the page stays fresh even if you lengthen the [probe interval](Services-and-Monitoring#uptime-monitor); only *detection* slows, not the page.
 
 ## The page
 
@@ -39,6 +39,26 @@ Up to three sections, each shown only if it has something public:
 - **Hosts** — public hosts (server, NAS, etc.).
 - **Networking** — public hosts whose device type is router / gateway / switch / unmanaged-switch / firewall / AP.
 
-Each entry shows an up/down dot, 24-hour uptime %, and a last-hour tick bar. A banner reads "All systems operational" or "Some systems are down".
+Each entry shows an up/down dot, an **uptime %**, and a **tick bar** — both the window and the bar period are configurable (see *Display* below). A top banner reads "All systems operational" or "Some systems are down". Below the sections, a **Past incidents** timeline lists each outage with when it went down, when it recovered, and how long (e.g. `down 02:14 → back 03:26 · 1h 12m`).
 
 > **Router/AP/switch showing under "Hosts" instead of "Networking"?** Set the host's **device type** correctly (Edit Host), then push again. See **[[Troubleshooting]]**.
+
+## Admin panel
+
+The status page has its own **admin panel** — log in from the page itself (set `STATUS_ADMIN_PASSWORD` in the status app's `.env`). It's cookie-session + CSRF protected and rate-limits logins, so it's safe to expose. Logging in reveals a settings panel:
+
+- **Visibility (gating)** — mark each section (**Services / Hosts / Networking**) **Public** or **Private**. A private section is still received but shown **only to a logged-in admin** — so you can check private things from anywhere by logging in, while the public sees only what you choose. Gating is per *section*, not per item.
+
+- **Display** — pick the **uptime %** window and the **history bar period** independently, each one of **1 hour / 24 hours / 7 days / 30 days**. The 1-hour bar shows **one tick per probe** (per-minute at the default interval).
+
+- **Branding** — set the page's **name, tagline, footer, logo**, and the full **colour palette** (accent, background, surface, up/down/maintenance/unknown, optional gradient stripe). A legend explains the dot colours. Everything is stored on the status app; the repo ships neutral defaults.
+
+- **Announcements** — post a banner (**info / maintenance / critical**) with an optional start/end time. Shows at the top of the page.
+
+- **Maintenance calendar** — schedule **planned, announced** maintenance: one-off or recurring (**daily / weekly / monthly-by-date / monthly-Nth-weekday**) with a start/end time. Visitors see an upcoming list, a month calendar, and an "in progress" banner while a window is live.
+
+- **Automated maintenance** — recurring **expected** downtime you *don't* want to announce (e.g. a nightly backup). Choose the **services/hosts it covers** and the days + time window. While a covered item dips *inside* its window, its **incident, tick square, and live dot turn amber "Scheduled maintenance"** instead of red — the downtime still **counts toward uptime**; only the *cause* is relabelled. If it runs **past** the window, the overrun stays red (so a genuinely long night still stands out). Never appears on the public calendar.
+
+- **Past incidents** — the timeline under the sections. **Clear past incidents** hides everything resolved up to now (an ongoing incident stays; new ones still appear). Boltarr keeps its own 31-day history — this only clears the page's list.
+
+- **Timezone** — the status page's own timezone, driving the calendar and maintenance windows.
