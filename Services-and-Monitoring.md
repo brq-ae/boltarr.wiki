@@ -22,6 +22,8 @@ Turn on **monitoring** for a service (its detail panel) and Boltarr probes it on
 
 The **probe interval** is configurable in **Settings → 📱 Notifications** — *"Probe each service every N seconds"* (**15–600s, default 60**). A longer interval is lighter but slower to notice an outage (detection is accurate to about ±the interval, and a blip shorter than it can be missed); the down-alert grace can't fire faster than one probe. This interval also sets the width of one tick on the status page's **1-hour** bar (one tick per probe).
 
+![Configurable probe interval in Settings → Notifications](https://github.com/user-attachments/assets/7f07991a-7679-466f-804a-3aae2d84556b)
+
 Results:
 - A live **up/down dot** in the services table (flips on the first failed check). The monitor's verdict can also drive the service's shown status (running/stopped).
 - **Uptime %** for the last **24h / 7d / 30d** + a list of recent **outages**, in the detail panel. History is kept ~31 days and pruned automatically. You can **reset** a service's uptime baseline from its detail panel to start its history fresh.

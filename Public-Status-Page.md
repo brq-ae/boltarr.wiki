@@ -45,6 +45,10 @@ Each entry shows an up/down dot, an **uptime %**, and a **tick bar** — both th
 
 ## Admin panel
 
+![Boltarr status-page admin panel](https://github.com/user-attachments/assets/c0db94c1-192b-4e69-87c1-b0495470db8b)
+
+*The admin panel — section gating, branding, display windows, announcements, and the maintenance controls, all managed from the page itself.*
+
 The status page has its own **admin panel** — log in from the page itself (set `STATUS_ADMIN_PASSWORD` in the status app's `.env`). It's cookie-session + CSRF protected and rate-limits logins, so it's safe to expose. Logging in reveals a settings panel:
 
 - **Visibility (gating)** — mark each section (**Services / Hosts / Networking**) **Public** or **Private**. A private section is still received but shown **only to a logged-in admin** — so you can check private things from anywhere by logging in, while the public sees only what you choose. Gating is per *section*, not per item.
@@ -62,3 +66,9 @@ The status page has its own **admin panel** — log in from the page itself (set
 - **Past incidents** — the timeline under the sections. **Clear past incidents** hides everything resolved up to now (an ongoing incident stays; new ones still appear). Boltarr keeps its own 31-day history — this only clears the page's list.
 
 - **Timezone** — the status page's own timezone, driving the calendar and maintenance windows.
+
+**Automated maintenance in action.** Define a recurring window and tick the services it covers (below). While a covered service dips *inside* that window, its incident, tick and dot render amber **"Scheduled maintenance"** on the public page — while a genuine outage in the same view stays a normal incident.
+
+![Automated maintenance window setup](https://github.com/user-attachments/assets/13167172-068f-4554-b5e9-cc180f23bb3e)
+
+![Amber scheduled maintenance next to a real incident on the public page](https://github.com/user-attachments/assets/a6540a1c-4d9a-43ae-8c4f-f85aa96e1998)
