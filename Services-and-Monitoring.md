@@ -15,10 +15,13 @@ Each service links to a host, so Boltarr always knows *which machine* runs it.
 
 ## Uptime monitor
 
-Turn on **monitoring** for a service (its detail panel) and Boltarr probes it on a timer:
+Turn on **monitoring** for a service (tick **Monitor** in its detail panel, or open the full editor with ✎ **Edit**) and Boltarr probes it on a timer. Pick **how** it's checked:
 
-- **URL present** → HTTP(S) GET; any response = up. Connect error/timeout = down.
-- **Host + port** → a TCP connection test.
+- **HTTP(S)** → a GET to the service's **URL**. *Any* response counts as up — even a 404 or 403; only a connection error, timeout, or TLS failure is down. Redirects are followed and certificate errors are ignored.
+- **TCP** → a connection test to a **port**. The port accepting the connection = up.
+- **Ping (ICMP)** → is the target **IP reachable** (does it reply to a ping). Handy for a device or container with no useful port or URL — but it's reachability only, it doesn't prove the service itself works.
+
+**Check target.** TCP and Ping probe an IP that **defaults to the linked host**, but you can **override** it (the *"Monitor target IP"* field in the edit dialog) — so a service can *run on* host A while its check points at a **container's own IP**. HTTP uses the URL. The probe runs from wherever Boltarr runs, so the target must be reachable from there. (Tip: a URL by bare IP fails if the server does hostname/vhost routing — use TCP to the port, or a URL the server actually answers.)
 
 The **probe interval** is configurable in **Settings → 📱 Notifications** — *"Probe each service every N seconds"* (**15–600s, default 60**). A longer interval is lighter but slower to notice an outage (detection is accurate to about ±the interval, and a blip shorter than it can be missed); the down-alert grace can't fire faster than one probe. This interval also sets the width of one tick on the status page's **1-hour** bar (one tick per probe).
 
