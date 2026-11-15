@@ -25,7 +25,7 @@ For each username in a host's **SSH** tab you get two buttons:
 - **Download** — saves an `authorized_keys` file with that user's keys, one per line. Copy it to `~/.ssh/authorized_keys` on the host yourself.
 - **Copy deploy cmd** — copies a one-line command to run **on the host** (as root or with `sudo`). It downloads the keys from Boltarr with `curl`, adds them to that user's `~/.ssh/authorized_keys` (creating the folder if needed), removes duplicates and fixes the file's owner and permissions. The host must be able to reach Boltarr for this to work.
 
-> **Login turned on?** The copied command fetches the keys without logging in, so Boltarr refuses it and no keys are added. Use **Download** instead.
+> **The command works once, within 10 minutes.** It carries a one-time link for that host and user, so it works even with login on (the host doesn't need a Boltarr login). Run it within 10 minutes; after that, or after it has been used, click **Copy deploy cmd** again. If your browser won't copy it, Boltarr shows the command below the buttons so you can select it. (Before v0.27.1 the command didn't work with login on.)
 
 Deleting a host also removes its SSH key assignments.
 
