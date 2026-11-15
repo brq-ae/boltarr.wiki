@@ -4,59 +4,93 @@
 
 *Settings, grouped into collapsible sections you expand one at a time.*
 
+> 📷 **Screenshot to add:** an up-to-date ⚙ Settings window showing the full list of sections (General, Login, Security, AI, Notifications, Public status page, Liveness, IP History, Changes, Data) and the Cancel / Apply / Save buttons.
 
-Almost everything is configured from **⚙ Settings** in the UI. Under the hood it's stored in **`data/config.yaml`**. For Docker, environment variables can override the file (handy for AI setup).
+Almost everything is set from **⚙ Settings** (bottom of the sidebar). Boltarr stores it in **`data/config.yaml`**. In Docker, environment variables can override the file. That's handy for AI setup.
 
-- **Database + settings:** `data/boltarr.db` and `data/config.yaml` (keep the `./data` volume).
-- **Precedence:** environment variables **override** `config.yaml` when set.
+- **Where things live:** the database is `data/boltarr.db`, the settings are `data/config.yaml`. Keep the `./data` volume.
+- **Precedence:** environment variables **override** `config.yaml` when they are set.
+- **Saving:** **Apply** saves and keeps the window open. **Save** saves and closes. **Cancel** closes without saving. Every section is saved together, all or nothing: if one value is refused, nothing is saved and you see why.
+
+## The Settings sections
+
+| Section | What's in it | More |
+|---|---|---|
+| **🌍 General** | Timezone | below |
+| **🔒 Login** | Optional password, login service in front | **[[Login and Security]]** |
+| **🛡 Security** | Allowed dashboards (embedding), strict mode check list | **[[Login and Security]]** |
+| **🤖 AI** | Provider, model, timeouts, Context, Test AI, AI history | **[[AI Assistant]]** |
+| **📱 Notifications (ntfy)** | ntfy server/topic/token, probe interval, alert grace, quiet hours | **[[Notifications]]** |
+| **🌐 Public status page** | Push URL and token, "may be out of date" time | **[[Public Status Page]]** |
+| **📡 Liveness** | Ping sweep interval, offline-after | **[[Hosts]]** |
+| **🕓 IP History** | Stale / gone days | **[[Subnets and IP History]]** |
+| **🔔 Changes** | What's recorded, what alerts, daily digest | **[[Change Tracking and Alerts]]** |
+| **🗄 Data** | Backup, restore, reset uptime, factory reset | **[[Backup and Restore]]** |
+
+### Timezone
+
+**Settings → 🌍 General → Timezone** takes an IANA name like `Europe/London` or `UTC`. It drives schedule times, quiet hours, the daily digest, and how every time is shown (scan lists, schedules, the chat). Left empty, Boltarr uses the server's own clock, which is UTC in most containers. Then the AI also says its times are UTC.
 
 ---
 
 ## Sample `config.yaml`
 
-You normally don't hand-edit this — the UI writes it — but here's the full structure with every option, using generic values:
+You normally don't edit this by hand: the UI writes it. Here is the structure with the main options and their defaults, using example values:
 
 ```yaml
 # General
 general:
-  timezone: "Etc/UTC"          # IANA name, e.g. "Europe/London", "America/New_York".
-                               # Drives schedule times, quiet hours, the digest, and displayed times.
+  timezone: "Europe/London"    # IANA name, e.g. "UTC". Empty = the server's clock.
 
-# AI assistant (optional — leave provider: none to disable)
+# AI assistant (optional — leave provider: none to turn it off)
 llm:
   provider: none               # none | ollama | openai | anthropic
-  base_url: ""                 # ollama: http://ollama-host:11434 · openai-compatible: https://api.openai.com/v1
-  api_key: ""                  # openai / anthropic only
-  model: ""                    # e.g. llama3.2 · gpt-4o · claude-haiku-4-5-20251001
-  timeout: 120                 # seconds, standard requests
-  long_timeout: 600            # seconds, long jobs (e.g. full network analysis)
+  base_url: ""                 # ollama: http://192.168.1.50:11434 · openai-compatible: https://api.openai.com/v1
+  api_key: ""                  # openai-compatible / anthropic only
+  model: ""                    # e.g. llama3.1:8b
+  timeout: 120                 # seconds, normal requests
+  long_timeout: 600            # seconds, long jobs (Analyze Network)
+  num_ctx: 8192                # Ollama only: context window in tokens. 0 = Ollama's default.
+
+# AI history (saved AI results and the AI actions record)
+ai_history:
+  enabled: true
+  keep_per_item: 10            # newest N per host / outage / network / digest
+  keep_days: 90                # 0 = no time limit
 
 # Notifications via ntfy (https://ntfy.sh or self-hosted)
 notifications:
   enabled: false
   server: "https://ntfy.sh"    # your ntfy server
-  topic: "my-boltarr-topic"    # the topic you subscribe to in the ntfy app
-  token: ""                    # optional access token if your ntfy needs a login
+  topic: "pick-a-long-random-topic"
+  token: ""                    # optional access token, if your ntfy needs a login
 
-# Service monitor + global alert timing
+# Service monitor + alert timing
 monitoring:
-  alert_after_minutes: 5       # a service must be down this long before a down-alert fires (0 = immediate)
-  quiet_enabled: false         # mute alerts during a window (local time)
+  check_seconds: 60            # probe each monitored service every N seconds (15–600)
+  alert_after_minutes: 5       # how long a service must be down before an alert (0 = immediately)
+  quiet_enabled: false         # hold alerts during a window (local time)
   quiet_start: "22:00"
   quiet_end: "07:00"
-  suppress_when_host_down: true  # when a host is offline, hold its services' down-alerts (one host alert instead of many)
+  suppress_when_host_down: true  # host offline: one host alert instead of one per service
 
 # Public status page push (one-way, over your LAN)
 statuspage:
   enabled: false
-  url: "http://status-box-ip:12102"   # the separate status app
-  token: ""                            # shared secret (also set in the status app's .env)
+  url: "http://192.168.1.20:12102"   # the separate status app
+  token: ""                           # shared secret (also set in the status app's .env)
+  stale_minutes: 5                    # page shows "may be out of date" after N minutes without an update
 
 # Host liveness (the ping tier)
 liveness:
   enabled: true
   interval_minutes: 3          # how often to sweep
-  offline_after: 3             # consecutive missed sweeps before a host is "offline"
+  offline_after: 3             # missed sweeps in a row before a host is "offline"
+
+# IP History (Hosts → IP History)
+ip_history:
+  stale_days: 30               # unseen this long = stale (probably free)
+  gone_days: 60                # unseen this long = gone (safe to reuse)
 
 # Change tracking — what each scan records to the Changes feed
 change_tracking:
@@ -81,45 +115,70 @@ change_alerts:
   hostname_changed: false
   host_offline: true
   host_online: true
-  include_mac: false           # attach the device MAC to alerts (handy for roaming devices)
-  on_scan: true                # send a summary after each scan
-  digest_enabled: true         # daily morning digest
+  include_mac: false           # attach the device MAC to alerts
+  include_aliases: true        # alias IPs going offline/online alert too
+  on_scan: true                # summary after each scan
+  digest_enabled: true         # daily digest
   digest_time: "08:00"
+  digest_services: true        # list monitored-service outages in the digest
+  digest_ai: false             # short AI summary at the top of the digest
+  digest_ai_model: ""          # "" = the default model from Settings → AI
+
+# Login (off until a password is set — use Settings → 🔒 Login, not this file)
+auth:
+  enabled: false
+  username: admin
+  session_days: 30
+  trust_proxy: false           # trust a login service in front (Authelia/Authentik)
+  proxy_header: Remote-User
+  trusted_proxies: ""          # the login service's IP(s), comma-separated
+  # password_hash and secret are written by Boltarr. Don't copy them between installs by hand.
+
+# Browser security
+security:
+  frame_origins: ""            # dashboards allowed to show Boltarr in a frame, e.g. "https://homarr.example"
 ```
 
-> ⚠️ `config.yaml` holds your tokens and API keys. Treat backups of it as sensitive.
+> ⚠️ `config.yaml` holds your tokens, API keys and login. Treat it (and any backup) as private.
 
 ---
 
 ## Environment variables (Docker)
 
-Set these in the `environment:` block of your compose file to override `config.yaml` — most useful for AI, so you don't type keys into the UI:
+Set these in the `environment:` block of your compose file to override `config.yaml`. Most useful for AI, so you don't have to type keys into the UI.
 
 | Variable | Example | Notes |
 |---|---|---|
 | `LLM_PROVIDER` | `ollama` | `none` \| `ollama` \| `openai` \| `anthropic` |
-| `LLM_BASE_URL` | `http://ollama-host:11434` | for ollama / openai-compatible |
-| `LLM_API_KEY` | `sk-…` | openai / anthropic |
-| `LLM_MODEL` | `llama3.2` | default model |
+| `LLM_BASE_URL` | `http://192.168.1.50:11434` | for Ollama / OpenAI-compatible |
+| `LLM_API_KEY` | — | OpenAI-compatible / Anthropic |
+| `LLM_MODEL` | `llama3.1:8b` | default model |
 | `LLM_TIMEOUT` / `LLM_LONG_TIMEOUT` | `120` / `600` | seconds |
+| `LLM_NUM_CTX` | `8192` | Ollama context window (tokens) |
 | `NTFY_ENABLED` | `true` | |
-| `NTFY_SERVER` / `NTFY_TOPIC` / `NTFY_TOKEN` | `https://ntfy.sh` / `my-topic` / — | notifications |
+| `NTFY_SERVER` / `NTFY_TOPIC` / `NTFY_TOKEN` | `https://ntfy.sh` / your topic / — | notifications |
+| `MONITOR_CHECK_SECONDS` | `60` | service probe interval (15–600) |
 | `MONITOR_ALERT_MINUTES` | `5` | service-down grace |
 | `MONITOR_QUIET_ENABLED` / `MONITOR_QUIET_START` / `MONITOR_QUIET_END` | `true` / `22:00` / `07:00` | quiet hours |
-| `STATUSPAGE_ENABLED` / `STATUSPAGE_URL` / `STATUSPAGE_TOKEN` | `true` / `http://…:12102` / — | status page push |
+| `STATUSPAGE_ENABLED` / `STATUSPAGE_URL` / `STATUSPAGE_TOKEN` | `true` / `http://192.168.1.20:12102` / — | status page push |
+| `BOLTARR_ALLOW_INLINE_SCRIPTS` | `1` | switches strict browser security off — only if a button stops working (see **[[Login and Security]]**) |
+| `BOLTARR_DATA_DIR` | `/app/data` | where the database and `config.yaml` live |
+| `PORT` | `12100` | the port Boltarr listens on (Docker image) |
+
+A setting that comes from an environment variable wins over what you save in the UI.
 
 Example:
 
 ```yaml
     environment:
       LLM_PROVIDER: ollama
-      LLM_BASE_URL: http://ollama-host:11434
-      LLM_MODEL: llama3.2
+      LLM_BASE_URL: http://192.168.1.50:11434
+      LLM_MODEL: llama3.1:8b
+      LLM_NUM_CTX: 8192
 ```
 
 ---
 
 ## Backup, restore & factory reset
 
-- **Backup / Restore** — sidebar buttons (bottom-left). Backup downloads a ZIP of `boltarr.db` + `config.yaml`. **After a restore, restart Boltarr** (e.g. `docker restart boltarr`) so it re-opens the restored database.
-- **Factory reset** — **Settings → 🗄 Data → ↺ Factory reset**. Wipes all network data; tick *Keep settings* to preserve ntfy/status-page/timezone/AI, or untick for a full reset. Type `DELETE` to confirm.
+All in **Settings → 🗄 Data**: a backup (optionally password-protected), a restore that shows what's in the backup before it replaces anything and needs no restart, and a factory reset. See **[[Backup and Restore]]**.

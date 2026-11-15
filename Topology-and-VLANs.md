@@ -6,28 +6,56 @@
 
 *Solid links are wired (with negotiated speeds), dashed are Wi-Fi, and dotted links are containers pinned to their host.*
 
-The **Topology** tab is an interactive graph of your network (Cytoscape).
+The **Topology** page draws your network as an interactive graph. It has two views at the top left: **Graph** (the map) and **Hierarchy** (a tree, see below).
 
-- **Drag** nodes to arrange them — the layout is saved.
-- **Click** a node to open its host detail panel.
-- **Node color** reflects device type (router, server, container, workstation, camera, tv, AP…); the legend explains the colors.
-- **Connections** between hosts can be drawn and labeled — **wired / wifi / fiber / DAC / virtual** — with a speed and VLAN tags.
-- The **Hierarchy** tab gives a tiered, printable view derived from your connections (mark your gateway as Level 1 in a host's Edit dialog).
+- **Drag** nodes to arrange them. Your layout is kept in this browser. Click **⊙ Save Layout** to store it in Boltarr, so other browsers and devices see it too.
+- New devices that have no saved spot yet are placed next to a device they're linked to, or in a tidy row under the map, instead of piling up in one place.
+- **Click** a node to open its host panel. **Hover** a node to see the name the network reports, when it differs from yours.
+- **Right-click** a node for **Edit**, **Analyze**, **Select all in "subnet"**, **Arrange selected in grid** and **Delete host**. Right-click the empty map to select a whole subnet, or **Select unassigned hosts** (devices outside all your subnets).
+- **Node color** shows the device type (router, server, container, workstation, camera, tv, AP…). Open **Legend** to see the colors.
+- **⬡ Analyze Network** asks your AI model to review the whole network. See **[[AI Assistant]]**.
+
+> 📷 **Screenshot to add:** the Topology toolbar (Graph | Hierarchy, Analyze Network, VLANs, Link, Multi-Link, Save Layout) above a small demo map
+
+### Drawing links
+
+- **◎ Link** — tap the first device, then the second. A dialog asks for the details.
+- **⊕ Multi-Link** — tap one source device, then several targets, then **Link (N)** to connect them all at once (for example a switch to all its devices).
+- Each link has a **Link type** — **Wired — Ethernet**, **Wired — Fiber**, **Wired — DAC**, **Wireless — WiFi** or **Virtual** — and optionally a **Port mode** (**Access** or **Trunk**), a **Speed** (10Mbps to 400Gbps), a **Label** (for example "uplink") and VLANs.
+- Click a link on the map to **Edit Link** or **Delete** it. You can also add links from a host's **Links** tab.
+
+On the map, Wi-Fi links are dashed, DAC links long-dashed, virtual links dotted, and trunk links thicker.
+
+### Hiding a subnet
+
+On the **Subnets** page, click the **👁** in a subnet's **Map** column to hide its devices from the graph (click **⊘** to show them again). This is remembered after a reload. The subnet's **⋮ → Show on map** jumps to the graph with that subnet's devices selected. See **[[Subnets and IP History]]**.
+
+## Hierarchy
+
+**Topology → Hierarchy** shows your network as a tree: the gateway at the top, then what's connected below it.
+
+- **Level 1 (L1)** is set by hand: open the gateway's **Edit** dialog and tick **Gateway (Level 1)**.
+- **L2 and below** are worked out from your links. Each row shows the link type (and port mode) to its parent.
+- Devices with no path to a gateway are listed under **Unassigned — no path from gateway**.
+- **Link** / **Multi** on a row jump to the graph to draw a link from that device.
+- **↻ Recalculate** rebuilds the tree; **⎙ Print / PDF** prints it.
+
+> 📷 **Screenshot to add:** Topology → Hierarchy with a gateway at L1, a switch at L2 and a few devices under it
 
 ## Modeling containers & VMs
 
-Connect a container/VM to the **host it runs on**, using the **virtual** link — *not* to the switch.
+Connect a container/VM to the **host it runs on**, using the **Virtual** link — *not* to the switch.
 
 So: `NUC → switch` (wired cable), and `container → NUC` (virtual link).
 
-**Why:** a container has no cable of its own — it egresses through its host's NIC (and on bridge networking it sits behind the host's NAT). Drawing it to its host reflects reality, shows the real failure domain (host down → its containers down, which lines up with the host↔service correlation in **[[Services and Monitoring]]**), and keeps the graph tidy.
+**Why:** a container has no cable of its own — it goes out through its host's network card (and on bridge networking it sits behind the host's NAT). Drawing it to its host matches reality, shows what fails together (host down → its containers down, which lines up with the host↔service correlation in **[[Services and Monitoring]]**), and keeps the graph tidy.
 
 > **Rule of thumb:** physical boxes connect to what they're *cabled* to; virtual things connect to the machine they *run on*, via the virtual link.
 
 ## VLANs
 
-Define VLANs once (tag + name + color), then assign them to connections. The graph colors links by VLAN, so you can see at a glance which segments carry which VLANs. A connection can carry multiple VLANs (e.g. a trunk).
+Click **◈ VLANs** to open the **VLAN Manager**. Define each VLAN once — **Tag (1–4094)**, **Name** and **Color** — then add it to links. Set a link's **Port mode** to **Access** (one VLAN) or **Trunk** (several VLANs) to pick its VLANs. The graph colors links by VLAN, so you can see at a glance which segments carry which VLANs. A trunk draws one line per VLAN, with a white line for the native (untagged) VLAN; tick **Tagged only** to leave the white line out.
 
 ## Services topology
 
-The **Services** tab also has a **Topology** view — a graph of services and their dependencies, if you've defined any (e.g. "app depends on database").
+The **Services** page also has a **Topology** view — a graph of services and the hosts they run on, including dependencies you've defined (for example "app depends on database"). See **[[Services and Monitoring]]**.

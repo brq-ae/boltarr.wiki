@@ -4,44 +4,54 @@ Once Boltarr is running (see **[[Installation]]**), here's how to discover your 
 
 ## 1. Open Boltarr
 
-Go to `http://<host-ip>:12100`. The left sidebar has the main tabs — **Topology, Hierarchy, Services, Hosts, Scans, SSH Keys** — a **Subnets** section, and ⚙ **Settings**.
+Go to `http://<host-ip>:12100`. The left sidebar has the main pages — **Topology, Services, Hosts, Subnets, Scans, SSH Keys** — and ⚙ **Settings** at the bottom. On a phone, the main pages are in the bar at the bottom of the screen.
 
 Nothing is scanned yet. Start by telling Boltarr what to scan.
 
+> **Tip:** set your timezone first in **Settings → 🌍 General → Timezone** (for example Europe/London). Boltarr uses it for schedule times and for every time it shows.
+
 ## 2. Add a subnet
 
-In the sidebar **Subnets** section, click **+** and enter:
+Open the **⊞ Subnets** page and click **+ Add subnet**. Enter:
 
-- **Name** — e.g. `Home LAN`
-- **CIDR** — your network range, e.g. `192.168.1.0/24`
-- *(optional)* **DHCP range** — e.g. `192.168.1.100` to `192.168.1.254`. IPs inside it are classified **dynamic**; outside it, **static**. Handy for scoping alerts later.
+- **Name** — for example `Home LAN`
+- **CIDR** — your network range, for example `192.168.1.0/24`
+- *(optional)* **Description** — for example `Main home network`
+- *(optional)* **DHCP range** — for example `192.168.1.100` to `192.168.1.254`. Addresses inside it count as **dynamic**, outside it as **static**. It's worth filling in: it scopes alerts, powers the DHCP warnings and limits **IP History** to your fixed addresses. See **[[Subnets and IP History]]**.
+
+> 📷 **Screenshot to add:** the Add Subnet dialog filled in with Home LAN, 192.168.1.0/24 and a DHCP range of 192.168.1.100 to 192.168.1.254
 
 ## 3. Run a scan
 
-Open the **Scans** tab → **Run**. It's a visual nmap builder:
+The quickest way: on the **Subnets** page, click **▶ Scan** on your subnet's row. It scans with the standard settings (top 1000 ports + service/version + OS detection). The button turns into **■ Stop** with the progress while it runs.
+
+Want to choose the options? Open **Scans → Run**. It's a visual nmap builder:
 
 - **Target** — pick the subnet you just added.
 - **Profile** — start with one of the built-ins:
   - **Quick** — discovery only (who's online). Fast, no port scanning.
-  - **Standard** — top-1000 ports + service/version + OS detection. A good default.
+  - **Standard** — top 1000 ports + service/version + OS detection. A good default.
   - **Full** — all 65,535 ports. Thorough but slow.
-- A live **command preview** shows the exact `nmap` command that will run.
+- A live **Command preview** shows the exact `nmap` command that will run.
 
-Click **▶ Run scan**. The **History** sub-tab shows live progress (discovering → scanning %, with an elapsed timer), and how long each run took.
+Click **▶ Run scan**. The **Scan Log** sub-tab shows live progress (discovering → scanning %, with an elapsed timer) and how long each run took. Only one scan runs at a time — see **[[Scanning]]**.
 
-> **First time and nothing shows up?** In Docker this almost always means bridge networking — nmap can't reach your LAN. See **[[Installation]]** (host networking) and **[[Troubleshooting]]**.
+> **First time and nothing shows up?** In Docker this almost always means bridge networking — nmap can't reach your LAN. See **[[Installation]]** (host networking) and **[[Troubleshooting]]**. If the scan shows **error**, the red text is nmap's own explanation.
 
 ## 4. Read the results
 
-Open the **Hosts** tab — every discovered device is listed with its IP, hostname, MAC, vendor, type, open ports, and a **liveness dot** (green = online). Click a row to open its detail panel (info, ports, services, changes, uptime).
+Open the **Hosts** page — every discovered device is listed with its IP, hostname, MAC, vendor, type, OS, open ports and last seen, plus a **liveness dot** (green = online). Click a row to open its detail panel (info, links, ports, services, analysis, SSH, changes).
 
-- The green/red/grey dot is the **liveness** ping tier — it keeps checking whether each host is up.
+- The green/red/grey dot is **liveness** — Boltarr keeps pinging each host to see if it's up.
 - **static / dynamic** badges come from the DHCP range you set.
-- Click a host to **edit** it — set a friendly hostname, device type, notes, or even change its IP.
+- Hover over a cell and click the **✎** pen to fix a name, type, vendor, OS, MAC or note right in the table. Or click a host and use **Edit** for everything else. A name you type stays — later scans won't overwrite it. See **[[Hosts]]**.
+- The **🔍** search in the top bar (or press `/`) finds any host or service by IP, name, MAC, vendor and more. See **[[Search and Export]]**.
+
+> 📷 **Screenshot to add:** the Hosts page right after a first scan, with a few hosts and their liveness dots
 
 ## 5. Where to go next
 
-- **Visualize it** — the **Topology** tab draws your network as a graph; drag nodes, draw connections, color VLANs. (Containers/VMs connect to the *host they run on* via a virtual link — see **[[Troubleshooting]]**.)
-- **Track services** — add the services each host runs, and turn on **uptime monitoring**.
-- **Automate it** — set up **scheduled scans** (Scans → Schedules) so Boltarr keeps itself current, and **change alerts** so you get pinged when something changes.
+- **Visualize it** — the **Topology** page draws your network as a graph; drag nodes, draw connections, color VLANs. Its **Hierarchy** view shows the same network as a tree. (Containers/VMs connect to the *host they run on* via a virtual link — see **[[Topology and VLANs]]**.)
+- **Track services** — add the services each host runs, and turn on **uptime monitoring**. See **[[Services and Monitoring]]**.
+- **Automate it** — set up **[[Scheduled Scans]]** (Scans → Schedules) so Boltarr keeps itself current, and **change alerts** so you get pinged when something changes.
 - **Tune everything** — see **[[Configuration]]**.

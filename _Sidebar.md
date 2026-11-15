@@ -10,7 +10,9 @@
 **Features**
 - [[Scanning]]
 - [[Scheduled Scans]]
+- [[Subnets and IP History]]
 - [[Hosts]]
+- [[Search and Export]]
 - [[Services and Monitoring]]
 - [[Change Tracking and Alerts]]
 - [[Topology and VLANs]]
@@ -20,6 +22,10 @@
 - [[Notifications]]
 - [[Public Status Page]]
 - [[AI Assistant]]
+
+**Security & data**
+- [[Login and Security]]
+- [[Backup and Restore]]
 
 **Help**
 - [[Troubleshooting]]

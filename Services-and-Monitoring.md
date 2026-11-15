@@ -13,41 +13,110 @@ The **Services** tab lists services per host — name, host, port/protocol, stat
 
 Each service links to a host, so Boltarr always knows *which machine* runs it.
 
+Other tools on the toolbar:
+
+- **All hosts** filter and a text filter (name, port, URL, public name…).
+- **Columns ▾** to hide columns you don't need.
+- **⤓ Export ▾** to download the rows you see as CSV or JSON — see **[[Search and Export]]**.
+
+Click a row to open its **detail panel** on the right. Change fields there and press **Save**, or use **✎ Edit** for the full edit dialog (which also has **Delete**).
+
 ## Uptime monitor
 
-Turn on **monitoring** for a service (tick **Monitor** in its detail panel, or open the full editor with ✎ **Edit**) and Boltarr probes it on a timer. Pick **how** it's checked:
+Turn on **monitoring** for a service and Boltarr checks it on a timer. Use the **Monitor** switch in the table, the **Monitor** switch in the detail panel, or **Monitor this service** in the edit dialog. The table and the panel always show the same state.
 
-- **HTTP(S)** → a GET to the service's **URL**. *Any* response counts as up — even a 404 or 403; only a connection error, timeout, or TLS failure is down. Redirects are followed and certificate errors are ignored.
+While a service is monitored, its **Status** (running / stopped) is set by the monitor. You can't change it by hand.
+
+> 📷 **Screenshot to add:** the Services table with the Monitor and Public switches, showing one service On, one Paused (grey) and one Maint (orange).
+
+### How it's checked
+
+Pick **how** in **Monitor check**:
+
+- **HTTP(S)** → a request to the service's **URL**. Boltarr reads only the reply headers, never the page itself, so an endless stream (a camera feed, for example) can't hang the check. Redirects are followed and certificate errors are ignored.
+  - **Up:** any reply **below 500** — so 200, a redirect, a login page (401/403) or even a 404 all count as up. The app answered.
+  - **Down:** a **5xx** reply (500, 502, 503…), a connection error, or a timeout. A 502 or 503 usually means a reverse proxy is up but the app behind it isn't answering.
 - **TCP** → a connection test to a **port**. The port accepting the connection = up.
 - **Ping (ICMP)** → is the target **IP reachable** (does it reply to a ping). Handy for a device or container with no useful port or URL — but it's reachability only, it doesn't prove the service itself works.
 
-**Check target.** TCP and Ping probe an IP that **defaults to the linked host**, but you can **override** it (the *"Monitor target IP"* field in the edit dialog) — so a service can *run on* host A while its check points at a **container's own IP**. HTTP uses the URL. The probe runs from wherever Boltarr runs, so the target must be reachable from there. (Tip: a URL by bare IP fails if the server does hostname/vhost routing — use TCP to the port, or a URL the server actually answers.)
+**Check target.** TCP and Ping check an IP that **defaults to the linked host**, but you can **override** it (the **Monitor target IP** field) — so a service can *run on* host A while its check points at a **container's own IP**. HTTP uses the URL. The check runs from wherever Boltarr runs, so the target must be reachable from there. (Tip: a URL by bare IP fails if the server does hostname/vhost routing — use TCP to the port, or a URL the server actually answers.)
 
-The **probe interval** is configurable in **Settings → 📱 Notifications** — *"Probe each service every N seconds"* (**15–600s, default 60**). A longer interval is lighter but slower to notice an outage (detection is accurate to about ±the interval, and a blip shorter than it can be missed); the down-alert grace can't fire faster than one probe. This interval also sets the width of one tick on the status page's **1-hour** bar (one tick per probe).
+Changing the **Port** also updates a URL that Boltarr built from the old port. A URL you typed yourself is never changed.
+
+### Accepted replies
+
+Each service has an optional **Accepted replies** box (HTTP(S) checks only). It decides which reply numbers count as **up**:
+
+- **Empty** (the default) — any reply below 500 is up. Right for most services.
+- A **range**, a **list**, or both — e.g. `200-299`, `200,301,302` or `200-299,401`. Numbers 100–599.
+
+Use it to be **stricter** (e.g. `200-299`, so a login page or redirect counts as down), or to **allow** a number that is normal for your app (e.g. a service that always answers 503 on its front page). The **hints** link next to the box opens a short guide to the common reply numbers.
+
+> 📷 **Screenshot to add:** the "Accepted replies — hints" popup open over the service panel.
+
+### "Not set up"
+
+A monitored service with nothing to check — an HTTP(S) check with no URL, a TCP check with no port, or a hand-drawn node with no IP — shows a grey dot and **"Not set up — add a web address or port"**. It never sends an alert. Fill in the missing field and the next check picks it up.
+
+### How often
+
+The **probe interval** is set in **Settings → 📱 Notifications (ntfy)** — **Probe each service every N seconds** (**15–600, default 60**). A longer interval is lighter but slower to notice an outage (detection is accurate to about ±the interval, and a blip shorter than it can be missed); the down-alert grace can't fire faster than one check. This interval also sets the width of one tick on the status page's **1-hour** bar (one tick per check).
 
 ![Configurable probe interval in Settings → Notifications](https://github.com/user-attachments/assets/7f07991a-7679-466f-804a-3aae2d84556b)
 
-Results:
-- A live **up/down dot** in the services table (flips on the first failed check). The monitor's verdict can also drive the service's shown status (running/stopped).
-- **Uptime %** for the last **24h / 7d / 30d** + a list of recent **outages**, in the detail panel. History is kept ~31 days and pruned automatically. You can **reset** a service's uptime baseline from its detail panel to start its history fresh.
-- **Alerts** (via **[[Notifications]]**): a **down** alert fires once a service has been continuously down past the grace period (`alert after service down for`), and a **recovery** alert when it comes back. Quiet hours are respected.
+Checks run **side by side** (several at once), and each has its own time limit. A check that takes longer than about 20 seconds counts as down. So one slow or stuck service can't hold up the others.
+
+### Results
+
+- A live **up/down dot** next to the service name (flips on the first failed check).
+- **Uptime %** for the last **24 h / 7 days / 30 days** and a list of recent **outages**, in the detail panel. History is kept ~31 days and pruned automatically. **↺ Reset uptime** in the panel starts a service's history fresh (**Settings → 🗄 Data → ↺ Reset all uptime** does it for everything).
+- **Explain** next to each outage: Boltarr gathers the facts (was the whole device down, what else went down at the same moment, the path to the router, dependencies, repeats at the same time of day, recent scan changes) and, if you have an AI set up, words a likely cause. Without an AI you still get the facts. **↻ Explain again** lets you pick another model. See **[[AI Assistant]]**.
+- **Alerts** (via **[[Notifications]]**): a **down** alert once a service has been continuously down past the grace period (**Alert after service down for**, default 5 minutes), and a **recovery** alert when it comes back. A recovery always follows a down alert that was sent, even during quiet hours (it then comes in the summary when they end).
+- The daily digest can also list service outages from the last 24 hours — see **[[Change Tracking and Alerts]]**.
+
+## Pause and maintenance
+
+Sliding the **Monitor** switch off doesn't just turn it off — it opens the **Pause monitoring** box:
+
+- **Reason** *(optional, shown on the status page)* — e.g. "Updating to the new version".
+- **Until** *(optional, at most 30 days)* — Boltarr turns monitoring back on by itself at that time. Leave it empty to pause until you turn it back on.
+- **Pause** — pauses it.
+- **Turn monitoring off** — stops monitoring for good.
+
+What you see:
+
+| | In Boltarr | On the status page |
+|---|---|---|
+| **Paused** (no reason) | grey **Paused** switch | stays listed, tagged **Paused** |
+| **Maintenance** (with a reason) | orange **Maint** switch | stays listed, tagged orange **Maintenance** with your note, orange history bars |
+| **Off** | **Off** switch | removed from the page |
+
+While paused there are **no alerts**, and the paused time is **left out of uptime** — it counts as "no data", not as up or down. Hover over the switch to see the reason and end time. Sliding the switch back on ends the pause straight away.
+
+You can also pause from the AI chat (**[[AI Assistant]]**): it suggests a card, and nothing happens until you click **Do it**.
+
+> 📷 **Screenshot to add:** the "Pause monitoring" box with a Reason and an Until time filled in.
 
 ## Host up/down & uptime (liveness)
 
-A light background **ping sweep** (`nmap -sn`) marks every known host online/offline — the dot next to each IP. Configure it in **Settings → 📡 Liveness** (sweep interval, offline-after threshold).
+A light background **ping sweep** (`nmap -sn`) marks every known host online/offline — the dot next to each IP. Configure it in **Settings → 📡 Liveness** (**Sweep every** N minutes, default 3; **offline after** N missed sweeps, default 3).
 
-- A host goes offline after a few consecutive missed sweeps, back online on the first response (brief blips don't false-alarm).
-- Transitions record a change event and — for **static** hosts, unless opted out — fire an immediate, quiet-hours-aware alert.
-- **Host uptime:** a host's **Edit → Info → Liveness** section shows its up/down + 24h/7d/30d uptime % + outages, just like services.
+- A host goes offline after a few missed sweeps in a row, and back online on the first reply (brief blips don't false-alarm).
+- If a subnet's sweep **fails** or runs too long, that round is skipped for that subnet and nothing there changes. A broken sweep never marks a whole subnet offline.
+- A host's extra IPs (aliases) are pinged too, and keep their own online/offline.
+- Transitions record a change event and — for hosts in your alert scope, unless opted out — send an immediate alert. See **[[Change Tracking and Alerts]]**.
+- **Host uptime:** the host panel's **Info** tab has a **Liveness** section with online/offline, 24 h / 7 days / 30 days uptime %, outages (each with **Explain**) and **↺ Reset uptime**, just like services.
 
 ## Host ↔ service correlation
 
 Because services know their host, Boltarr connects the dots:
 
-- Each service row shows its **host's up/down**.
-- A down service whose **host is offline** gets a **"host offline"** tag — instant root cause (*"why are 8 services down? → the server's down."*).
-- **Alert suppression:** when a host goes offline, its services' individual down-alerts are **held**, so you get one host-offline alert instead of a flood. Toggle in **Settings → 📱 Notifications** (on by default).
+- Each service row shows its **host's up/down** dot next to the host IP.
+- A down service whose **host is offline** gets a **"host offline"** chip — instant root cause (*"why are 8 services down? → the server's down."*).
+- **Alert hold:** when a host goes offline and its **offline alert was really sent**, its services' down alerts are **held**, so you get one host alert instead of a flood. If the host alert wasn't sent (for example the host is outside your alert scope, or you opted it out), the services alert as normal — so you always hear about it. Recoveries are never held. Toggle with **Suppress service-down alerts when the host is offline** in **Settings → 📱 Notifications (ntfy)** (on by default).
+
+The Services table refreshes these by itself (about every 20 seconds) while it's open.
 
 ## Public status page
 
-Mark services (and hosts) **public** to show them on an external status page — see **[[Public Status Page]]**.
+Turn on the **Public** switch (table) or **Public status page → show publicly** (panel) to show a service on an external status page, with an optional **Public name**. Hosts can be made public too. See **[[Public Status Page]]**.

@@ -5,40 +5,94 @@
 *Every discovered host with type, MAC/vendor, OS guess, open ports, last seen, a liveness dot and a static/dynamic badge.*
 
 
-The **Hosts** tab is a sortable, filterable table of every discovered or manually-added device — IP, hostname, MAC, vendor, type, open ports, last seen, plus a **liveness dot** (green online / red offline / grey unknown) and a **static/dynamic** badge.
+The **Hosts** page lists every device Boltarr has found or you've added. It has two sub-tabs: **List** (this page) and **IP History** (see **[[Subnets and IP History]]**).
 
-Filter by text or by classification; click any column header to sort. Click a row to open the **detail panel** at the bottom (info, ports, services, changes, uptime, SSH).
+The **List** is a sortable, filterable table: IP, Hostname, MAC, Vendor, Type, OS, Ports, Last Seen and Notes, plus a **liveness dot** (green online / red offline / grey unknown) and a **static/dynamic** badge.
+
+- **Filter** — type in **Filter by IP, hostname, service…**. It matches IP, alias IPs, hostname (also the network's name), MAC (with or without `:`), vendor, type, OS, notes and open-port services.
+- **IP filter** — **All IPs · Static only · Dynamic only · Unclassified · ⚠ DHCP warnings**.
+- **Sort** — click a column header.
+- **Columns ▾** — show or hide columns, and 📌 pin the ones you always want. See **[[Search and Export]]**.
+- **⤓ Export ▾** — download the rows you see as CSV or JSON. See **[[Search and Export]]**.
+- **Subnet chip** — clicking a host count on the **Subnets** page opens this list filtered to that subnet. A **Subnet: …** chip shows above the table; click its **×** to see all hosts again.
+
+Click a row to open the **detail panel** with tabs **Info · Links · Ports · Services · Analysis · SSH · Changes**. The panel remembers the tab you picked when you move from host to host. Its buttons: **Analyze** (AI), **Edit**, **⇌ Merge**, **⟳ Probe** (re-scan this one device, see **[[Scanning]]**) and **Delete**.
+
+## Quick edits in the table
+
+You don't have to open a dialog to fix a detail. Hover over a cell and click the **✎** pen:
+
+- **Hostname, Vendor, OS** — type and press **Enter** (or click away) to save; **Esc** cancels.
+- **MAC** — must look like `aa:bb:cc:dd:ee:ff`. An invalid MAC stays open for fixing; an empty box cancels.
+- **Type** — pick the device type and the classification (**Auto / Static / Dynamic**).
+- **Notes** — click **＋ note** on an empty cell. A note that is a web link (`https://…`) becomes clickable.
+
+An open detail panel for the same host updates straight away.
+
+> 📷 **Screenshot to add:** a Hosts table row with the ✎ pen open on the Hostname cell
+
+## Names you set stay
+
+Scans used to overwrite names you'd typed. Since v0.27.0, a **hostname, vendor or OS you set** — by hand, or with an AI chat card — **stays**. Scans don't change it.
+
+Boltarr still keeps the name the **network** reports (what the device calls itself):
+
+- A name of yours that differs from the network's has a **dotted underline**. **Hover** over it to see "Network name: …". This works in the Hosts table, the host panel, the map and search.
+- On a **phone** (no hover), the host panel shows the network name as a small **grey line** under your name.
+- **Edit Host** shows **Network name: …** under the Hostname box, with a **(?)** that explains it.
+- **Clear the name** (empty box) to go back to the network's name. The same works for vendor and OS.
+- The **MAC address** always comes from the scan.
+
+Names that were already in Boltarr before v0.27.0 count as yours, so nothing changes by itself after the update.
+
+> 📷 **Screenshot to add:** a hostname with a dotted underline and its "Network name: …" tooltip showing
 
 ## Editing a host
 
-**Edit** (from the detail panel) lets you set:
+**Edit** (in the detail panel) opens **Edit Host**:
 
-- **IP address** — yes, you can change it. It's a full rename: the host keeps its notes, ports, services, SSH access, history, and topology links, all cascaded to the new IP. Blocked if the new IP already belongs to another host (use Merge instead).
-- **Hostname, device type, vendor, OS, notes** — typing a MAC auto-inserts the `:` separators.
-- **Device type** — router, switch, server, nas, workstation, container, vm, camera, **tv**, ap, etc. Drives the topology node color and the status-page **Networking** grouping.
-- **Classification** — Auto (from the subnet's DHCP range) or force Static/Dynamic.
-- **Gateway (Level 1)** — marks the root of your network hierarchy.
-- **Alert opt-outs** — don't alert on this host's MAC changes / offline-online (e.g. a phone with a randomized MAC).
-- **Show on public status page** + a public name — see **[[Public Status Page]]**.
+- **IP address** — yes, you can change it. It's a full rename: the host keeps its notes, ports, services, SSH access, history and topology links, all moved to the new IP. It's refused if the new IP already belongs to another host, or is another host's alias (use Merge instead).
+- **Hostname / Label** — your name for it. Empty = the network's name (shown underneath).
+- **Device Type** — router, gateway, switch, unmanaged-switch, firewall, server, nas, workstation, pc, laptop, iot, camera, printer, phone, tablet, tv, container, vm, ap or unknown. It sets the node color on the map and the **Networking** grouping on the status page.
+- **MAC Address, Vendor, OS / Firmware, Notes** — typing a MAC adds the `:` separators for you.
+- **Port Count**, **Has WiFi**, **DNS Server**, **DHCP Server** — extra facts about the device. **DHCP Server** shows a **DHCP Pool** box to note the range it hands out.
+- **Classification** — **Auto (from subnet DHCP range)**, **Force static** or **Force dynamic**.
+- **Alert opt-outs** — **Don't alert on MAC change for this host** (for example a phone with a random MAC) and **Don't alert when this host goes offline/online** (it's still monitored).
+- **Don't show DHCP warnings for this host** — for example when it has a DHCP reservation. See **[[Subnets and IP History]]**.
+- **Show on public status page** + a **Public name** — see **[[Public Status Page]]**.
+- **Gateway (Level 1)** — marks the root of your network hierarchy (see **[[Topology and VLANs]]**).
+
+> 📷 **Screenshot to add:** the Edit Host dialog showing "Network name: …" with the (?) under the Hostname box
+
+## Analyze (AI)
+
+**Analyze** asks your AI model to look at the host: its ports, services and links. The answer is saved in the **Analysis** tab, with earlier runs below it. If the host's type is still **unknown**, Analyze fills it in from the AI's answer. It never changes a type that is already set. See **[[AI Assistant]]**.
 
 ## Static vs dynamic
 
-Set a subnet's **DHCP range** (edit the subnet with the ✎ pencil). Hosts inside it classify as **dynamic**, outside as **static**. This scopes change alerts (you usually only care about static devices changing). Hosts outside every subnet, or in a subnet with no DHCP range, read as **unknown**.
+Set a subnet's **DHCP range** on the **Subnets** page. Hosts inside it are **dynamic**, outside it **static**. This scopes change alerts (you usually only care about static devices changing). Hosts outside every subnet, or in a subnet with no DHCP range, are **unknown** (no badge; **Unclassified** in the filter).
 
-## Multi-homed devices (aliases)
+A **⚠** next to a host's type means a **DHCP warning** — for example a server on a pool address. Hover for the reason. See **[[Subnets and IP History]]**.
 
-A machine with two IPs? **⇌ Merge** them so it shows as one host with alias IPs, instead of two separate rows.
+## Devices with two addresses (merge)
+
+A machine with two IPs (for example wired and Wi-Fi)? Open one and click **⇌ Merge**. Pick the other one under **Merge into it (delete)**: that entry is deleted and its connections, ports, services and aliases move to the one you keep. It then shows as one host with an extra address:
+
+- In the table, **▶ +1** next to the IP shows the extra addresses, each with its own liveness dot.
+- Each address is pinged and scanned on its own, and **keeps its own ports**. The **Ports** tab lists them under **Main address** and **Second address**. In the table, a second address's port badge says which address it's on when you hover it.
+- Click **×** on an extra address in the panel to remove it.
 
 ## Bulk actions
 
-- **Select all** / tick individual rows → **Delete selected** to clear many hosts at once.
-- Manually-added hosts are tagged `manual` until a scan confirms them (finds a MAC), then they become `scanned`.
+- **Select all** / tick rows → **Delete selected** removes many hosts at once.
+- Hosts you add by hand are tagged **manual** until a scan confirms them (finds a MAC); then they count as scanned.
 
 ## Add a host manually
 
-**+ Add Host** for something Boltarr can't scan (or hasn't yet). Useful for documenting devices before a scan, or things off-subnet.
+**+ Add Host** for something Boltarr can't scan (or hasn't yet). Useful for documenting devices before a scan, or things outside your subnets. You can leave the IP blank for a device with no IP (for example an unmanaged switch) — it shows on the map as a placeholder.
 
 ## Related
 
 - Host up/down and uptime history: **[[Services and Monitoring]]**.
 - Draw hosts on the map: **[[Topology and VLANs]]**.
+- Find any host fast: **[[Search and Export]]**.

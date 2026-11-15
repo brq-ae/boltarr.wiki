@@ -1,17 +1,32 @@
 # SSH Key Management
 
-Boltarr can keep a small inventory of SSH public keys and which hosts they should have access to, then hand you a ready-to-deploy `authorized_keys` file per host. It's a convenience/record-keeping tool — Boltarr doesn't connect to your hosts.
+Boltarr can keep a small list of SSH public keys and which hosts (and users) they should have access to. For any host it then gives you a ready-to-use `authorized_keys` file. It's a record-keeping helper — Boltarr never connects to your hosts and never needs their passwords.
+
+> Only **public** keys are stored — never private keys.
 
 ## Store keys
 
-The **SSH Keys** tab lets you add public keys (name + the `ssh-…` public key). Boltarr records a fingerprint for each.
+Open the **SSH Keys** page. Under **Add Public Key**, enter a **Label** (for example "Work laptop") and the **Public Key** (one line, like `ssh-ed25519 AAAA… me@laptop`), then click **Add Key**.
+
+Boltarr checks the key looks right (type, key, optional comment, all on one line) and refuses anything else. Each key in **Registered Public Keys** shows its fingerprint, with buttons to **👁 Show key**, **⎘ Copy key** and **✕ Remove** (on narrow screens they're in the **⋮** menu). Removing a key also removes it from every host it was given to.
+
+> 📷 **Screenshot to add:** the SSH Keys page with two demo keys registered and the Add Public Key form
 
 ## Grant access
 
-For a given host, assign which keys should be allowed and under which username (default `root`). Boltarr tracks these mappings.
+Open a host's panel and go to its **SSH** tab. Pick a **Key**, enter the **Username** (default `root`), and click **+ Grant Access**. Do this for each key and user. The tab groups the keys by username; **✕** removes one.
+
+Usernames are checked too: letters, digits, `_`, `.` and `-`, starting with a letter or `_`.
 
 ## Deploy
 
-For any host, Boltarr can produce the `authorized_keys` content for a user — the assigned public keys, one per line, ready to drop into `~/.ssh/authorized_keys` on that machine. You copy/deploy it yourself (via your own SSH/config-management), so Boltarr never needs credentials to your hosts.
+For each username in a host's **SSH** tab you get two buttons:
 
-> Only **public** keys are stored — never private keys.
+- **Download** — saves an `authorized_keys` file with that user's keys, one per line. Copy it to `~/.ssh/authorized_keys` on the host yourself.
+- **Copy deploy cmd** — copies a one-line command to run **on the host** (as root or with `sudo`). It downloads the keys from Boltarr with `curl`, adds them to that user's `~/.ssh/authorized_keys` (creating the folder if needed), removes duplicates and fixes the file's owner and permissions. The host must be able to reach Boltarr for this to work.
+
+> **Login turned on?** The copied command fetches the keys without logging in, so Boltarr refuses it and no keys are added. Use **Download** instead.
+
+Deleting a host also removes its SSH key assignments.
+
+> 📷 **Screenshot to add:** a host's SSH tab with keys granted to the root user and the Copy deploy cmd / Download buttons
