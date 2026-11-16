@@ -18,7 +18,7 @@ Click anywhere else on a row to edit the subnet.
 
 **Deleting a subnet** asks first and names what goes with it. Its hosts **stay** in Boltarr; the subnet entry, its scan history and any scan schedules for it are deleted.
 
-> 📷 **Screenshot to add:** the Subnets page with two demo subnets, one with a DHCP pool bar in amber and one scan running (Stop button with progress)
+![the Subnets page with two demo subnets, one with a DHCP pool bar in amber and one scan running (Stop button with progress)](images/subnets-running.png)
 
 ## Adding or editing a subnet
 
@@ -58,7 +58,7 @@ Where you see them:
 
 **Has a DHCP reservation inside the pool?** Then the warning doesn't apply. Click **Don't warn about this host** in the warning box of its panel, or tick **Don't show DHCP warnings for this host** in **Edit Host**. Untick it there to turn warnings back on.
 
-> 📷 **Screenshot to add:** a host panel's Info tab with the DHCP warning box and the "Don't warn about this host" button
+![a host panel's Info tab with the DHCP warning box and the "Don't warn about this host" button](images/host-dhcp-warning.png)
 
 ## IP History
 
@@ -83,4 +83,4 @@ You can also open it from a subnet's **⋮ → ◷ IP History** on the Subnets p
 
 **Change the limits** in **Settings → 🕓 IP History**: **Stale after** (default 30 days) and **gone after** (default 60 days).
 
-> 📷 **Screenshot to add:** Hosts → IP History for a demo subnet, with the status chips and a mix of In use, Stale and Gone rows
+![Hosts → IP History for a demo subnet, with the status chips and a mix of In use, Stale and Gone rows](images/ip-history.png)

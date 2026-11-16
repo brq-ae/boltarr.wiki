@@ -4,7 +4,7 @@
 
 This wiki shows you how to use Boltarr, from install to day-to-day. New here? Follow the path below.
 
-> 📷 **Screenshot to add:** the Boltarr dashboard (Topology graph with the sidebar and top bar) as a first look.
+![the Boltarr dashboard (Topology graph with the sidebar and top bar) as a first look](images/home-dashboard.png)
 
 ## Start here
 

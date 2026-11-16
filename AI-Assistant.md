@@ -38,7 +38,7 @@ You can also set the AI up with environment variables (`LLM_PROVIDER`, `LLM_BASE
 
 > Changing the **Base URL** while an API key is saved? Boltarr won't send the saved key to the new address on its own. Type the key again, or tick **Send my saved AI key to this new address.** See **[[Login and Security]]**.
 
-> 📷 **Screenshot to add:** Settings → 🤖 AI with Ollama selected, showing the Context line ("This model can read up to … tokens. Loaded now with …, all on the GPU.").
+![Settings → 🤖 AI with Ollama selected, showing the Context line ("This model can read up to … tokens. Loaded now with …, all on the GPU.")](images/settings-ai.png)
 
 ### Context size (Ollama)
 
@@ -69,7 +69,7 @@ For OpenAI-compatible and Anthropic models, Boltarr doesn't know the window size
 
 Click **💬 Chat** in the top bar. The **Network Assistant** opens beside the page. Pick a model in its header, type a question, and press **Send**.
 
-> 📷 **Screenshot to add:** the chat panel (wide view) answering "what's down right now?", with a formatted table and an AI card below it.
+![the chat panel (wide view) answering "what's down right now?", with a formatted table and an AI card below it](images/chat-wide.png)
 
 ### What the chat knows
 
@@ -129,7 +129,7 @@ Every change card also has **Cancel**.
 - If a model writes a suggestion slightly wrong, Boltarr still reads it when it can. If it can't, you get a note to ask again. A suggestion Boltarr won't do shows **⚠ Suggested action not possible:** and the reason.
 - Names you set with a card stay: later scans don't overwrite them.
 
-> 📷 **Screenshot to add:** a "Change the note" card with the From → To lines and the Add to note / Replace note / Cancel buttons.
+![a "Change the note" card with the From → To lines and the Add to note / Replace note / Cancel buttons](images/chat-note-card.png)
 
 ---
 
@@ -139,7 +139,7 @@ Every change card also has **Cancel**.
   - If the host's device type is still **unknown**, Analyze fills it in from the answer. It **never overwrites** a type you (or a card) set.
 - **Analyze Network:** on **Topology**, click **⬡ Analyze Network**, pick a model, and click **↻ Run Analysis**. You get a big-picture look across everything Boltarr has found. It uses the **Long timeout**, and the same size limits as the chat, so it works on big networks too. The last saved analysis is shown when you open it.
 
-> 📷 **Screenshot to add:** a host panel's Analysis tab with an answer and the "Earlier" list.
+![a host panel's Analysis tab with an answer and the "Earlier" list](images/host-analysis-tab.png)
 
 ---
 
@@ -152,7 +152,7 @@ Every outage in a service's or host's panel has an **Explain** link.
 
 The facts are always shown under **What Boltarr found**, so you can check the AI's answer against them. **Without an AI, you still get the facts.** **Explain again** (with a model picker) asks for a fresh answer.
 
-> 📷 **Screenshot to add:** an outage with Explain open, showing "Likely cause" and "What Boltarr found".
+![an outage with Explain open, showing "Likely cause" and "What Boltarr found"](images/explain-outage.png)
 
 ---
 

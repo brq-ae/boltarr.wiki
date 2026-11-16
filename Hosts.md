@@ -29,7 +29,7 @@ You don't have to open a dialog to fix a detail. Hover over a cell and click the
 
 An open detail panel for the same host updates straight away.
 
-> 📷 **Screenshot to add:** a Hosts table row with the ✎ pen open on the Hostname cell
+![a Hosts table row with the ✎ pen open on the Hostname cell](images/hosts-pen-edit.png)
 
 ## Names you set stay
 
@@ -45,7 +45,7 @@ Boltarr still keeps the name the **network** reports (what the device calls itse
 
 Names that were already in Boltarr before v0.27.0 count as yours, so nothing changes by itself after the update.
 
-> 📷 **Screenshot to add:** a hostname with a dotted underline and its "Network name: …" tooltip showing
+![a hostname with a dotted underline and its "Network name: …" tooltip showing](images/hosts-net-name-tooltip.png)
 
 ## Editing a host
 
@@ -62,7 +62,7 @@ Names that were already in Boltarr before v0.27.0 count as yours, so nothing cha
 - **Show on public status page** + a **Public name** — see **[[Public Status Page]]**.
 - **Gateway (Level 1)** — marks the root of your network hierarchy (see **[[Topology and VLANs]]**).
 
-> 📷 **Screenshot to add:** the Edit Host dialog showing "Network name: …" with the (?) under the Hostname box
+![the Edit Host dialog showing "Network name: …" with the (?) under the Hostname box](images/edit-host-netname.png)
 
 ## Analyze (AI)
 

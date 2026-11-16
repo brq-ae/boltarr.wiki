@@ -17,7 +17,7 @@ Results are grouped into **Hosts** and **Services**, best matches first (an exac
 - **+N more hosts — show all in Hosts** (or services) opens that page with its filter set to the same text. The Hosts and Services filter boxes use the same matching as the search.
 - **Esc** closes the list.
 
-> 📷 **Screenshot to add:** the top-bar search open with "nas" typed, showing a Hosts group and a Services group
+![the top-bar search open with "nas" typed, showing a Hosts group and a Services group](images/search-topbar.png)
 
 ## The Search page
 
@@ -25,7 +25,7 @@ The drop-down shows up to 8 results per group. To see **all** of them, click **S
 
 The Search page lists every matching host (with its type) and service, with no limit. Keep typing in its box to narrow it down. Click a row — or **Tab** to it and press **Enter** — to open its details.
 
-> 📷 **Screenshot to add:** the Search page with a search for a vendor name listing several hosts and a service
+![the Search page with a search for a vendor name listing several hosts and a service](images/search-page.png)
 
 ## Export (CSV / JSON)
 
@@ -43,7 +43,7 @@ What you get:
 
 The file is named after the table and the date, for example `boltarr-hosts-2026-11-15.csv`. The export is built in your browser from what's on screen, so nothing extra is sent to the server.
 
-> 📷 **Screenshot to add:** the ⤓ Export ▾ menu open on the Hosts page, showing CSV and JSON
+![the ⤓ Export ▾ menu open on the Hosts page, showing CSV and JSON](images/export-menu.png)
 
 ## Table columns and small screens
 
@@ -55,7 +55,7 @@ The **Hosts** and **Services** tables keep one line per cell. A long value ends 
 - **IP History** scrolls sideways on narrow screens.
 - Table headers, and the toolbars on **Topology → Hierarchy**, **Scans → Schedules** and **Scans → Changes**, stay in place while the list scrolls.
 
-> 📷 **Screenshot to add:** the Columns ▾ menu on a narrow screen, with one column greyed out and one pinned with 📌
+![the Columns ▾ menu on a narrow screen, with one column greyed out and one pinned with 📌](images/columns-narrow.png)
 
 ## Related
 

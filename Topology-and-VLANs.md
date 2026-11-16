@@ -15,7 +15,7 @@ The **Topology** page draws your network as an interactive graph. It has two vie
 - **Node color** shows the device type (router, server, container, workstation, camera, tv, AP…). Open **Legend** to see the colors.
 - **⬡ Analyze Network** asks your AI model to review the whole network. See **[[AI Assistant]]**.
 
-> 📷 **Screenshot to add:** the Topology toolbar (Graph | Hierarchy, Analyze Network, VLANs, Link, Multi-Link, Save Layout) above a small demo map
+![the Topology toolbar (Graph | Hierarchy, Analyze Network, VLANs, Link, Multi-Link, Save Layout) above a small demo map](images/topology-toolbar.png)
 
 ### Drawing links
 
@@ -40,7 +40,7 @@ On the **Subnets** page, click the **👁** in a subnet's **Map** column to hide
 - **Link** / **Multi** on a row jump to the graph to draw a link from that device.
 - **↻ Recalculate** rebuilds the tree; **⎙ Print / PDF** prints it.
 
-> 📷 **Screenshot to add:** Topology → Hierarchy with a gateway at L1, a switch at L2 and a few devices under it
+![Topology → Hierarchy with a gateway at L1, a switch at L2 and a few devices under it](images/topology-hierarchy.png)
 
 ## Modeling containers & VMs
 

@@ -16,7 +16,7 @@ Then **subscribe to your topic** in the ntfy mobile/desktop app to receive alert
 
 **Changing the server?** A saved token is hidden and is **not** sent to a new server address on its own. Type the token again, or tick **Send my saved ntfy token to this new address**. This stops a typo or a changed address from leaking your token.
 
-> 📷 **Screenshot to add:** Settings → 📱 Notifications (ntfy) with example values (server https://ntfy.sh, topic my-boltarr-alerts) and the "Last send OK" line under Send test.
+![Settings → 📱 Notifications (ntfy) with example values (server https://ntfy.sh, topic my-boltarr-alerts) and the "Last send OK" line under Send test](images/settings-notifications.png)
 
 ## Global alert behavior
 

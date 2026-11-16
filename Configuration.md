@@ -4,7 +4,7 @@
 
 *Settings, grouped into collapsible sections you expand one at a time.*
 
-> 📷 **Screenshot to add:** an up-to-date ⚙ Settings window showing the full list of sections (General, Login, Security, AI, Notifications, Public status page, Liveness, IP History, Changes, Data) and the Cancel / Apply / Save buttons.
+![an up-to-date ⚙ Settings window showing the full list of sections (General, Login, Security, AI, Notifications, Public status page, Liveness, IP History, Changes, Data) and the Cancel / Apply / Save buttons](images/settings-overview.png)
 
 Almost everything is set from **⚙ Settings** (bottom of the sidebar). Boltarr stores it in **`data/config.yaml`**. In Docker, environment variables can override the file. That's handy for AI setup.
 

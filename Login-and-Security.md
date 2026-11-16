@@ -19,7 +19,7 @@ Login is **optional**, with one admin account (username + password).
 - **Upgraded from an older version:** login stays off, so nothing changes by itself. Turn it on in **Settings → 🔒 Login**.
 - While login is off, a bar at the top says **🔓 Boltarr has no password — anyone on your network can change it.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser.
 
-> 📷 **Screenshot to add:** the "Welcome — create your admin login" screen on a fresh install.
+![the "Welcome — create your admin login" screen on a fresh install](images/welcome-setup.png)
 
 ### Turn login on
 
@@ -33,7 +33,7 @@ How it works:
 - **Change password** (current password + new one twice) logs out every **other** browser. The one you're using stays in.
 - **Turn off login** needs the current password.
 
-> 📷 **Screenshot to add:** Settings → 🔒 Login with login on (Change password, Login service in front, Turn login off).
+![Settings → 🔒 Login with login on (Change password, Login service in front, Turn login off)](images/settings-login.png)
 
 ### Login service in front (trusted proxy)
 
@@ -91,7 +91,7 @@ Every Boltarr page tells your browser exactly what it may load (a *Content Secur
 
 ### Settings → 🛡 Security
 
-> 📷 **Screenshot to add:** Settings → 🛡 Security with Allowed dashboards and the Strict mode box.
+![Settings → 🛡 Security with Allowed dashboards and the Strict mode box](images/settings-security.png)
 
 - **Allowed dashboards** — want to show Boltarr inside a dashboard like Homarr, Organizr or Home Assistant? Add the dashboard's address to **Dashboard addresses**, exactly as it appears in your browser's address bar (e.g. `https://homarr.example`, `http://10.0.0.5:7575`). Separate several with commas. With login on, the dashboard should be on the same domain as Boltarr (e.g. both under `example.com`); otherwise the browser won't keep you logged in inside the frame.
 - **Strict mode** — shows whether it's on, and lists anything the browser blocked. **Show details** opens the list; **Clear** empties it. An empty list is what you want.

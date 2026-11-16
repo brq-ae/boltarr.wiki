@@ -27,7 +27,7 @@ Turn on **monitoring** for a service and Boltarr checks it on a timer. Use the *
 
 While a service is monitored, its **Status** (running / stopped) is set by the monitor. You can't change it by hand.
 
-> 📷 **Screenshot to add:** the Services table with the Monitor and Public switches, showing one service On, one Paused (grey) and one Maint (orange).
+![the Services table with the Monitor and Public switches, showing one service On, one Paused (grey) and one Maint (orange)](images/services-table.png)
 
 ### How it's checked
 
@@ -52,7 +52,7 @@ Each service has an optional **Accepted replies** box (HTTP(S) checks only). It 
 
 Use it to be **stricter** (e.g. `200-299`, so a login page or redirect counts as down), or to **allow** a number that is normal for your app (e.g. a service that always answers 503 on its front page). The **hints** link next to the box opens a short guide to the common reply numbers.
 
-> 📷 **Screenshot to add:** the "Accepted replies — hints" popup open over the service panel.
+![the "Accepted replies — hints" popup open over the service panel](images/accepted-replies-hints.png)
 
 ### "Not set up"
 
@@ -95,7 +95,7 @@ While paused there are **no alerts**, and the paused time is **left out of uptim
 
 You can also pause from the AI chat (**[[AI Assistant]]**): it suggests a card, and nothing happens until you click **Do it**.
 
-> 📷 **Screenshot to add:** the "Pause monitoring" box with a Reason and an Until time filled in.
+![the "Pause monitoring" box with a Reason and an Until time filled in](images/pause-box.png)
 
 ## Host up/down & uptime (liveness)
 

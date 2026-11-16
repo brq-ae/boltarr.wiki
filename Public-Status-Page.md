@@ -44,7 +44,7 @@ Like the ntfy token, a saved status page token is not sent to a new URL on its o
 
 Boltarr pushes on any status change plus a heartbeat at least every ~60s — so the page stays fresh even if you lengthen the [probe interval](Services-and-Monitoring#how-often); only *detection* slows, not the page. One push can be up to **4 MB**, enough for large pages. (Older status app images allowed 512 KB — if you see *"The status page refused the update as too big (413)"*, update the status app image.)
 
-> 📷 **Screenshot to add:** Settings → 🌐 Public status page with an example LAN URL (http://192.168.1.20:12102), the "may be out of date" minutes box, and "Last push OK" under Push now.
+![Settings → 🌐 Public status page with an example LAN URL (http://192.168.1.20:12102), the "may be out of date" minutes box, and "Last push OK" under Push now](images/settings-statuspage.png)
 
 ## The page
 
@@ -69,9 +69,9 @@ See [Pause and maintenance](Services-and-Monitoring#pause-and-maintenance).
 
 **"Status may be out of date".** If no update has arrived from Boltarr for a while (5 minutes by default, set in Boltarr), an amber banner (the Maintenance colour) reads *"Status may be out of date — last update N min ago"*. It means Boltarr is stopped, or can't reach the status app — visitors know the page may not be current. It goes away by itself with the next push.
 
-> 📷 **Screenshot to add:** the public page showing a paused service tagged "Maintenance" with its note, next to normal services.
+![the public page showing a paused service tagged "Maintenance" with its note, next to normal services](images/statuspage-maint-crop.png)
 
-> 📷 **Screenshot to add:** the amber "Status may be out of date — last update N min ago" banner at the top of the page.
+![the amber "Status may be out of date — last update N min ago" banner at the top of the page](images/statuspage-stale.png)
 
 > **Router/AP/switch showing under "Hosts" instead of "Networking"?** Set the host's **device type** correctly (Edit Host), then push again. See **[[Troubleshooting]]**.
 

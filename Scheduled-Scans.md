@@ -24,7 +24,7 @@ Create as many schedules as you like — for example a light hourly sweep plus a
 - **Enabled** — untick to pause the schedule without deleting it.
 - **🔕 Silent: record changes, send no alert** — the scan runs and records changes as usual, but sends no ntfy alert. Its changes still show in the Changes tab and in the daily digest. This also applies to **Run now**.
 
-> 📷 **Screenshot to add:** the New schedule dialog filled in for a nightly Full scan, with an active window and the Silent box visible
+![the New schedule dialog filled in for a nightly Full scan, with an active window and the Silent box visible](images/schedule-new.png)
 
 ## Reading a schedule
 

@@ -119,7 +119,7 @@ Check, in order:
 6. **Silent schedules** — scans from a **🔕 Silent** schedule send no scan summary (their changes still go into the digest).
 7. **Service-down alerts** need the service **monitored** (not paused, not "Not set up"), and only fire after the grace period (**Alert after service down for**). If its host is offline and the host's offline alert was sent, the service alerts are held — you get the one host alert instead.
 
-> 📷 **Screenshot to add:** the red "Last send failed …" line under Send test in Settings → 📱 Notifications (ntfy), with an example error.
+![the red "Last send failed …" line under Send test in Settings → 📱 Notifications (ntfy), with an example error](images/troubleshooting-ntfy.png)
 
 ## The AI says it "ran out of room"
 

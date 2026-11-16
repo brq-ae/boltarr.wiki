@@ -19,7 +19,7 @@ Open the **⊞ Subnets** page and click **+ Add subnet**. Enter:
 - *(optional)* **Description** — for example `Main home network`
 - *(optional)* **DHCP range** — for example `192.168.1.100` to `192.168.1.254`. Addresses inside it count as **dynamic**, outside it as **static**. It's worth filling in: it scopes alerts, powers the DHCP warnings and limits **IP History** to your fixed addresses. See **[[Subnets and IP History]]**.
 
-> 📷 **Screenshot to add:** the Add Subnet dialog filled in with Home LAN, 192.168.1.0/24 and a DHCP range of 192.168.1.100 to 192.168.1.254
+![the Add Subnet dialog filled in with Home LAN, 192.168.1.0/24 and a DHCP range of 192.168.1.100 to 192.168.1.254](images/add-subnet.png)
 
 ## 3. Run a scan
 
@@ -47,7 +47,7 @@ Open the **Hosts** page — every discovered device is listed with its IP, hostn
 - Hover over a cell and click the **✎** pen to fix a name, type, vendor, OS, MAC or note right in the table. Or click a host and use **Edit** for everything else. A name you type stays — later scans won't overwrite it. See **[[Hosts]]**.
 - The **🔍** search in the top bar (or press `/`) finds any host or service by IP, name, MAC, vendor and more. See **[[Search and Export]]**.
 
-> 📷 **Screenshot to add:** the Hosts page right after a first scan, with a few hosts and their liveness dots
+![the Hosts page right after a first scan, with a few hosts and their liveness dots](images/first-scan-hosts.png)
 
 ## 5. Where to go next
 

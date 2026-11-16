@@ -10,7 +10,7 @@ Open the **SSH Keys** page. Under **Add Public Key**, enter a **Label** (for exa
 
 Boltarr checks the key looks right (type, key, optional comment, all on one line) and refuses anything else. Each key in **Registered Public Keys** shows its fingerprint, with buttons to **👁 Show key**, **⎘ Copy key** and **✕ Remove** (on narrow screens they're in the **⋮** menu). Removing a key also removes it from every host it was given to.
 
-> 📷 **Screenshot to add:** the SSH Keys page with two demo keys registered and the Add Public Key form
+![the SSH Keys page with two demo keys registered and the Add Public Key form](images/ssh-keys-page.png)
 
 ## Grant access
 
@@ -29,4 +29,4 @@ For each username in a host's **SSH** tab you get two buttons:
 
 Deleting a host also removes its SSH key assignments.
 
-> 📷 **Screenshot to add:** a host's SSH tab with keys granted to the root user and the Copy deploy cmd / Download buttons
+![a host's SSH tab with keys granted to the root user and the Copy deploy cmd / Download buttons](images/host-ssh-tab.png)

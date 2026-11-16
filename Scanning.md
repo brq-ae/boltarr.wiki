@@ -45,7 +45,7 @@ Click **▶ Run scan**. Boltarr switches to the **Scan Log** so you can watch it
 
 Every option is checked before it reaches nmap. A value nmap wouldn't accept (or that could sneak in extra nmap options) is refused with a message naming the setting.
 
-> 📷 **Screenshot to add:** Scans → Run with the Standard profile picked, showing the Time limit per host field and the Command preview
+![Scans → Run with the Standard profile picked, showing the Time limit per host field and the Command preview](images/scans-run.png)
 
 ## One scan at a time
 
@@ -55,7 +55,7 @@ Boltarr runs **one scan at a time**, so scans never fight over the network or ov
 - A **scheduled** scan that comes due while another scan is running **waits in a queue**. It shows as **waiting** in the Scan Log ("waiting for the scan before it to finish") and starts by itself when the one before it ends. Click **■** on it if you don't want it to run.
 - **Probes** of a single host (see below) can run alongside a scan.
 
-> 📷 **Screenshot to add:** Scan Log with one scan running (progress bar) and a scheduled scan below it marked "waiting"
+![Scan Log with one scan running (progress bar) and a scheduled scan below it marked "waiting"](images/scan-log-running.png)
 
 ## Scan profiles
 
@@ -88,7 +88,7 @@ Use **■** to stop a running or waiting scan. A running scan can't be deleted �
 
 **Old runs are cleaned up by themselves:** Boltarr keeps scan history for **90 days**, and **skipped** runs for **7 days**. This only removes the log entries; your hosts, ports and change history stay.
 
-> 📷 **Screenshot to add:** Scan Log showing a "completed with problems" run with the ⚠ list opened, and an "error" run with nmap's message in red
+![Scan Log showing a "completed with problems" run with the ⚠ list opened, and an "error" run with nmap's message in red](images/scan-log-problems.png)
 
 ## Probing a single host
 

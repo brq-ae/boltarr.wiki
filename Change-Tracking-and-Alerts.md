@@ -58,7 +58,7 @@ If there's nothing to report, no digest is sent. If ntfy can't be reached, Bolta
 
 **Preview digest** shows what the digest would say right now, using what's on screen. Nothing is sent and nothing is marked as reported. **Past digests** below it lists earlier digests that had an AI summary.
 
-> 📷 **Screenshot to add:** Settings → 🔔 Changes with the digest options and an open "Preview digest" box.
+![Settings → 🔔 Changes with the digest options and an open "Preview digest" box](images/settings-changes-digest.png)
 
 ## Typical setup
 

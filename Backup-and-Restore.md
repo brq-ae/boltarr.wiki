@@ -9,7 +9,7 @@ All of it is in **⚙ Settings → 🗄 Data**:
 - **↺ Reset all uptime** — start every uptime history fresh.
 - **↺ Factory reset** — wipe all network data.
 
-> 📷 **Screenshot to add:** Settings → 🗄 Data with the Backup, Restore, Reset all uptime and Factory reset buttons.
+![Settings → 🗄 Data with the Backup, Restore, Reset all uptime and Factory reset buttons](images/settings-data.png)
 
 ---
 
@@ -31,7 +31,7 @@ Good to know:
 - Untick **Protect with a password** and Boltarr warns you: anyone who gets the file can read your tokens and keys. Keep it private.
 - Inside the zip: `boltarr.db`, `config.yaml`, and a small `manifest.json` that records when the backup was made and by which Boltarr version.
 
-> 📷 **Screenshot to add:** the "⬇ Download backup" window with "Protect with a password" ticked.
+![the "⬇ Download backup" window with "Protect with a password" ticked](images/backup-download.png)
 
 ---
 
@@ -54,7 +54,7 @@ Then you see what's in it:
   - Made by an **older** Boltarr: it's upgraded automatically while restoring.
   - Made by a **newer** Boltarr: it usually works, but update Boltarr first if you can.
 
-> 📷 **Screenshot to add:** the "⬆ Restore from backup" window showing the backup facts and the Now / After restore table.
+![the "⬆ Restore from backup" window showing the backup facts and the Now / After restore table](images/restore-window.png)
 
 ### 2. Restore
 
@@ -96,7 +96,7 @@ Boltarr checks the backup before it touches anything. In all of these cases **no
 
 The built-in scan profiles come back on their own. No restart is needed. Like a restore, a factory reset is refused while a scan is running.
 
-> 📷 **Screenshot to add:** the "↺ Factory reset" window with Keep settings and the DELETE box.
+![the "↺ Factory reset" window with Keep settings and the DELETE box](images/factory-reset.png)
 
 ---
 
