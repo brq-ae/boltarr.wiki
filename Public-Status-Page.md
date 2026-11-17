@@ -67,6 +67,13 @@ The top banner reads **All systems operational**, **Some systems are down**, or 
 
 See [Pause and maintenance](Services-and-Monitoring#pause-and-maintenance).
 
+**Maintenance planned in Boltarr** *(v0.28.0)*. When you plan maintenance in Boltarr (**Services → 🗓 Maintenance**) and it covers a public service or device, the page shows it by itself:
+
+- **Before:** under **Upcoming maintenance**, with its time and your note, and on the month calendar.
+- **During:** the **Maintenance in progress** banner, and the covered items tagged orange **Maintenance**.
+
+It only shows public items. Maintenance that covers nothing public isn't sent to the page at all. You can't edit these windows on the status page; change them in Boltarr. See [Planned maintenance](Services-and-Monitoring#planned-maintenance).
+
 **"Status may be out of date".** If no update has arrived from Boltarr for a while (5 minutes by default, set in Boltarr), an amber banner (the Maintenance colour) reads *"Status may be out of date — last update N min ago"*. It means Boltarr is stopped, or can't reach the status app — visitors know the page may not be current. It goes away by itself with the next push.
 
 ![the public page showing a paused service tagged "Maintenance" with its note, next to normal services](images/statuspage-maint-crop.png)
@@ -91,7 +98,7 @@ The status page has its own **admin panel** — use the **Login** button on the 
 
 - **Announcements** — post a banner (**Info / Maintenance / Critical**) with an optional start/end time. Shows at the top of the page.
 
-- **Maintenance schedule** — schedule **planned, announced** maintenance: one-off or recurring (**daily / weekly / monthly-by-date / monthly-Nth-weekday**) with a start/end time. Visitors see an upcoming list, a month calendar, and an "in progress" banner while a window is live. The status page's own **timezone** is set here (**Change zone**); it drives the calendar and maintenance windows.
+- **Maintenance schedule** — schedule **planned, announced** maintenance directly on the status page (for work Boltarr doesn't need to know about; otherwise plan it in Boltarr, see above): one-off or recurring (**daily / weekly / monthly-by-date / monthly-Nth-weekday**) with a start/end time. Visitors see an upcoming list, a month calendar, and an "in progress" banner while a window is live. The status page's own **timezone** is set here (**Change zone**); it drives the calendar and maintenance windows.
 
 - **Automated maintenance** — recurring **expected** downtime you *don't* want to announce (e.g. a nightly backup). Choose the **services/hosts it covers** and the days + time window. While a covered item dips *inside* its window, its **incident, tick square, and live dot turn amber "Scheduled maintenance"** instead of red — the downtime still **counts toward uptime**; only the *cause* is relabelled. If it runs **past** the window, the overrun stays red (so a genuinely long night still stands out). Never appears on the public calendar.
 

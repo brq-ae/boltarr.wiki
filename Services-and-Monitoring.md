@@ -97,6 +97,46 @@ You can also pause from the AI chat (**[[AI Assistant]]**): it suggests a card, 
 
 ![the "Pause monitoring" box with a Reason and an Until time filled in](images/pause-box.png)
 
+## Planned maintenance
+
+*New in v0.28.0.* Know you'll be working on something next Sunday night? Plan it ahead, and Boltarr pauses and resumes monitoring for you.
+
+Open **Services → 🗓 Maintenance → ＋ Plan maintenance** and fill in:
+
+- **Title**: e.g. "NAS disk upgrade". It's shown on the status page and as the pause reason.
+- **Note** *(optional)*: e.g. "Files and photos are unavailable meanwhile". Also shown on the status page.
+- **Starts / Ends**: in Boltarr's timezone (**Settings → General**).
+- **Devices** and/or **Services**: what the work covers. Picking a device covers **all its services**. Each list has a filter box, and ticked items stay at the top.
+
+![the Plan maintenance form with a title, note, start and end, one device and one service ticked](images/maint-form.png)
+
+**What happens:**
+
+| When | What Boltarr does |
+|---|---|
+| **Before it starts** | Nothing changes yet. The status page lists it under **Upcoming maintenance**. |
+| **While it runs** | Each covered service that is being monitored pauses with the title as its reason: orange **Maint**, **no alerts**, no downtime counted (see [Pause and maintenance](#pause-and-maintenance)). The covered devices' "went offline" / "back online" alerts are held. |
+| **When it ends** | Monitoring comes back on by itself. A covered device that is **still offline** sends its normal "went offline" alert then. |
+
+The list shows each window as **Planned**, **In progress** or **Done**, with what it covers and your note:
+
+- **In progress**: **+30 min** and **+1 h** if you're running late, **✎ Edit** (title, note and end; what it covers can't change once it has started), and **✓ Done** to end it now.
+- **Planned**: **✎ Edit** or **Delete**.
+- **Done**: stays in the list for 14 days, then goes by itself. **Remove** takes it away sooner.
+
+![the Planned maintenance list with one window in progress and one planned](images/maint-list.png)
+
+A line above the Services table shows maintenance in progress, or the next one coming up this week. Click it to open the list.
+
+![the Services page with the "Maintenance in progress" line above the table](images/maint-banner.png)
+
+Good to know:
+
+- If you pause or resume a covered service **by hand** during the window, it stays the way you set it. The window won't turn it back on.
+- A service that's **off** (not monitored) stays off.
+- Windows start and end within a minute of their time. If Boltarr was stopped through the whole window, it simply ends when Boltarr starts again.
+- On the **[[Public Status Page]]** only **public** services and devices are shown. Maintenance that covers nothing public stays private.
+
 ## Host up/down & uptime (liveness)
 
 A light background **ping sweep** (`nmap -sn`) marks every known host online/offline — the dot next to each IP. Configure it in **Settings → 📡 Liveness** (**Sweep every** N minutes, default 3; **offline after** N missed sweeps, default 3).
