@@ -6,7 +6,15 @@ Once Boltarr is running (see **[[Installation]]**), here's how to discover your 
 
 Go to `http://<host-ip>:12100`. The left sidebar has the main pages — **Topology, Services, Hosts, Subnets, Scans, SSH Keys** — and ⚙ **Settings** at the bottom. On a phone, the main pages are in the bar at the bottom of the screen.
 
-Nothing is scanned yet. Start by telling Boltarr what to scan.
+**On a brand-new install, a 👋 Welcome window opens first.** It asks three things:
+
+- **Your timezone**, already filled in from your browser. Boltarr uses it for schedule times and every time it shows.
+- **How much to show**: Basic, Intermediate or Advanced (see **[[View Levels]]**).
+- **Your network**, already filled in from the network Boltarr itself is on, for example `192.168.1.0/24`. The **(?)** next to it explains what it means. Most people can leave it as it is.
+
+Click **Add my network**: Boltarr saves your timezone, adds the network and opens the **Subnets** page. Press **▶ Scan** on its row and skip to step 3 below. **Skip** closes the window without adding anything; you can open it again any time from **Settings → General → 👋 Welcome → Show the welcome again**.
+
+Skipped it, or upgraded from an older version? Add your network by hand:
 
 > **Tip:** set your timezone first in **Settings → General → 🌍 Timezone** (for example Europe/London). Boltarr uses it for schedule times and for every time it shows.
 

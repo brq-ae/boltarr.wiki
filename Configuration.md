@@ -15,7 +15,7 @@ Almost everything is set from **⚙ Settings** (bottom of the side menu). Boltar
 
 | Tab | Cards | More |
 |---|---|---|
-| **General** | 🌍 Timezone, 👁 View level | below, **[[View Levels]]** |
+| **General** | 🌍 Timezone, 👁 View level, 👋 Welcome (show the welcome window again) | below, **[[View Levels]]**, **[[First Scan]]** |
 | **Alerts** | 📱 Where alerts go (ntfy), ◈ Service alerts (alert after N minutes down, hold when the host is offline), 🔔 Device & network alerts (what alerts, scan summary, daily digest), 🌙 Quiet hours | **[[Notifications]]**, **[[Change Tracking and Alerts]]** |
 | **Monitoring** | ◈ Service checks (how often), 📡 Device up/down (liveness), 🔔 Changes history (what's recorded), 🕓 IP History | **[[Services and Monitoring]]**, **[[Subnets and IP History]]** |
 | **Status page** | 🌐 Public status page: push URL and token, "may be out of date" time | **[[Public Status Page]]** |
