@@ -4,7 +4,7 @@ Boltarr sends alerts to your phone via [ntfy](https://ntfy.sh) — a simple pub/
 
 ## Setup
 
-**Settings → 📱 Notifications (ntfy):**
+**Settings → Alerts → 📱 Where alerts go (ntfy):**
 
 1. **Enabled** — turn it on.
 2. **Server** — `https://ntfy.sh` or your self-hosted URL.
@@ -16,7 +16,7 @@ Then **subscribe to your topic** in the ntfy mobile/desktop app to receive alert
 
 **Changing the server?** A saved token is hidden and is **not** sent to a new server address on its own. Type the token again, or tick **Send my saved ntfy token to this new address**. This stops a typo or a changed address from leaking your token.
 
-![Settings → 📱 Notifications (ntfy) with example values (server https://ntfy.sh, topic my-boltarr-alerts) and the "Last send OK" line under Send test](images/settings-notifications.png)
+![Settings → Alerts → 📱 Where alerts go (ntfy) with example values (server https://ntfy.sh, topic my-boltarr-alerts) and Send test](images/settings-notifications.png)
 
 ## Global alert behavior
 
@@ -48,7 +48,7 @@ An alert only counts as sent once ntfy accepts it. If ntfy is down or the networ
 - **Recoveries** and **host offline/online** alerts are kept and sent later as one message, titled *"Alerts that couldn't be sent earlier (N)"*.
 - The **daily digest** is retried every minute for the rest of the day.
 
-**Settings → 📱 Notifications (ntfy)** shows the result under **📲 Send test**:
+**Settings → Alerts → 📱 Where alerts go (ntfy)** shows the result under **📲 Send test**:
 
 - **Last send OK** *time* — all good.
 - **Last send failed** *time*: *the error* — in red, with ntfy's own words (wrong topic, login needed, server unreachable…).

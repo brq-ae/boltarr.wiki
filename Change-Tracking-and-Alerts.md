@@ -11,7 +11,7 @@ Boltarr compares every scan with the last known state, records what changed, and
 
 ## Tracking — what gets recorded
 
-**Settings → 🔔 Changes → Record** controls which change types are logged:
+**Settings → Monitoring → 🔔 Changes history** controls which change types are logged:
 
 - **New host** · **Port opened** · **Port closed** · **MAC changed** · **Hostname changed** · **Host offline** · **Host online**
 - **Keep history for** N days (default 90).
@@ -29,7 +29,7 @@ A few rules keep the feed honest:
 
 ## Alerts — what pushes to ntfy
 
-**Settings → 🔔 Changes → Alerts** turns recorded changes into notifications:
+**Settings → Alerts → 🔔 Device & network alerts** turns recorded changes into notifications:
 
 - **Alert for** — scope by classification: **Static hosts only** (default) / **Dynamic hosts only** / **All hosts (static + dynamic)**. Unknown-classified hosts *never* alert. (So "Static only" pings you about your fixed-IP gear but not roaming phones.) A host is static or dynamic from its subnet's DHCP range, or from **Classification** in its **Edit** dialog — see **[[Subnets and IP History]]**.
 - **Per-type toggles** — choose which change types push. Defaults: New host, Port opened, Host offline and Host online on; Port closed, MAC changed and Hostname changed off.
@@ -54,11 +54,11 @@ One message a day, at the time you set. It has up to three sections:
 
 If there's nothing to report, no digest is sent. If ntfy can't be reached, Boltarr keeps trying every minute for the rest of the day.
 
-**AI summary.** Tick **Add a short AI summary to the digest** to put 2–3 plain sentences at the top, written by your AI server (**[[AI Assistant]]**). Pick the model next to it (empty = the default model from **Settings → 🤖 AI**). If the AI doesn't answer within 60 seconds, the digest is sent without it. It's off by default.
+**AI summary.** Tick **Add a short AI summary to the digest** to put 2–3 plain sentences at the top, written by your AI server (**[[AI Assistant]]**). Pick the model next to it (empty = the default model from **Settings → AI**). If the AI doesn't answer within 60 seconds, the digest is sent without it. It's off by default.
 
 **Preview digest** shows what the digest would say right now, using what's on screen. Nothing is sent and nothing is marked as reported. **Past digests** below it lists earlier digests that had an AI summary.
 
-![Settings → 🔔 Changes with the digest options and an open "Preview digest" box](images/settings-changes-digest.png)
+![Settings → Alerts → 🔔 Device & network alerts with the digest options and an open "Preview digest" box](images/settings-changes-digest.png)
 
 ## Typical setup
 

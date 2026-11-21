@@ -85,7 +85,7 @@ Install via **Community Applications** (search `boltarr`), or add the template m
 
 The template sets **Network Type: Host** and adds `--cap-add=NET_RAW --cap-add=NET_ADMIN` so scanning works — leave those as-is.
 
-You can fill in the AI settings in the template, or leave them empty and set the AI up later in **⚙ Settings → 🤖 AI**. The password reset command works from the container's console: **Docker** tab → Boltarr icon → **Console** → `reset-password`.
+You can fill in the AI settings in the template, or leave them empty and set the AI up later in **⚙ Settings → AI**. The password reset command works from the container's console: **Docker** tab → Boltarr icon → **Console** → `reset-password`.
 
 ---
 
@@ -96,7 +96,7 @@ docker compose -f docker-compose.ollama.yml up -d
 docker exec boltarr-ollama-1 ollama pull llama3.2
 ```
 
-The bundle already points Boltarr at `http://ollama:11434` with the model `llama3.2`. Pulled a different model? Set it in **⚙ Settings → 🤖 AI → Default Model**.
+The bundle already points Boltarr at `http://ollama:11434` with the model `llama3.2`. Pulled a different model? Set it in **⚙ Settings → AI → Default Model**.
 
 Note: this bundle uses bridge networking (so Boltarr can reach Ollama by name), so **LAN scanning won't work** from it. If you need both, run Ollama separately and point the main `docker-compose.yml` at it:
 
@@ -137,7 +137,7 @@ docker compose pull
 docker compose up -d
 ```
 
-- Boltarr upgrades its database by itself when the new version starts. Take a backup first, as always (**Settings → 🗄 Data → ⬇ Backup**).
+- Boltarr upgrades its database by itself when the new version starts. Take a backup first, as always (**Settings → Data → ⬇ Backup**).
 - After an update, **refresh Boltarr once with Ctrl+Shift+R** (Cmd+Shift+R on Mac) so your browser loads the new pages.
 - Using the **[[Public Status Page]]**? Update its image too: some releases need both.
 - Have scripts that change things through the API? Since v0.26.2 they must send the `X-Boltarr: 1` header, even with login off. See **[[Login and Security]]**.

@@ -32,6 +32,8 @@ On the **Subnets** page, click the **👁** in a subnet's **Map** column to hide
 
 ## Hierarchy
 
+> 👁 **View level:** Hierarchy is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
+
 **Topology → Hierarchy** shows your network as a tree: the gateway at the top, then what's connected below it.
 
 - **Level 1 (L1)** is set by hand: open the gateway's **Edit** dialog and tick **Gateway (Level 1)**.
@@ -54,8 +56,12 @@ So: `NUC → switch` (wired cable), and `container → NUC` (virtual link).
 
 ## VLANs
 
+> 👁 **View level:** ◈ VLANs and ⊕ Multi-Link are Advanced only. At Basic and Intermediate they're hidden, unless you already use it. See **[[View Levels]]**.
+
 Click **◈ VLANs** to open the **VLAN Manager**. Define each VLAN once — **Tag (1–4094)**, **Name** and **Color** — then add it to links. Set a link's **Port mode** to **Access** (one VLAN) or **Trunk** (several VLANs) to pick its VLANs. The graph colors links by VLAN, so you can see at a glance which segments carry which VLANs. A trunk draws one line per VLAN, with a white line for the native (untagged) VLAN; tick **Tagged only** to leave the white line out.
 
 ## Services topology
+
+> 👁 **View level:** Services → Topology is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
 
 The **Services** page also has a **Topology** view — a graph of services and the hosts they run on, including dependencies you've defined (for example "app depends on database"). See **[[Services and Monitoring]]**.

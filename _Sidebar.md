@@ -6,6 +6,7 @@
 - [[Installation]]
 - [[First Scan]]
 - [[Configuration]]
+- [[View Levels]]
 
 **Features**
 - [[Scanning]]

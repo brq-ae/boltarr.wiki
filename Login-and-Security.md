@@ -6,7 +6,7 @@ Boltarr holds your network map, your SSH key list and the keys for your AI and a
 - **[Login service in front](#login-service-in-front-trusted-proxy)** — let Authelia, Authentik or similar sign you in.
 - **[Forgot the password?](#forgot-the-password)** — a reset command inside the image.
 - **[Scripts and the API](#scripts-and-the-api-the-x-boltarr-header)** — the `X-Boltarr` header.
-- **[Browser security](#browser-security-strict-mode)** — strict mode and **Settings → 🛡 Security**.
+- **[Browser security](#browser-security-strict-mode)** — strict mode and **Settings → Login & Security**.
 - **[Saved secrets](#saved-secrets-stay-where-they-were-saved)** — keys and tokens aren't sent to a new address on their own.
 
 ---
@@ -16,14 +16,14 @@ Boltarr holds your network map, your SSH key list and the keys for your AI and a
 Login is **optional**, with one admin account (username + password).
 
 - **New install:** the first time you open Boltarr it asks you to create a login (**Welcome — create your admin login**). You can pick **Skip for now — set it later in Settings**.
-- **Upgraded from an older version:** login stays off, so nothing changes by itself. Turn it on in **Settings → 🔒 Login**.
+- **Upgraded from an older version:** login stays off, so nothing changes by itself. Turn it on in **Settings → Login & Security**.
 - While login is off, a bar at the top says **🔓 Boltarr has no password — anyone on your network can change it.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser.
 
 ![the "Welcome — create your admin login" screen on a fresh install](images/welcome-setup.png)
 
 ### Turn login on
 
-**⚙ Settings → 🔒 Login**: enter a **Username** (default `admin`) and a **Password (8+ characters)** twice, then click **Turn on login**.
+**⚙ Settings → Login & Security**: enter a **Username** (default `admin`) and a **Password (8+ characters)** twice, then click **Turn on login**.
 
 How it works:
 
@@ -33,15 +33,17 @@ How it works:
 - **Change password** (current password + new one twice) logs out every **other** browser. The one you're using stays in.
 - **Turn off login** needs the current password.
 
-![Settings → 🔒 Login with login on (Change password, Login service in front, Turn login off)](images/settings-login.png)
+![Settings → Login & Security → 🔒 Login while login is off (Username, Password, Turn on login)](images/settings-login.png)
 
 ### Login service in front (trusted proxy)
+
+> 👁 **View level:** Login service in front is Advanced only. At Basic and Intermediate it's hidden, unless you already use it. See **[[View Levels]]**.
 
 Does Boltarr sit behind a login service like **Authelia** or **Authentik**? Boltarr can trust it, so you only sign in once.
 
 The login service checks who you are, then passes your username to Boltarr in a header (usually `Remote-User`). Boltarr only believes that header when the request comes from an address you listed. Anyone else who sends it is ignored.
 
-In **Settings → 🔒 Login → Login service in front (optional)** (login must be on first):
+In **Settings → Login & Security → 🔒 Login → Login service in front (optional)** (login must be on first):
 
 1. **Its IP address(es)** — the address of the login service or reverse proxy as Boltarr sees it, e.g. `172.18.0.5`. Several? Separate them with commas.
 2. **User header** — the header with the username. Default `Remote-User`.
@@ -53,7 +55,7 @@ When you're signed in through the login service, the **⎋ Log out** button is h
 
 ### Forgot the password?
 
-Run the reset command on the machine Boltarr runs on. It **turns login off** and logs out every browser. Then open Boltarr (no password needed) and set a new one in **Settings → 🔒 Login**.
+Run the reset command on the machine Boltarr runs on. It **turns login off** and logs out every browser. Then open Boltarr (no password needed) and set a new one in **Settings → Login & Security**.
 
 | Setup | Command |
 |---|---|
@@ -83,15 +85,17 @@ Without it, the request is refused with `403 Missing X-Boltarr header`. With log
 
 ## Browser security (strict mode)
 
+> 👁 **View level:** Allowed dashboards and Strict mode are Advanced only. See **[[View Levels]]**.
+
 Every Boltarr page tells your browser exactly what it may load (a *Content Security Policy*):
 
 - Scripts, styles, fonts and data come only from Boltarr itself. Nothing loads from outside, so Boltarr works fully offline.
 - **Strict mode** (on by default since v0.23.5): the browser refuses any code written into the page. If code were ever slipped into a hostname, a note or a scan result, the browser won't run it.
 - Other sites can't show Boltarr inside a frame, which stops click-trick attacks.
 
-### Settings → 🛡 Security
+### Settings → Login & Security
 
-![Settings → 🛡 Security with Allowed dashboards and the Strict mode box](images/settings-security.png)
+![Settings → Login & Security with the Login, Allowed dashboards and Strict mode cards](images/settings-security.png)
 
 - **Allowed dashboards** — want to show Boltarr inside a dashboard like Homarr, Organizr or Home Assistant? Add the dashboard's address to **Dashboard addresses**, exactly as it appears in your browser's address bar (e.g. `https://homarr.example`, `http://10.0.0.5:7575`). Separate several with commas. With login on, the dashboard should be on the same domain as Boltarr (e.g. both under `example.com`); otherwise the browser won't keep you logged in inside the frame.
 - **Strict mode** — shows whether it's on, and lists anything the browser blocked. **Show details** opens the list; **Clear** empties it. An empty list is what you want.
@@ -117,9 +121,9 @@ So if you change one of these addresses:
 
 | Secret | Address it belongs to |
 |---|---|
-| AI key | **Settings → 🤖 AI → Base URL** (or the provider) |
-| ntfy token | **Settings → 📱 Notifications → Server** |
-| Status page token | **Settings → 🌐 Public status page → Status app URL** |
+| AI key | **Settings → AI → Base URL** (or the provider) |
+| ntfy token | **Settings → Alerts → Server** |
+| Status page token | **Settings → Status page → Status app URL** |
 
 …you have two choices:
 

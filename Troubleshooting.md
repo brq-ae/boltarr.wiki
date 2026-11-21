@@ -23,7 +23,7 @@ It's safe — Proxmox applies its own AppArmor to the whole LXC. Keep `network_m
 
 **Fix:** refresh Boltarr once with **Ctrl+Shift+R** (Cmd+Shift+R on Mac). After that a normal reload is enough.
 
-If a **button does nothing** after updating, it may be the strict browser security rule. Check **Settings → 🛡 Security** for blocked items. As a stop-gap you can set `BOLTARR_ALLOW_INLINE_SCRIPTS=1` in the container's environment and restart — and please [open an issue](https://github.com/brq-ae/boltarr/issues). See **[[Login and Security]]**.
+If a **button does nothing** after updating, it may be the strict browser security rule. Check **Settings → Login & Security** for blocked items. As a stop-gap you can set `BOLTARR_ALLOW_INLINE_SCRIPTS=1` in the container's environment and restart — and please [open an issue](https://github.com/brq-ae/boltarr/issues). See **[[Login and Security]]**.
 
 ## My script gets "Missing X-Boltarr header" (403)
 
@@ -76,7 +76,7 @@ Since v0.20, **Restore** swaps the data in place — no restart is needed. If a 
 
 ## The public status page won't update / shows the wrong section
 
-- **Not updating at all:** Boltarr pushes on state changes + a heartbeat about every minute. Go to **Settings → 🌐 Public status page** and look at the line under **🌐 Push now**: **Last push failed** shows the reason. Press **Push now** to try again, and check the URL and token match the status app.
+- **Not updating at all:** Boltarr pushes on state changes + a heartbeat about every minute. Go to **Settings → Status page** and look at the line under **🌐 Push now**: **Last push failed** shows the reason. Press **Push now** to try again, and check the URL and token match the status app.
 - **"Push is LAN-only" / 403:** the **Status app URL** must be the app's **LAN** address (e.g. `http://192.168.1.20:12102`), not your public `https://status.example.com` address. Pushes through a reverse proxy are refused.
 - **"Too big (413)":** the status app is an old image with a 512 KB limit. Update the status app image (the new limit is 4 MB).
 - **Stale content:** the status app only displays the **last** payload Boltarr sent. If you updated Boltarr, make sure the *running* Boltarr is the new version, then push again.
@@ -88,7 +88,7 @@ Since v0.20, **Restore** swaps the data in place — no restart is needed. If a 
 
 **Cause:** no update has arrived from Boltarr for longer than the limit (**Show "may be out of date" after**, default 5 minutes). Boltarr normally pushes about every minute, so this means Boltarr is stopped, or it can't reach the status app.
 
-**Fix:** check Boltarr is running, then look at **Last push failed** under **Push now** in **Settings → 🌐 Public status page**. The banner goes away with the next successful push. If your Boltarr is often busy or restarts on purpose, raise the minutes.
+**Fix:** check Boltarr is running, then look at **Last push failed** under **Push now** in **Settings → Status page**. The banner goes away with the next successful push. If your Boltarr is often busy or restarts on purpose, raise the minutes.
 
 ## I can't stay logged in to the status page admin
 
@@ -100,7 +100,7 @@ Since v0.20, **Restore** swaps the data in place — no restart is needed. If a 
 
 **Cause:** the server clock is usually UTC.
 
-**Fix:** set **Settings → 🌍 General → Timezone** to your zone (e.g. `Europe/London`). All time-of-day logic (schedule times, quiet hours, digest) and all displayed times then use it. Repeating schedules keep their time across daylight-saving changes.
+**Fix:** set **Settings → General → 🌍 Timezone** to your zone (e.g. `Europe/London`). All time-of-day logic (schedule times, quiet hours, digest) and all displayed times then use it. Repeating schedules keep their time across daylight-saving changes.
 
 ## How should I model containers / VMs in the topology?
 
@@ -111,22 +111,22 @@ Why: a container doesn't have its own cable — it egresses through its host's N
 ## I'm not getting ntfy alerts
 
 Check, in order:
-1. **Notifications enabled** and the **topic subscribed** in your ntfy app (**Settings → 📱 Notifications (ntfy) → 📲 Send test**).
+1. **Notifications enabled** and the **topic subscribed** in your ntfy app (**Settings → Alerts → 📱 Where alerts go (ntfy) → 📲 Send test**).
 2. **The last send result**, under **Send test**. **Last send failed** shows ntfy's own error (wrong server, topic, or token; server unreachable). **N alerts waiting to be sent** means alerts are kept and will go out as one message once ntfy answers.
 3. **Quiet hours** — alerts are held during the window and delivered when it ends.
-4. **Change-alert scope** — **Settings → 🔔 Changes → Alerts → Alert for**. If set to **Static hosts only**, only static hosts alert; **unknown**-classified hosts *never* alert. Set a subnet's DHCP range so hosts classify correctly (**[[Subnets and IP History]]**).
+4. **Change-alert scope** — **Settings → Alerts → 🔔 Device & network alerts → Alert for**. If set to **Static hosts only**, only static hosts alert; **unknown**-classified hosts *never* alert. Set a subnet's DHCP range so hosts classify correctly (**[[Subnets and IP History]]**).
 5. **Per-host opt-outs** — the host's **Edit** dialog may have **Don't alert when this host goes offline/online** ticked.
 6. **Silent schedules** — scans from a **🔕 Silent** schedule send no scan summary (their changes still go into the digest).
 7. **Service-down alerts** need the service **monitored** (not paused, not "Not set up"), and only fire after the grace period (**Alert after service down for**). If its host is offline and the host's offline alert was sent, the service alerts are held — you get the one host alert instead.
 
-![the red "Last send failed …" line under Send test in Settings → 📱 Notifications (ntfy), with an example error](images/troubleshooting-ntfy.png)
+![the red "Last send failed …" line under Send test in Settings → Alerts → 📱 Where alerts go (ntfy), with an example error](images/troubleshooting-ntfy.png)
 
 ## The AI says it "ran out of room"
 
 **Cause:** the model's **context window** — how much text it can read at once — is full. On a big network, Boltarr's notes about your devices plus the conversation can fill a small window.
 
 **Fix (Ollama):**
-1. Go to **Settings → 🤖 AI → Context (tokens)** (default 8192) and raise it, e.g. to 16384.
+1. Go to **Settings → AI → Context (tokens)** (default 8192) and raise it, e.g. to 16384.
 2. Below the box, Boltarr shows **how much this model can read at most**, and how it's loaded now: the memory it uses and whether it's **all on the GPU**. If part of it runs on the CPU, answers get slow — pick a smaller size, or a smaller model.
 3. The new size takes effect with the next question.
 

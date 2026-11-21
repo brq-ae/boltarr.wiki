@@ -11,7 +11,7 @@ It searches as you type and finds:
 - **Hosts** by IP, alias IPs, hostname (also the name the network reports), MAC (with or without separators: `aabbcc`, `aa-bb-cc` and `aa:bb:cc` all work), vendor, type, OS, notes and the services on open ports.
 - **Services** by name, description, port, URL, host and public name.
 
-Results are grouped into **Hosts** and **Services**, best matches first (an exact IP or name comes before a partial one). Under each result, a grey line says what matched, for example "MAC aa:bb:…", "alias 192.168.1.21", "port 443 https" or "network name …", with the matching part in bold.
+Results are grouped into **Hosts**, **Services** and, below Advanced, **Features**: things your view level hides right now, which open for this visit (see **[[View Levels]]**). Hosts and Services are listed best matches first (an exact IP or name comes before a partial one). Under each result, a grey line says what matched, for example "MAC aa:bb:…", "alias 192.168.1.21", "port 443 https" or "network name …", with the matching part in bold.
 
 - Pick a result (click it, or use the arrow keys and **Enter**) to open its details panel.
 - **+N more hosts — show all in Hosts** (or services) opens that page with its filter set to the same text. The Hosts and Services filter boxes use the same matching as the search.
@@ -28,6 +28,8 @@ The Search page lists every matching host (with its type) and service, with no l
 ![the Search page with a search for a vendor name listing several hosts and a service](images/search-page.png)
 
 ## Export (CSV / JSON)
+
+At Basic and Intermediate, Export sits in the **⋯** menu on the toolbar (see **[[View Levels]]**).
 
 Use **⤓ Export ▾** to take your data into a spreadsheet or a script. It's on the **Hosts** list, **Services** and **Hosts → IP History**. Pick:
 
@@ -49,7 +51,7 @@ The file is named after the table and the date, for example `boltarr-hosts-2026-
 
 The **Hosts** and **Services** tables keep one line per cell. A long value ends with "…"; hover over it to see it in full.
 
-- **Columns ▾** — tick or untick columns to show or hide them. Your choice is kept in this browser.
+- **Columns ▾** — tick or untick columns to show or hide them. Your choice is kept in this browser. At Basic some columns start hidden and are listed under **More at Intermediate** (see **[[View Levels]]**).
 - **Hiding by itself** — when there's not enough room (for example on a phone), the tables hide their least useful columns first. For Hosts the order is OS → Vendor → Notes → Ports → MAC → Last Seen → Type. They come back when there's room again. A column hidden this way is greyed out in **Columns ▾**.
 - **📌 Pin** — click the pin next to a column in **Columns ▾** to always show it. If the pinned columns don't fit, the table scrolls sideways instead.
 - **IP History** scrolls sideways on narrow screens.

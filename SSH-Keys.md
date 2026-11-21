@@ -6,6 +6,8 @@ Boltarr can keep a small list of SSH public keys and which hosts (and users) the
 
 ## Store keys
 
+> 👁 **View level:** The SSH Keys page and a device's SSH tab are Advanced only. At Basic and Intermediate they're hidden, unless you already use it. Search for "ssh" to open them at any level. See **[[View Levels]]**.
+
 Open the **SSH Keys** page. Under **Add Public Key**, enter a **Label** (for example "Work laptop") and the **Public Key** (one line, like `ssh-ed25519 AAAA… me@laptop`), then click **Add Key**.
 
 Boltarr checks the key looks right (type, key, optional comment, all on one line) and refuses anything else. Each key in **Registered Public Keys** shows its fingerprint, with buttons to **👁 Show key**, **⎘ Copy key** and **✕ Remove** (on narrow screens they're in the **⋮** menu). Removing a key also removes it from every host it was given to.

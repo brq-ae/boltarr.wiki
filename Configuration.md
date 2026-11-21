@@ -1,35 +1,33 @@
 # Configuration
 
-![Boltarr settings](https://github.com/user-attachments/assets/106e52e6-70f8-4beb-8344-3dadedfcbe49)
+![Settings → General with the Timezone and View level cards](images/settings-overview.png)
 
-*Settings, grouped into collapsible sections you expand one at a time.*
+*Settings is a page with tabs along the top, like the other pages.*
 
-![an up-to-date ⚙ Settings window showing the full list of sections (General, Login, Security, AI, Notifications, Public status page, Liveness, IP History, Changes, Data) and the Cancel / Apply / Save buttons](images/settings-overview.png)
-
-Almost everything is set from **⚙ Settings** (bottom of the sidebar). Boltarr stores it in **`data/config.yaml`**. In Docker, environment variables can override the file. That's handy for AI setup.
+Almost everything is set from **⚙ Settings** (bottom of the side menu). Boltarr stores it in **`data/config.yaml`**. In Docker, environment variables can override the file. That's handy for AI setup.
 
 - **Where things live:** the database is `data/boltarr.db`, the settings are `data/config.yaml`. Keep the `./data` volume.
 - **Precedence:** environment variables **override** `config.yaml` when they are set.
-- **Saving:** **Apply** saves and keeps the window open. **Save** saves and closes. **Cancel** closes without saving. Every section is saved together, all or nothing: if one value is refused, nothing is saved and you see why.
+- **Saving:** change anything and a bar appears at the bottom: **You have unsaved changes**, with **Undo** and **Save**. Save keeps you on the page. Everything is saved together, all or nothing: if one value is refused, nothing is saved and you see why. Leave Settings with unsaved changes and Boltarr asks first.
+- **Saved straight away (no Save):** the view level, and the buttons on the Data tab (backup, restore, resets).
 
-## The Settings sections
+## The Settings tabs
 
-| Section | What's in it | More |
+| Tab | Cards | More |
 |---|---|---|
-| **🌍 General** | Timezone | below |
-| **🔒 Login** | Optional password, login service in front | **[[Login and Security]]** |
-| **🛡 Security** | Allowed dashboards (embedding), strict mode check list | **[[Login and Security]]** |
-| **🤖 AI** | Provider, model, timeouts, Context, Test AI, AI history | **[[AI Assistant]]** |
-| **📱 Notifications (ntfy)** | ntfy server/topic/token, probe interval, alert grace, quiet hours | **[[Notifications]]** |
-| **🌐 Public status page** | Push URL and token, "may be out of date" time | **[[Public Status Page]]** |
-| **📡 Liveness** | Ping sweep interval, offline-after | **[[Hosts]]** |
-| **🕓 IP History** | Stale / gone days | **[[Subnets and IP History]]** |
-| **🔔 Changes** | What's recorded, what alerts, daily digest | **[[Change Tracking and Alerts]]** |
-| **🗄 Data** | Backup, restore, reset uptime, factory reset | **[[Backup and Restore]]** |
+| **General** | 🌍 Timezone, 👁 View level | below, **[[View Levels]]** |
+| **Alerts** | 📱 Where alerts go (ntfy), ◈ Service alerts (alert after N minutes down, hold when the host is offline), 🔔 Device & network alerts (what alerts, scan summary, daily digest), 🌙 Quiet hours | **[[Notifications]]**, **[[Change Tracking and Alerts]]** |
+| **Monitoring** | ◈ Service checks (how often), 📡 Device up/down (liveness), 🔔 Changes history (what's recorded), 🕓 IP History | **[[Services and Monitoring]]**, **[[Subnets and IP History]]** |
+| **Status page** | 🌐 Public status page: push URL and token, "may be out of date" time | **[[Public Status Page]]** |
+| **AI** | 🤖 AI server (provider, model, timeouts, Context, Test AI), 🗂 AI history | **[[AI Assistant]]** |
+| **Login & Security** | 🔒 Login (and the login service in front), 🛡 Allowed dashboards, 🛡 Strict mode | **[[Login and Security]]** |
+| **Data** | ⬇ Backup, ⬆ Restore, ⚠ Danger zone (reset all uptime, factory reset) | **[[Backup and Restore]]** |
+
+At **Basic** and **Intermediate**, some cards and fields are hidden or sit in a **More options** fold (for example IP History, Allowed dashboards, Strict mode and the Danger zone are Advanced only). Pick **Advanced** to see them all, or search for them. See **[[View Levels]]**.
 
 ### Timezone
 
-**Settings → 🌍 General → Timezone** takes an IANA name like `Europe/London` or `UTC`. It drives schedule times, quiet hours, the daily digest, and how every time is shown (scan lists, schedules, the chat). Left empty, Boltarr uses the server's own clock, which is UTC in most containers. Then the AI also says its times are UTC.
+**Settings → General → 🌍 Timezone** takes an IANA name like `Europe/London` or `UTC`. It drives schedule times, quiet hours, the daily digest, and how every time is shown (scan lists, schedules, the chat). Left empty, Boltarr uses the server's own clock, which is UTC in most containers. Then the AI also says its times are UTC.
 
 ---
 
@@ -124,7 +122,7 @@ change_alerts:
   digest_ai: false             # short AI summary at the top of the digest
   digest_ai_model: ""          # "" = the default model from Settings → AI
 
-# Login (off until a password is set — use Settings → 🔒 Login, not this file)
+# Login (off until a password is set — use Settings → Login & Security, not this file)
 auth:
   enabled: false
   username: admin
@@ -181,4 +179,4 @@ Example:
 
 ## Backup, restore & factory reset
 
-All in **Settings → 🗄 Data**: a backup (optionally password-protected), a restore that shows what's in the backup before it replaces anything and needs no restart, and a factory reset. See **[[Backup and Restore]]**.
+All in **Settings → Data**: a backup (optionally password-protected), a restore that shows what's in the backup before it replaces anything and needs no restart, and a factory reset. See **[[Backup and Restore]]**.

@@ -62,6 +62,8 @@ Where you see them:
 
 ## IP History
 
+> 👁 **View level:** Hosts → IP History and its settings are Advanced only, and also show at Intermediate once a subnet has a DHCP range. See **[[View Levels]]**.
+
 **Hosts → IP History** answers "which fixed address can I use for a new device?". It lists every address in a subnet's **static range** (the subnet minus its DHCP pool) and how long since each one last answered.
 
 Pick the subnet at the top left. Then:
@@ -81,6 +83,6 @@ The note above the table says which range is shown, the current limits, and sinc
 
 You can also open it from a subnet's **⋮ → ◷ IP History** on the Subnets page.
 
-**Change the limits** in **Settings → 🕓 IP History**: **Stale after** (default 30 days) and **gone after** (default 60 days).
+**Change the limits** in **Settings → Monitoring → 🕓 IP History**: **Stale after** (default 30 days) and **gone after** (default 60 days).
 
 ![Hosts → IP History for a demo subnet, with the status chips and a mix of In use, Stale and Gone rows](images/ip-history.png)

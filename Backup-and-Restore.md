@@ -2,14 +2,14 @@
 
 Everything Boltarr knows lives in two files in its `data/` folder: the database (`boltarr.db`) and the settings (`config.yaml`). A backup is one zip with both. You can restore it later on the same machine, or on a new one, without restarting Boltarr.
 
-All of it is in **⚙ Settings → 🗄 Data**:
+All of it is in **⚙ Settings → Data**:
 
 - **⬇ Backup** — download a backup, with an optional password.
 - **⬆ Restore** — check a backup, then put it back.
 - **↺ Reset all uptime** — start every uptime history fresh.
 - **↺ Factory reset** — wipe all network data.
 
-![Settings → 🗄 Data with the Backup, Restore, Reset all uptime and Factory reset buttons](images/settings-data.png)
+![Settings → Data with the Backup, Restore, Reset all uptime and Factory reset buttons](images/settings-data.png)
 
 ---
 
@@ -88,15 +88,17 @@ Boltarr checks the backup before it touches anything. In all of these cases **no
 
 ## Factory reset
 
-**↺ Factory reset** permanently deletes **all network data**: hosts, ports, services, subnets, scans, schedules, change history, uptime history, connections, VLANs and SSH keys. It can't be undone, so take a backup first.
+In **Settings → Data → ⚠ Danger zone**, **↺ Factory reset** permanently deletes **all network data**: hosts, ports, services, subnets, scans, schedules, change history, uptime history, connections, VLANs and SSH keys. It can't be undone, so take a backup first.
 
 1. Choose **Keep settings** (ticked by default). That keeps your settings: ntfy, status page, timezone, AI and so on. Untick it to reset everything to a fresh install.
 2. Type `DELETE` to confirm.
-3. Click **Reset**.
+3. Click **↺ Factory reset**.
 
 The built-in scan profiles come back on their own. No restart is needed. Like a restore, a factory reset is refused while a scan is running.
 
-![the "↺ Factory reset" window with Keep settings and the DELETE box](images/factory-reset.png)
+![Settings → Data → ⚠ Danger zone with Reset all uptime, and Factory reset with Keep settings and the DELETE box](images/factory-reset.png)
+
+> 👁 **View level:** the Danger zone is Advanced only. Search for "danger" to open it at any level. See **[[View Levels]]**.
 
 ---
 

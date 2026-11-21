@@ -8,7 +8,7 @@ Go to `http://<host-ip>:12100`. The left sidebar has the main pages — **Topolo
 
 Nothing is scanned yet. Start by telling Boltarr what to scan.
 
-> **Tip:** set your timezone first in **Settings → 🌍 General → Timezone** (for example Europe/London). Boltarr uses it for schedule times and for every time it shows.
+> **Tip:** set your timezone first in **Settings → General → 🌍 Timezone** (for example Europe/London). Boltarr uses it for schedule times and for every time it shows.
 
 ## 2. Add a subnet
 

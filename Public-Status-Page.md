@@ -30,7 +30,7 @@ The status app is a tiny container in the repo under [`statuspage/`](https://git
 - **Services** — the **Public** switch in the Services table, or **Public status page → show publicly** in the service panel, optionally with a **Public name**. A service shows when it is public **and** monitored or paused. Turning monitoring fully off removes it.
 - **Hosts** — a host's **Edit** dialog → tick **Show on public status page** + a **Public name** (shown instead of the IP).
 
-**3. Configure the push** in **Settings → 🌐 Public status page:**
+**3. Configure the push** in **Settings → Status page:**
 
 - **Enabled**.
 - **Status app URL** — the app's **LAN** address, e.g. `http://192.168.1.20:12102`. Not your public `https://status.example.com` address: pushes through a proxy are refused.
@@ -44,9 +44,11 @@ Like the ntfy token, a saved status page token is not sent to a new URL on its o
 
 Boltarr pushes on any status change plus a heartbeat at least every ~60s — so the page stays fresh even if you lengthen the [probe interval](Services-and-Monitoring#how-often); only *detection* slows, not the page. One push can be up to **4 MB**, enough for large pages. (Older status app images allowed 512 KB — if you see *"The status page refused the update as too big (413)"*, update the status app image.)
 
-![Settings → 🌐 Public status page with an example LAN URL (http://192.168.1.20:12102), the "may be out of date" minutes box, and "Last push OK" under Push now](images/settings-statuspage.png)
+![Settings → Status page with an example LAN URL (http://192.168.1.20:12102), the "may be out of date" minutes box, and Push now](images/settings-statuspage.png)
 
 ## The page
+
+> 👁 **View level:** At Basic, the Public fields and the Services Public column are hidden until the status page is turned on (a service that's already public keeps them). See **[[View Levels]]**.
 
 Up to three sections, each shown only if it has something to show:
 

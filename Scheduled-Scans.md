@@ -11,6 +11,8 @@ Create as many schedules as you like — for example a light hourly sweep plus a
 
 ## What a schedule has
 
+> 👁 **View level:** Scans → Schedules is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
+
 - **Name** — for example "Nightly deep scan". It shows as a **⏱** badge on the runs in the Scan Log.
 - **Subnet** — **All subnets** or one specific subnet.
 - **Hosts** — which addresses in it:
@@ -30,7 +32,7 @@ Create as many schedules as you like — for example a light hourly sweep plus a
 
 Each row shows an **enable/disable** switch, the target, profile and timing, the **last run**, and the **next run** (date and time plus a countdown, for example "Nov 16, 03:00 AM · in 6h"). A 🔕 marks a silent schedule. On the right are **▶ Run now**, **✎** (edit) and **✕** (delete).
 
-- **Times use your timezone** from **Settings → 🌍 General → Timezone** — so "03:00" means 3 AM where you are (for example Europe/London). If no timezone is set, Boltarr uses the server's clock.
+- **Times use your timezone** from **Settings → General → 🌍 Timezone** — so "03:00" means 3 AM where you are (for example Europe/London). If no timezone is set, Boltarr uses the server's clock.
 - A schedule whose window can never contain its run time shows **"never — active window excludes all run times"** instead of running at the wrong time.
 
 ## When scans overlap

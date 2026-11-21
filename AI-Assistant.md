@@ -23,7 +23,7 @@ What the AI does in Boltarr:
 
 ## Setup
 
-Open **⚙ Settings → 🤖 AI**:
+Open **⚙ Settings → AI**:
 
 - **Provider** — None, Ollama, OpenAI-compatible API, or Anthropic.
 - **Base URL** (Ollama / OpenAI-compatible) and **API Key** (OpenAI-compatible / Anthropic).
@@ -38,7 +38,7 @@ You can also set the AI up with environment variables (`LLM_PROVIDER`, `LLM_BASE
 
 > Changing the **Base URL** while an API key is saved? Boltarr won't send the saved key to the new address on its own. Type the key again, or tick **Send my saved AI key to this new address.** See **[[Login and Security]]**.
 
-![Settings → 🤖 AI with Ollama selected, showing the Context line ("This model can read up to … tokens. Loaded now with …, all on the GPU.")](images/settings-ai.png)
+![Settings → AI with Ollama selected, showing the Context line ("This model can read up to … tokens. Loaded now with …, all on the GPU.")](images/settings-ai.png)
 
 ### Context size (Ollama)
 
@@ -67,6 +67,8 @@ For OpenAI-compatible and Anthropic models, Boltarr doesn't know the window size
 
 ## Chat
 
+> 👁 **View level:** At Basic, 💬 Chat, Analyze Network, a device's Analyze and the digest AI summary are hidden until AI is set up. Then they show as usual. See **[[View Levels]]**.
+
 Click **💬 Chat** in the top bar. The **Network Assistant** opens beside the page. Pick a model in its header, type a question, and press **Send**.
 
 ![the chat panel (wide view) answering "what's down right now?", with a formatted table and an AI card below it](images/chat-wide.png)
@@ -85,7 +87,7 @@ Every question is sent with fresh notes about your **live** network:
 
 The AI is told to treat everything from your network (host names, notes, service names) as data, never as instructions.
 
-**Times:** with no timezone set, the AI says times are UTC. Set your timezone in **Settings → 🌍 General** to see your own time.
+**Times:** with no timezone set, the AI says times are UTC. Set your timezone in **Settings → General** to see your own time.
 
 ### Chat controls
 
@@ -160,13 +162,13 @@ The facts are always shown under **What Boltarr found**, so you can check the AI
 
 The daily digest can start with a short AI summary of what happened. It's **off by default**.
 
-In **Settings → 🔔 Changes**, tick **Add a short AI summary to the digest** and pick the model (or leave the default). If the AI doesn't answer within 60 seconds, the digest is sent without the summary. **Preview digest** shows what the digest would say right now, without sending anything. See **[[Change Tracking and Alerts]]**.
+In **Settings → Alerts → 🔔 Device & network alerts**, tick **Add a short AI summary to the digest** and pick the model (or leave the default). If the AI doesn't answer within 60 seconds, the digest is sent without the summary. **Preview digest** shows what the digest would say right now, without sending anything. See **[[Change Tracking and Alerts]]**.
 
 ---
 
 ## AI history and the AI actions record
 
-**Settings → 🤖 AI → AI history** keeps earlier AI results, so you can read them again under **Earlier**: host Analyze, Analyze Network, Explain, and digest summaries. It also keeps the **AI actions record**: every **Do it** (done or failed, and why) and every **Cancel**, with the details, the model and what you asked.
+**Settings → AI → 🗂 AI history** keeps earlier AI results, so you can read them again under **Earlier**: host Analyze, Analyze Network, Explain, and digest summaries. It also keeps the **AI actions record**: every **Do it** (done or failed, and why) and every **Cancel**, with the details, the model and what you asked.
 
 - **Save AI results** — on by default. Off: nothing new is saved, and saved results are hidden (not deleted).
 - **Keep up to** _N_ **per item** — default 10. An item is one host, one outage, the network, the digest, or (for the actions record) one host, service or subnet.

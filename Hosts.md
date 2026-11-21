@@ -66,6 +66,8 @@ Names that were already in Boltarr before v0.27.0 count as yours, so nothing cha
 
 ## Analyze (AI)
 
+> 👁 **View level:** At Basic, Analyze and the Analysis tab are hidden until AI is set up (a device with earlier results keeps its tab). See **[[View Levels]]**.
+
 **Analyze** asks your AI model to look at the host: its ports, services and links. The answer is saved in the **Analysis** tab, with earlier runs below it. If the host's type is still **unknown**, Analyze fills it in from the AI's answer. It never changes a type that is already set. See **[[AI Assistant]]**.
 
 ## Static vs dynamic
@@ -75,6 +77,8 @@ Set a subnet's **DHCP range** on the **Subnets** page. Hosts inside it are **dyn
 A **⚠** next to a host's type means a **DHCP warning** — for example a server on a pool address. Hover for the reason. See **[[Subnets and IP History]]**.
 
 ## Devices with two addresses (merge)
+
+> 👁 **View level:** ⇌ Merge is Advanced only. See **[[View Levels]]**.
 
 A machine with two IPs (for example wired and Wi-Fi)? Open one and click **⇌ Merge**. Pick the other one under **Merge into it (delete)**: that entry is deleted and its connections, ports, services and aliases move to the one you keep. It then shows as one host with an extra address:
 

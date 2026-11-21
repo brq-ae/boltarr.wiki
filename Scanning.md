@@ -22,6 +22,8 @@ While it runs, the **Scan Log** shows "discovering…", then "scanning N%" (the 
 
 ## Run — the nmap builder
 
+> 👁 **View level:** At Basic, Run shows only Target and Profile. Ports, Options and Timing show from Intermediate. Time limit per host, NSE scripts, the Command preview and ＋ Save as profile are Advanced only. See **[[View Levels]]**.
+
 Build a scan from options. A live **Command preview** shows exactly the nmap command that will run.
 
 - **Target** — the subnet to scan.
@@ -91,6 +93,8 @@ Use **■** to stop a running or waiting scan. A running scan can't be deleted �
 ![Scan Log showing a "completed with problems" run with the ⚠ list opened, and an "error" run with nmap's message in red](images/scan-log-problems.png)
 
 ## Probing a single host
+
+> 👁 **View level:** ⟳ Probe is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
 
 Open a host's panel, pick a profile next to **⟳ Probe**, and click it. Boltarr re-scans just that one device — handy to refresh its open ports or pick up a MAC address. A probe always scans ports, so the discovery-only **Quick** profile isn't offered there.
 

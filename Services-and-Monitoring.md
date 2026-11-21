@@ -60,16 +60,16 @@ A monitored service with nothing to check — an HTTP(S) check with no URL, a TC
 
 ### How often
 
-The **probe interval** is set in **Settings → 📱 Notifications (ntfy)** — **Probe each service every N seconds** (**15–600, default 60**). A longer interval is lighter but slower to notice an outage (detection is accurate to about ±the interval, and a blip shorter than it can be missed); the down-alert grace can't fire faster than one check. This interval also sets the width of one tick on the status page's **1-hour** bar (one tick per check).
+The **probe interval** is set in **Settings → Monitoring → ◈ Service checks** — **Probe each service every N seconds** (**15–600, default 60**). A longer interval is lighter but slower to notice an outage (detection is accurate to about ±the interval, and a blip shorter than it can be missed); the down-alert grace can't fire faster than one check. This interval also sets the width of one tick on the status page's **1-hour** bar (one tick per check).
 
-![Configurable probe interval in Settings → Notifications](https://github.com/user-attachments/assets/7f07991a-7679-466f-804a-3aae2d84556b)
+![Settings → Monitoring → Service checks with the probe interval](images/settings-monitoring.png)
 
 Checks run **side by side** (several at once), and each has its own time limit. A check that takes longer than about 20 seconds counts as down. So one slow or stuck service can't hold up the others.
 
 ### Results
 
 - A live **up/down dot** next to the service name (flips on the first failed check).
-- **Uptime %** for the last **24 h / 7 days / 30 days** and a list of recent **outages**, in the detail panel. History is kept ~31 days and pruned automatically. **↺ Reset uptime** in the panel starts a service's history fresh (**Settings → 🗄 Data → ↺ Reset all uptime** does it for everything).
+- **Uptime %** for the last **24 h / 7 days / 30 days** and a list of recent **outages**, in the detail panel. History is kept ~31 days and pruned automatically. **↺ Reset uptime** in the panel starts a service's history fresh (**Settings → Data → ↺ Reset all uptime** does it for everything).
 - **Explain** next to each outage: Boltarr gathers the facts (was the whole device down, what else went down at the same moment, the path to the router, dependencies, repeats at the same time of day, recent scan changes) and, if you have an AI set up, words a likely cause. Without an AI you still get the facts. **↻ Explain again** lets you pick another model. See **[[AI Assistant]]**.
 - **Alerts** (via **[[Notifications]]**): a **down** alert once a service has been continuously down past the grace period (**Alert after service down for**, default 5 minutes), and a **recovery** alert when it comes back. A recovery always follows a down alert that was sent, even during quiet hours (it then comes in the summary when they end).
 - The daily digest can also list service outages from the last 24 hours — see **[[Change Tracking and Alerts]]**.
@@ -98,6 +98,8 @@ You can also pause from the AI chat (**[[AI Assistant]]**): it suggests a card, 
 ![the "Pause monitoring" box with a Reason and an Until time filled in](images/pause-box.png)
 
 ## Planned maintenance
+
+> 👁 **View level:** 🗓 Maintenance is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
 
 *New in v0.28.0.* Know you'll be working on something next Sunday night? Plan it ahead, and Boltarr pauses and resumes monitoring for you.
 
@@ -139,7 +141,7 @@ Good to know:
 
 ## Host up/down & uptime (liveness)
 
-A light background **ping sweep** (`nmap -sn`) marks every known host online/offline — the dot next to each IP. Configure it in **Settings → 📡 Liveness** (**Sweep every** N minutes, default 3; **offline after** N missed sweeps, default 3).
+A light background **ping sweep** (`nmap -sn`) marks every known host online/offline — the dot next to each IP. Configure it in **Settings → Monitoring → 📡 Device up/down** (**Sweep every** N minutes, default 3; **offline after** N missed sweeps, default 3).
 
 - A host goes offline after a few missed sweeps in a row, and back online on the first reply (brief blips don't false-alarm).
 - If a subnet's sweep **fails** or runs too long, that round is skipped for that subnet and nothing there changes. A broken sweep never marks a whole subnet offline.
@@ -153,7 +155,7 @@ Because services know their host, Boltarr connects the dots:
 
 - Each service row shows its **host's up/down** dot next to the host IP.
 - A down service whose **host is offline** gets a **"host offline"** chip — instant root cause (*"why are 8 services down? → the server's down."*).
-- **Alert hold:** when a host goes offline and its **offline alert was really sent**, its services' down alerts are **held**, so you get one host alert instead of a flood. If the host alert wasn't sent (for example the host is outside your alert scope, or you opted it out), the services alert as normal — so you always hear about it. Recoveries are never held. Toggle with **Suppress service-down alerts when the host is offline** in **Settings → 📱 Notifications (ntfy)** (on by default).
+- **Alert hold:** when a host goes offline and its **offline alert was really sent**, its services' down alerts are **held**, so you get one host alert instead of a flood. If the host alert wasn't sent (for example the host is outside your alert scope, or you opted it out), the services alert as normal — so you always hear about it. Recoveries are never held. Toggle with **Suppress service-down alerts when the host is offline** in **Settings → Alerts → ◈ Service alerts** (on by default).
 
 The Services table refreshes these by itself (about every 20 seconds) while it's open.
 
