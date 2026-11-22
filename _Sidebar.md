@@ -34,6 +34,7 @@
 - [[Backup and Restore]]
 
 **Help**
+- [[FAQ]]
 - [[Troubleshooting]]
 
 ---
