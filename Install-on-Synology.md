@@ -6,7 +6,7 @@
 Uses **Container Manager** (DSM 7.2 or newer), the Synology app that runs Docker.
 
 > [!NOTE]
-> **Intel/AMD (x86) models only for now.** The Boltarr image doesn't run on ARM yet. Most "+" models (DS224+, DS923+, DS1522+…) are x86. To check yours, search for your model on Synology's site and look at the CPU. Models that can't run Container Manager can't run Boltarr either.
+> **Which models?** Boltarr runs on Intel/AMD and 64-bit ARM models. If your model can't install **Container Manager** (Package Center), it can't run Boltarr.
 
 ## 1. Make a folder
 

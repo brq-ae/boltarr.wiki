@@ -23,7 +23,7 @@ services:
 > **Use a full path for the data folder** (one that starts with `/`), like `/srv/boltarr`. A short path like `./data` points somewhere hidden inside the tool's own folders, and is easy to lose.
 
 > [!NOTE]
-> **Intel/AMD (x86) only for now.** The Boltarr image doesn't run on ARM (Raspberry Pi, ARM boards) yet.
+> **Runs on Intel/AMD and 64-bit ARM** (e.g. a Raspberry Pi 3, 4 or 5 with a 64-bit system). Docker picks the right one by itself.
 
 ## Portainer
 

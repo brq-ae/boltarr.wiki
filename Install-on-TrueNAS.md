@@ -5,9 +5,6 @@
 
 Boltarr installs as a **custom app** from a short YAML file. You need **TrueNAS SCALE 24.10 or newer** (the versions that use Docker).
 
-> [!NOTE]
-> **Intel/AMD (x86) only for now.** The Boltarr image doesn't run on ARM yet. All TrueNAS SCALE systems are x86, so this is fine.
-
 ## 1. Make a folder for Boltarr's data
 
 **Datasets** → pick your pool → **Add Dataset** → name it `boltarr`. You can also use a folder inside an existing apps dataset. Boltarr keeps its database and settings here.

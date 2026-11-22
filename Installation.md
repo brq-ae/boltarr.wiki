@@ -2,7 +2,7 @@
 
 Boltarr ships as a Docker image (`brqae/boltarr:latest`). Each release is also tagged with its version (e.g. `brqae/boltarr:0.27.0`), so you can stay on one version or go back to an earlier one. Pick the method that matches your setup.
 
-**Step-by-step for your system:** [[TrueNAS|Install on TrueNAS]] · [[Synology|Install on Synology]] · [[QNAP|Install on QNAP]] · [[ZimaOS / CasaOS|Install on ZimaOS and CasaOS]] · [[Portainer, Dockge or OpenMediaVault|Install with Portainer Dockge or OpenMediaVault]] · Unraid and Proxmox are below.
+**Step-by-step for your system:** [[TrueNAS|Install on TrueNAS]] · [[Synology|Install on Synology]] · [[QNAP|Install on QNAP]] · [[ZimaOS / CasaOS|Install on ZimaOS and CasaOS]] · [[Portainer, Dockge or OpenMediaVault|Install with Portainer Dockge or OpenMediaVault]] · Raspberry Pi, Unraid and Proxmox are below.
 
 > [!IMPORTANT]
 > **Boltarr is a network scanner — it needs host networking.** Docker's default
@@ -59,6 +59,18 @@ On a brand-new install, Boltarr first asks you to **create your admin login** (u
 ```
 
 Version tags exist from v0.24.0 on. To go back after an update, change the tag to the earlier version and run `docker compose up -d`. Boltarr upgrades its database when a new version starts, so **take a backup before every update** (**[[Backup and Restore]]**). If the older version has trouble with the upgraded data, restore that backup.
+
+---
+
+## Raspberry Pi and other ARM boards
+
+Boltarr runs on **64-bit ARM** (since v0.30.1): Raspberry Pi 3, 4 and 5, Pi 400, Zero 2 W, and ARM boards and NAS boxes with a 64-bit system. Docker picks the right image by itself; the steps are the same as **Docker** above.
+
+1. Install **Raspberry Pi OS Lite (64-bit)** with Raspberry Pi Imager. It must say **64-bit**: the older 32-bit system can't run Boltarr. Pi 1, Pi 2 and the first Zero can only run 32-bit, so they can't run it.
+2. Install Docker: `curl -fsSL https://get.docker.com | sudo sh`
+3. Use the normal `docker-compose.yml` from **Docker** above.
+
+Tested on a **Raspberry Pi 3** (1 GB): Boltarr uses about 90 MB of memory. A full scan of a /24 network with the default options took about 20 minutes there; a Pi 4 or 5 is much quicker. Use a network cable rather than Wi-Fi for steadier scans.
 
 ---
 

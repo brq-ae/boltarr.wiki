@@ -6,7 +6,7 @@
 Uses **Container Station 3**, QNAP's Docker app (from the App Center).
 
 > [!NOTE]
-> **Intel/AMD (x86) models only for now.** The Boltarr image doesn't run on ARM yet. To check your model, look up its CPU on QNAP's site.
+> **Which models?** Boltarr runs on Intel/AMD and 64-bit ARM models that have **Container Station 3**. Older 32-bit ARM models can't run it.
 
 ## 1. Make a folder
 

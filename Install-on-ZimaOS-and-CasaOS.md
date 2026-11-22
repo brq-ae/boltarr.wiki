@@ -6,7 +6,7 @@
 Both use the same App Store screen, so the steps are the same.
 
 > [!NOTE]
-> **Intel/AMD (x86) only for now.** The Boltarr image doesn't run on ARM yet: a ZimaBoard, ZimaBlade or ZimaCube works, but CasaOS on a Raspberry Pi won't.
+> **Runs on Intel/AMD and 64-bit ARM:** a ZimaBoard, ZimaBlade or ZimaCube, and CasaOS on a Raspberry Pi 3, 4 or 5 with a 64-bit system.
 
 ## 1. Import the compose file
 
