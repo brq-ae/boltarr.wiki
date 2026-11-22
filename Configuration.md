@@ -16,7 +16,7 @@ Almost everything is set from **⚙ Settings** (bottom of the side menu). Boltar
 | Tab | Cards | More |
 |---|---|---|
 | **General** | 🌍 Timezone, 👁 View level, 👋 Welcome (show the welcome window again) | below, **[[View Levels]]**, **[[First Scan]]** |
-| **Alerts** | 📱 Where alerts go (ntfy), ◈ Service alerts (alert after N minutes down, hold when the host is offline), 🔔 Device & network alerts (what alerts, scan summary, daily digest), 🌙 Quiet hours | **[[Notifications]]**, **[[Change Tracking and Alerts]]** |
+| **Alerts** | 📱 Where alerts go (ntfy), ✈️ Where alerts go (Telegram), ◈ Service alerts (alert after N minutes down, hold when the host is offline), 🔔 Device & network alerts (what alerts, scan summary, daily digest), 🌙 Quiet hours | **[[Notifications]]**, **[[Change Tracking and Alerts]]** |
 | **Monitoring** | ◈ Service checks (how often), 📡 Device up/down (liveness), 🔔 Changes history (what's recorded), 🕓 IP History | **[[Services and Monitoring]]**, **[[Subnets and IP History]]** |
 | **Status page** | 🌐 Public status page: push URL and token, "may be out of date" time | **[[Public Status Page]]** |
 | **AI** | 🤖 AI server (provider, model, timeouts, Context, Test AI), 🗂 AI history | **[[AI Assistant]]** |
@@ -63,6 +63,12 @@ notifications:
   topic: "pick-a-long-random-topic"
   token: ""                    # optional access token, if your ntfy needs a login
 
+# Telegram alerts: the same alerts, sent by your own bot (see Notifications)
+telegram:
+  enabled: false
+  token: ""                    # bot token from @BotFather (keep it secret)
+  chat_id: ""                  # your chat with the bot (Settings → Find my chat ID)
+
 # Service monitor + alert timing
 monitoring:
   check_seconds: 60            # probe each monitored service every N seconds (15–600)
@@ -102,7 +108,7 @@ change_tracking:
   host_online: true
   retention_days: 90           # how long to keep change history
 
-# Change alerts — which recorded changes push to ntfy
+# Change alerts — which recorded changes send an alert (ntfy / Telegram)
 change_alerts:
   enabled: true
   scope: static                # static | dynamic | all  (unknown-classified hosts never alert)
@@ -155,6 +161,8 @@ Set these in the `environment:` block of your compose file to override `config.y
 | `LLM_NUM_CTX` | `8192` | Ollama context window (tokens) |
 | `NTFY_ENABLED` | `true` | |
 | `NTFY_SERVER` / `NTFY_TOPIC` / `NTFY_TOKEN` | `https://ntfy.sh` / your topic / — | notifications |
+| `TELEGRAM_ENABLED` | `true` | |
+| `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` | from @BotFather / `123456789` | Telegram alerts |
 | `MONITOR_CHECK_SECONDS` | `60` | service probe interval (15–600) |
 | `MONITOR_ALERT_MINUTES` | `5` | service-down grace |
 | `MONITOR_QUIET_ENABLED` / `MONITOR_QUIET_START` / `MONITOR_QUIET_END` | `true` / `22:00` / `07:00` | quiet hours |
