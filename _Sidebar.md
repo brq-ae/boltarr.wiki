@@ -4,6 +4,11 @@
 
 **Getting started**
 - [[Installation]]
+  - [[TrueNAS|Install on TrueNAS]]
+  - [[Synology|Install on Synology]]
+  - [[QNAP|Install on QNAP]]
+  - [[ZimaOS / CasaOS|Install on ZimaOS and CasaOS]]
+  - [[Portainer / Dockge / OMV|Install with Portainer Dockge or OpenMediaVault]]
 - [[First Scan]]
 - [[Configuration]]
 - [[View Levels]]

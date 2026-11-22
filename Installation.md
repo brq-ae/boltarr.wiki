@@ -2,6 +2,8 @@
 
 Boltarr ships as a Docker image (`brqae/boltarr:latest`). Each release is also tagged with its version (e.g. `brqae/boltarr:0.27.0`), so you can stay on one version or go back to an earlier one. Pick the method that matches your setup.
 
+**Step-by-step for your system:** [[TrueNAS|Install on TrueNAS]] · [[Synology|Install on Synology]] · [[QNAP|Install on QNAP]] · [[ZimaOS / CasaOS|Install on ZimaOS and CasaOS]] · [[Portainer, Dockge or OpenMediaVault|Install with Portainer Dockge or OpenMediaVault]] · Unraid and Proxmox are below.
+
 > [!IMPORTANT]
 > **Boltarr is a network scanner — it needs host networking.** Docker's default
 > **bridge** network sandboxes the container, so nmap can't reach your LAN: you
