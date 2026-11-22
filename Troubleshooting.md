@@ -6,6 +6,10 @@
 
 **Fix:** run with **host networking** (`network_mode: host` + `NET_RAW`/`NET_ADMIN`). See **[[Installation]]**. This is the #1 first-timer issue.
 
+## "permission denied while trying to connect to the Docker…"
+
+The full message is *"permission denied while trying to connect to the docker API at unix:///var/run/docker.sock"* (older Docker: *"…to the Docker daemon socket…"*). Run the command with `sudo` in front, e.g. `sudo docker compose up -d`.
+
 ## `docker-default profile could not be loaded` (AppArmor)
 
 **Cause:** you're running Docker inside an **unprivileged LXC** (e.g. Proxmox), which can't load AppArmor profiles into the host kernel.

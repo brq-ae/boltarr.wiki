@@ -68,7 +68,12 @@ Boltarr runs on **64-bit ARM** (since v0.30.1): Raspberry Pi 3, 4 and 5, Pi 400,
 
 1. Install **Raspberry Pi OS Lite (64-bit)** with Raspberry Pi Imager. It must say **64-bit**: the older 32-bit system can't run Boltarr. Pi 1, Pi 2 and the first Zero can only run 32-bit, so they can't run it.
 2. Install Docker: `curl -fsSL https://get.docker.com | sudo sh`
-3. Use the normal `docker-compose.yml` from **Docker** above.
+3. Make a folder for Boltarr, get the compose file and start it:
+   ```bash
+   mkdir boltarr && cd boltarr
+   curl -O https://raw.githubusercontent.com/brq-ae/boltarr/master/docker-compose.yml
+   sudo docker compose up -d
+   ```
 
 Tested on a **Raspberry Pi 3** (1 GB): Boltarr uses about 90 MB of memory. A full scan of a /24 network with the default options took about 20 minutes there; a Pi 4 or 5 is much quicker. Use a network cable rather than Wi-Fi for steadier scans.
 
