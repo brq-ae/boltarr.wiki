@@ -17,7 +17,7 @@ All of it is in **⚙ Settings → Data**:
 
 Click **⬇ Backup**. The **⬇ Download backup** window opens.
 
-A backup holds your whole Boltarr: hosts, services, history and settings. That includes your ntfy and status page tokens, your AI key and your login. So **Protect with a password** is ticked by default, and we recommend you leave it on.
+A backup holds your whole Boltarr: hosts, services, history and settings. That includes your ntfy, Telegram and status page tokens, your AI key and your login. So **Protect with a password** is ticked by default, and we recommend you leave it on.
 
 1. Enter a **Password (8+ characters)** and repeat it.
 2. Click **Download**.
@@ -30,6 +30,7 @@ Good to know:
 - A protected backup is a standard AES-encrypted zip, so 7-Zip or WinRAR can open it too.
 - Untick **Protect with a password** and Boltarr warns you: anyone who gets the file can read your tokens and keys. Keep it private.
 - Inside the zip: `boltarr.db`, `config.yaml`, and a small `manifest.json` that records when the backup was made and by which Boltarr version.
+- **Your data isn't locked in.** `boltarr.db` is a standard SQLite database and `config.yaml` is a plain text settings file, so you can open both without Boltarr: for example with [DB Browser for SQLite](https://sqlitebrowser.org/) and any text editor.
 
 ![the "⬇ Download backup" window with "Protect with a password" ticked](images/backup-download.png)
 
