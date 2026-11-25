@@ -6,6 +6,12 @@
 
 **Fix:** run with **host networking** (`network_mode: host` + `NET_RAW`/`NET_ADMIN`). See **[[Installation]]**. This is the #1 first-timer issue.
 
+## My router shows device names but Boltarr doesn't
+
+**Cause:** Boltarr gets names by asking DNS (a reverse lookup), not from the router's device list. Usually the Boltarr machine asks Google or Cloudflare directly, or the router / Pi-hole / AdGuard isn't set up to answer for local devices.
+
+**Fix:** on the Boltarr machine, run `nslookup <a device's IP>`. If it finds no name, follow **[[Device Names and MACs]]**. If it does, the name shows after the next scan.
+
 ## "permission denied while trying to connect to the Docker…"
 
 The full message is *"permission denied while trying to connect to the docker API at unix:///var/run/docker.sock"* (older Docker: *"…to the Docker daemon socket…"*). Run the command with `sudo` in front, e.g. `sudo docker compose up -d`.

@@ -43,6 +43,8 @@ Boltarr still keeps the name the **network** reports (what the device calls itse
 - **Clear the name** (empty box) to go back to the network's name. The same works for vendor and OS.
 - The **MAC address** always comes from the scan.
 
+A name the network reports is shown **short** (`nas`, not `nas.lan.example.com`). Hover shows the full name. Missing names, short names and phones with no maker: see **[[Device Names and MACs]]**.
+
 Names that were already in Boltarr before v0.27.0 count as yours, so nothing changes by itself after the update.
 
 ![a hostname with a dotted underline and its "Network name: …" tooltip showing](images/hosts-net-name-tooltip.png)
@@ -100,3 +102,4 @@ A machine with two IPs (for example wired and Wi-Fi)? Open one and click **⇌ M
 - Host up/down and uptime history: **[[Services and Monitoring]]**.
 - Draw hosts on the map: **[[Topology and VLANs]]**.
 - Find any host fast: **[[Search and Export]]**.
+- Why a device has no name, maker or MAC: **[[Device Names and MACs]]**.

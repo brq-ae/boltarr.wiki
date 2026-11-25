@@ -18,6 +18,7 @@
 - [[Scheduled Scans]]
 - [[Subnets and IP History]]
 - [[Hosts]]
+  - [[Device Names and MACs]]
 - [[Search and Export]]
 - [[Services and Monitoring]]
 - [[Change Tracking and Alerts]]

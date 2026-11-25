@@ -18,7 +18,7 @@ This wiki shows you how to use Boltarr, from install to day-to-day. New here? Fo
 
 ## Find your way around
 
-- **Network:** [[Scanning]] · [[Scheduled Scans]] · [[Subnets and IP History]] · [[Hosts]] · [[Search and Export]] · [[Topology and VLANs]] · [[SSH Keys]]
+- **Network:** [[Scanning]] · [[Scheduled Scans]] · [[Subnets and IP History]] · [[Hosts]] · [[Device Names and MACs]] · [[Search and Export]] · [[Topology and VLANs]] · [[SSH Keys]]
 - **Monitoring & alerts:** [[Services and Monitoring]] · [[Change Tracking and Alerts]] · [[Notifications]] · [[Public Status Page]]
 - **AI:** [[AI Assistant]] — chat, AI cards you confirm, Analyze, Explain on outages, digest summary
 - **Security & data:** [[Login and Security]] · [[Backup and Restore]]
