@@ -8,14 +8,15 @@
 
 The **Topology** page draws your network as an interactive graph. It has two views at the top left: **Graph** (the map) and **Hierarchy** (a tree, see below).
 
-- **Drag** nodes to arrange them. Your layout is kept in this browser. Click **⊙ Save Layout** to store it in Boltarr, so other browsers and devices see it too.
+- **Drag** nodes to arrange them. Boltarr saves the layout on its own a moment after you let go, so every browser and device shows the same map. Your zoom and position on the map are kept per browser; a browser seeing the map for the first time shows all of it.
+- **↶ Undo** (or **Ctrl+Z**, **⌘Z** on a Mac) puts back your last move, up to 20 moves, including **Arrange selected in grid**.
 - New devices that have no saved spot yet are placed next to a device they're linked to, or in a tidy row under the map, instead of piling up in one place.
 - **Click** a node to open its host panel. **Hover** a node to see the name the network reports, when it differs from yours.
 - **Right-click** a node for **Edit**, **Analyze**, **Select all in "subnet"**, **Arrange selected in grid** and **Delete host**. Right-click the empty map to select a whole subnet, or **Select unassigned hosts** (devices outside all your subnets).
 - **Node color** shows the device type (router, server, container, workstation, camera, tv, AP…). Open **Legend** to see the colors.
 - **⬡ Analyze Network** asks your AI model to review the whole network. See **[[AI Assistant]]**.
 
-![the Topology toolbar (Graph | Hierarchy, Analyze Network, VLANs, Link, Multi-Link, Save Layout) above a small demo map](images/topology-toolbar.png)
+![the Topology toolbar (Graph | Hierarchy, Analyze Network, VLANs, Link, Multi-Link, Undo) above a small demo map](images/topology-toolbar.png)
 
 ### Drawing links
 
