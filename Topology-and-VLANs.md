@@ -8,6 +8,7 @@
 
 The **Topology** page draws your network as an interactive graph. It has two views at the top left: **Graph** (the map) and **Hierarchy** (a tree, see below).
 
+- **⊞ Subnets ▾** — show or hide whole subnets on the map (see **Hiding a subnet** below).
 - **Drag** nodes to arrange them. Boltarr saves the layout on its own a moment after you let go, so every browser and device shows the same map. Your zoom and position on the map are kept per browser; a browser seeing the map for the first time shows all of it.
 - **↶ Undo** (or **Ctrl+Z**, **⌘Z** on a Mac) puts back your last move, up to 20 moves, including **Arrange selected in grid**.
 - New devices that have no saved spot yet are placed next to a device they're linked to, or in a tidy row under the map, instead of piling up in one place.
@@ -29,7 +30,7 @@ On the map, Wi-Fi links are dashed, DAC links long-dashed, virtual links dotted,
 
 ### Hiding a subnet
 
-On the **Subnets** page, click the **👁** in a subnet's **Map** column to hide its devices from the graph (click **⊘** to show them again). This is remembered after a reload. The subnet's **⋮ → Show on map** jumps to the graph with that subnet's devices selected. See **[[Subnets and IP History]]**.
+Right on the map, click **⊞ Subnets ▾** in the toolbar: each subnet has a row with its device count; click it to hide its devices from the graph (**⊘**) or show them again (**👁**). **Show all** brings every subnet back. When any subnet is hidden, the button says so, for example **Subnets (2 hidden)**, so you always know why devices are missing. You can do the same on the **Subnets** page with the **👁** in a subnet's **Map** column; both are the same switch, remembered on all your devices. The subnet's **⋮ → Show on map** jumps to the graph with that subnet's devices selected. See **[[Subnets and IP History]]**.
 
 ## Hierarchy
 
