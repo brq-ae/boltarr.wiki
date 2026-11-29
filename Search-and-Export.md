@@ -49,15 +49,17 @@ The file is named after the table and the date, for example `boltarr-hosts-2026-
 
 ## Table columns and small screens
 
-The **Hosts** and **Services** tables keep one line per cell. A long value ends with "…"; hover over it to see it in full.
+The **Hosts**, **Services**, **Subnets** and **IP History** tables keep one line per cell. A long value ends with "…"; hover over it to see it in full.
 
-- **Columns ▾** — tick or untick columns to show or hide them. Your choice is kept in this browser. At Basic some columns start hidden and are listed under **More at Intermediate** (see **[[View Levels]]**).
-- **Hiding by itself** — when there's not enough room (for example on a phone), the tables hide their least useful columns first. For Hosts the order is OS → Vendor → Notes → Ports → MAC → Last Seen → Type. They come back when there's room again. A column hidden this way is greyed out in **Columns ▾**.
-- **📌 Pin** — click the pin next to a column in **Columns ▾** to always show it. If the pinned columns don't fit, the table scrolls sideways instead.
-- **IP History** scrolls sideways on narrow screens.
+- **Columns ▾** — one row per column: tick it to show it, **📌** to pin it, and **−** / **+** to make it narrower or wider (the % shows how wide it is compared with normal). The last column you can see says **fills the rest**: it takes whatever room the others leave, so the table always fills the screen. **Reset widths** at the bottom puts every width back. At Basic some columns start hidden and are listed under **More at Intermediate** (see **[[View Levels]]**). On a phone the menu opens as a panel above the bottom bar. **Esc** closes it.
+- **Moving a column line** — with a mouse, drag the thin line after a column's name to make that column wider or narrower. The columns after it slide along and the last column gives or takes the room, so the line follows your mouse, and you can squeeze every column to the left. The last column never gets narrower than its normal width (another column would have to hide). **Double-click** the line to fit the column to its longest value; if that leaves too little room, a column you haven't sized or pinned hides, as on a small screen. With the keyboard, Tab to the line and use **←** / **→** (Shift for bigger steps); **Home** puts the column back to normal, **End** or **Enter** fits the content.
+- **Your choices follow you.** Shown and hidden columns, 📌 pins and widths are kept in Boltarr, so every browser and device gets the same tables. A width is kept as "how much wider or narrower than normal", so it fits both a big monitor and a laptop. The first time you open this version, the choices from that browser are copied into Boltarr once.
+- **Hiding by itself** — when there's not enough room (for example on a phone), the tables hide their least useful columns first. For Hosts the order is OS → Vendor → Notes → Ports → MAC → Last Seen → Type; for Subnets, DHCP pool → Last scan → CIDR; for IP History, Notes → First seen → Vendor → MAC → Last seen. They come back when there's room again. A column hidden this way is greyed out in **Columns ▾**.
+- **📌 Pin** — click the pin next to a column in **Columns ▾** to always show it. With a mouse, a column whose width you set counts as pinned too (on a phone it doesn't, so a width set on a big screen never makes the phone scroll sideways). If the pinned columns don't fit, the table scrolls sideways instead.
+- **Sorting** — click a column's name to sort by it (again to reverse). With the keyboard, Tab to the name and press Enter.
 - Table headers, and the toolbars on **Topology → Hierarchy**, **Scans → Schedules** and **Scans → Changes**, stay in place while the list scrolls.
 
-![the Columns ▾ menu on a narrow screen, with one column greyed out and one pinned with 📌](images/columns-narrow.png)
+![the Columns ▾ menu on a narrower window: one row per column with show, 📌 pin and width; MAC widened to 120% and pinned, several columns hidden for room, Notes filling the rest](images/columns-narrow.png)
 
 ## Related
 

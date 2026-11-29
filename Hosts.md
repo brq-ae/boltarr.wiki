@@ -12,7 +12,7 @@ The **List** is a sortable, filterable table: IP, Hostname, MAC, Vendor, Type, O
 - **Filter** — type in **Filter by IP, hostname, service…**. It matches IP, alias IPs, hostname (also the network's name), MAC (with or without `:`), vendor, type, OS, notes and open-port services.
 - **IP filter** — **All IPs · Static only · Dynamic only · Unclassified · ⚠ DHCP warnings**.
 - **Sort** — click a column header.
-- **Columns ▾** — show or hide columns, and 📌 pin the ones you always want. See **[[Search and Export]]**.
+- **Columns ▾** — show or hide columns, 📌 pin the ones you always want, and set column widths (or drag a column's edge). Your choices follow you to every device. See **[[Search and Export]]**.
 - **⤓ Export ▾** — download the rows you see as CSV or JSON. See **[[Search and Export]]**.
 - **Subnet chip** — clicking a host count on the **Subnets** page opens this list filtered to that subnet. A **Subnet: …** chip shows above the table; click its **×** to see all hosts again.
 
