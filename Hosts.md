@@ -10,7 +10,7 @@ The **Hosts** page lists every device Boltarr has found or you've added. It has 
 The **List** is a sortable, filterable table: IP, Hostname, MAC, Vendor, Type, OS, Ports, Last Seen and Notes, plus a **liveness dot** (green online / red offline / grey unknown) and a **static/dynamic** badge.
 
 - **Filter** — type in **Filter by IP, hostname, service…**. It matches IP, alias IPs, hostname (also the network's name), MAC (with or without `:`), vendor, type, OS, notes and open-port services.
-- **IP filter** — **All IPs · Static only · Dynamic only · Unclassified · ⚠ DHCP warnings**.
+- **IP filter** — **All IPs · Static only · Dynamic only · Unclassified · ⚠ DHCP warnings · 🔕 Alerts off**.
 - **Sort** — click a column header.
 - **Columns ▾** — show or hide columns, 📌 pin the ones you always want, and set column widths (or drag a column's edge). Your choices follow you to every device. See **[[Search and Export]]**.
 - **⤓ Export ▾** — download the rows you see as CSV or JSON. See **[[Search and Export]]**.
@@ -59,8 +59,8 @@ Names that were already in Boltarr before v0.27.0 count as yours, so nothing cha
 - **MAC Address, Vendor, OS / Firmware, Notes** — typing a MAC adds the `:` separators for you.
 - **Port Count**, **Has WiFi**, **DNS Server**, **DHCP Server** — extra facts about the device. **DHCP Server** shows a **DHCP Pool** box to note the range it hands out.
 - **Classification** — **Auto (from subnet DHCP range)**, **Force static** or **Force dynamic**.
-- **Alert opt-outs** — **Don't alert on MAC change for this host** (for example a phone with a random MAC) and **Don't alert when this host goes offline/online** (it's still monitored).
-- **Don't show DHCP warnings for this host** — for example when it has a DHCP reservation. See **[[Subnets and IP History]]**.
+- **Alert opt-outs** — **Don't alert on MAC change for this device** (for example a phone with a random MAC) and **Don't alert when this device goes offline/online** (it's still monitored). A device with either one on shows **🔕** next to its status dot in the list (hover it to see which). Its panel says which alerts are off, warns when an outage wouldn't notify you, and has a button to turn each one back on with one click. **Settings → Alerts** tells you how many devices have alerts off, with **Show them**.
+- **Don't show DHCP warnings for this device** — for example when it has a DHCP reservation. See **[[Subnets and IP History]]**.
 - **Show on public status page** + a **Public name** — see **[[Public Status Page]]**.
 - **Gateway (Level 1)** — marks the root of your network hierarchy (see **[[Topology and VLANs]]**).
 
