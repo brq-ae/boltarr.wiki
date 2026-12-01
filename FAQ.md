@@ -50,6 +50,14 @@ Yes, heavily. Boltarr is built with an AI coding assistant. I decide what gets b
 
 If you find something wrong, please **[open an issue](https://github.com/brq-ae/boltarr/issues)**.
 
+## Is there an API?
+
+Yes, a **read-only** one (v0.32.0): other apps can read your devices, services, subnets and changes with an API key. Keys can only read, work from one address each, and can be revoked at any time. See [API Keys](API-Keys).
+
+## Is it safe to run with login off?
+
+On a home network you trust, it works — but know what it means: **anything on your network can see and change everything in Boltarr**, including downloading a backup with your saved tokens (ntfy, Telegram, status page, AI key). Boltarr says so in a bar at the top while login is off. Turning on login takes a minute: **Settings → Login & Security**. See [Login and Security](Login-and-Security).
+
 ## Who's behind it? Will it be maintained?
 
 It's built and maintained by me, under my brand **brq.ae**. I plan to keep maintaining it for the foreseeable future. If that ever changes, I'll announce it here, and to the best of my ability I won't leave the project dead.

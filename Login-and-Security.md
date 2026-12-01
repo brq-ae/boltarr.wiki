@@ -6,6 +6,7 @@ Boltarr holds your network map, your SSH key list and the keys for your AI and a
 - **[Login service in front](#login-service-in-front-trusted-proxy)** — let Authelia, Authentik or similar sign you in.
 - **[Forgot the password?](#forgot-the-password)** — a reset command inside the image.
 - **[Scripts and the API](#scripts-and-the-api-the-x-boltarr-header)** — the `X-Boltarr` header.
+- **[API keys](API-Keys)** — let another app read Boltarr's data (read-only).
 - **[Browser security](#browser-security-strict-mode)** — strict mode and **Settings → Login & Security**.
 - **[Saved secrets](#saved-secrets-stay-where-they-were-saved)** — keys and tokens aren't sent to a new address on their own.
 
@@ -17,7 +18,7 @@ Login is **optional**, with one admin account (username + password).
 
 - **New install:** the first time you open Boltarr it asks you to create a login (**Welcome — create your admin login**). You can pick **Skip for now — set it later in Settings**.
 - **Upgraded from an older version:** login stays off, so nothing changes by itself. Turn it on in **Settings → Login & Security**.
-- While login is off, a bar at the top says **🔓 Boltarr has no password — anyone on your network can change it.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser.
+- While login is off, a bar at the top says **🔓 Login is off — anyone on your network can see and change everything in Boltarr, including your saved tokens.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser.
 
 ![the "Welcome — create your admin login" screen on a fresh install](images/welcome-setup.png)
 

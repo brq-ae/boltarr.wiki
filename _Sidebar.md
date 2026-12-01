@@ -29,6 +29,7 @@
 - [[Notifications]]
 - [[Public Status Page]]
 - [[AI Assistant]]
+- [[API Keys]]
 
 **Security & data**
 - [[Login and Security]]
