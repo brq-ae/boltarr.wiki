@@ -75,6 +75,34 @@ Phones, tablets and some laptops use a **made-up MAC address** for each Wi-Fi ne
   - Windows and other laptops: look in the Wi-Fi settings for that network for "random" or "private" hardware addresses, and turn it off.
 - **A DHCP reservation** on your router then keeps the device on the same address.
 
+## One device, several MACs
+
+Some machines answer for **one address with two (or more) MACs**. *New in v0.34.0:* Boltarr keeps **every** MAC a device answers with and shows one as **the** MAC:
+
+1. a MAC **you typed** in **Edit** (empty the field to go back to the scanned one);
+2. otherwise a **real network card's** MAC beats a made-up one;
+3. a tie keeps the one already shown — so it doesn't flip between scans.
+
+The others appear under it in the device panel: *"Also answers as 02:11:22:33:44:55 (made-up MAC — often a virtual interface on the same machine)"*. The maker shown is the main MAC's maker. In the API, `mac` is the main one and `other_macs` lists the rest.
+
+The first time a device answers with a MAC Boltarr hasn't seen for it, the Changes feed gets **one** line ("Also answers as …"). Answers switching back and forth after that stay quiet.
+
+### My server shows two MACs or the maker "DIY"
+
+**Unraid** with **Settings → Network Settings → Enable bridging = No** creates a virtual interface, **vhost0**, on top of `eth0` so VMs and containers can reach the server. vhost0 carries the server's IP with its **own made-up MAC**, so the server answers with two MACs. That's **normal, not an IP conflict**. Before v0.34.0 Boltarr could show the made-up MAC with the maker "DIY", and switch between the two.
+
+Turning bridging on gives one MAC, but changes how VMs and containers connect — usually not worth it. Docker macvlan, VMs and some network setups behave the same way.
+
+### Possible IP conflict
+
+When **two real network cards answer at the same time** for one address — twice in a row — Boltarr shows **⚠ Possible IP conflict** on the device (and a ⚠ in the Hosts list), naming both MACs. That's usually **two machines on one address**: a cloned VM, or an address typed by hand that the router also hands out. Give one of them another address (outside the DHCP pool, or as a reservation on your router).
+
+If it's really **one machine with two network cards**, click **It's one machine — stop warning**. That only covers those exact MACs: if another one joins, the warning comes back. **Undo** is next to the note.
+
+How Boltarr knows: during its regular online checks it asks each address once with **arp-scan** and listens to **every** answer (a normal scan keeps only the first). This works for networks Boltarr is **directly connected to** (no router in between) and IPv4 only. The Docker image includes arp-scan; running Boltarr without Docker, install `arp-scan` or the check is off (the device panel says so).
+
+**What it can't see:** a device **copying another device's MAC** looks like that device to every check of this kind, Boltarr's included. Boltarr is not an ARP-spoofing detector like arpwatch or Zeek.
+
 ## No MAC for devices on other networks (VLANs)
 
 A MAC is only seen for devices on the **same network segment** as Boltarr. Devices behind a router hop, such as another VLAN or subnet, show **no MAC and no maker**. Their alerts have no MAC line either. That's normal: MACs don't travel across routers.

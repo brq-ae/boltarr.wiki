@@ -14,6 +14,7 @@ Boltarr compares every scan with the last known state, records what changed, and
 **Settings → Monitoring → 🔔 Changes history** controls which change types are logged:
 
 - **New host** · **Port opened** · **Port closed** · **MAC changed** · **Hostname changed** · **Host offline** · **Host online**
+  - *MAC changed* also covers (v0.34.0): **Also answers as …** (a device answering with a MAC Boltarr hadn't seen for it) and **Possible IP conflict** (two real network cards answering at once — see **[[Device Names and MACs]]**).
 - **Keep history for** N days (default 90).
 
 See them in **Scans → Changes** (whole-network feed; click a row to jump to that host, **Clear all** empties it) or a host's **Changes** tab.
@@ -33,13 +34,15 @@ A few rules keep the feed honest:
 
 - **Alert for** — scope by classification: **Static hosts only** (default) / **Dynamic hosts only** / **All hosts (static + dynamic)**. Unknown-classified hosts *never* alert. (So "Static only" pings you about your fixed-IP gear but not roaming phones.) A host is static or dynamic from its subnet's DHCP range, or from **Classification** in its **Edit** dialog — see **[[Subnets and IP History]]**.
 - **Per-type toggles** — choose which change types push. Defaults: New host, Port opened, Host offline and Host online on; Port closed, MAC changed and Hostname changed off.
+- **MAC changed** also sends *Also answers as …* and *Possible IP conflict* (both off unless you tick it).
+- **Router answered by another device's network card** — *on by default*, for every scope. Your router's (or gateway's / firewall's) address starts answering with the network card of another device: what someone pretending to be your router looks like. It needs the device type set to router, gateway or firewall.
 - **Attach device MAC to alerts (offline/online, scan summary, digest)** — handy for spotting a **roaming device** that keeps its MAC while its IP hops between access points.
 - **Include alias IPs in offline/online alerts** — a host's extra IPs are pinged on their own. Untick to keep their offline/online in the feed without sending alerts.
 
 ### How alerts are delivered
 
 - **Host offline / online** — sent **straight away**, one message per change (offline is high priority). During quiet hours they are collected and sent as **one summary** when quiet hours end.
-- **Summary after each scan** — one grouped message per scan, e.g. *"3 network changes on Home Lab"*. Scans from a **🔕 Silent** schedule send no summary (see **[[Scheduled Scans]]**); during quiet hours the summary is skipped too. Either way the changes stay in the feed and go into the next daily digest.
+- **Summary after each scan** — one grouped message per scan, e.g. *"3 network changes — “Nightly” schedule, static devices in Home LAN"*, listing only what changed, with before → after for names and MACs (e.g. *"🏷️ 1 hostname change: 192.168.1.9: pc-typo → pc-office"*). Scans from a **🔕 Silent** schedule send no summary (see **[[Scheduled Scans]]**); during quiet hours the summary is skipped too. Either way the changes stay in the feed and go into the next daily digest.
 - **Daily digest at** HH:MM (default 08:00) — a roundup of the last 24 hours. See below.
 
 Per-host opt-outs live in the host's **Edit** dialog: **Don't alert on MAC change for this host** and **Don't alert when this host goes offline/online**. All alerts follow **quiet hours** — see **[[Notifications]]**.
