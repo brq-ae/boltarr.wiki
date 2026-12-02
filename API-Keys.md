@@ -1,10 +1,12 @@
 # API Keys (read-only API)
 
-Let another app read what Boltarr knows, so it doesn't need its own scanner: a dashboard widget (Homepage, Homarr), Home Assistant, an inventory app, or your own script. *New in v0.32.0.*
+Let another app read what Boltarr knows, so it doesn't need its own scanner: a dashboard widget (Homepage, Homarr), Home Assistant, an inventory app, or your own script. *New in v0.32.0; optional "Only from" and reverse proxies in v0.33.0.*
 
 - **[What a key can read](#what-a-key-can-read)**
 - **[Make a key](#make-a-key)**
 - **[Use it](#use-it)**
+- **[The key list](#the-key-list)**
+- **[Behind a reverse proxy](#behind-a-reverse-proxy)**
 - **[Revoke, expiry and restores](#revoke-expiry-and-restores)**
 - **[With login off](#with-login-off)**
 
@@ -31,12 +33,43 @@ Each answer has a fixed list of fields. Your **notes**, service **addresses** (w
 **⚙ Settings → Login & Security → 🔑 API keys** (shown on the Advanced level; at other levels it shows once you have a key, or search for "api key").
 
 1. **Name** — what it's for, e.g. *Homepage widget*.
-2. **The app's IP address** — the **one** address the other app connects from. The key works **only from there**. Boltarr checks the real connection address, never an `X-Forwarded-For` header.
-   - App in Docker on the same machine as Boltarr? Use the address Boltarr sees it from (often the Docker network's gateway, e.g. `172.17.0.1`).
-3. **Expires** — never, 30 days, 90 days or a year.
+2. **Only from** — where the key may be used from:
+   - **Any address** — the default. The key works from anything that can reach Boltarr, like API keys from Stripe or Cloudflare. It can only read, and you can revoke it any time.
+   - **Home network** — private addresses (192.168.x, 10.x, 172.16–31.x, Tailscale 100.64–127.x, this machine) and your own IPv6 network. This becomes the default once you've listed a [reverse proxy](#behind-a-reverse-proxy), because Boltarr can then see the real caller.
+   - **Only these addresses…** — one or more addresses or ranges, separated by commas, e.g. `192.168.1.20, 10.0.10.0/24`.
+3. **Expires** — never (the default), 30 days, 90 days or a year. A week before a key expires, Boltarr sends one alert through ntfy/Telegram.
 4. **Create key.** The key (it starts with `blt_`) is shown **once** — copy it into the other app. Boltarr only keeps a fingerprint (hash) of it, so it can't show it again. Lost it? Revoke it and make a new one.
 
-Keys can only be made while **login is on** (see [With login off](#with-login-off)).
+Keys can only be made (or edited) while **login is on** (see [With login off](#with-login-off)).
+
+**Edit** next to a key changes its *Only from* later.
+
+## The key list
+
+Each key shows what you need to keep it tidy:
+
+- **Only from** — any address, the home network, or the addresses you gave.
+- **Last used** — when, and **from which address** (updated at most once a minute).
+- **Refused from …** — when a valid key was used from a place its *Only from* doesn't allow: the address Boltarr saw, how often, and when last. This is where to look when an app gets `403`.
+- **Not used for 90 days** — a key nothing has used for a long time is often a forgotten one. Revoke it if you don't need it.
+- **Switched off** / **Expired** — see [Revoke, expiry and restores](#revoke-expiry-and-restores).
+
+## Behind a reverse proxy
+
+If the other app reaches Boltarr through **Nginx Proxy Manager, Traefik, Caddy, SWAG, Cloudflare Tunnel** or similar, Boltarr sees the **proxy's** address, not the app's. With *Only from* set to the app's address, the key is then refused (`403`), and the key's row says **Refused from <the proxy's address>** — usually with *"This looks like a reverse proxy"* and a button to add it.
+
+**⚙ Settings → Login & Security → 🔀 Reverse proxies**: add your proxy's own IP address. From then on:
+
+- A request **arriving from a listed proxy**: Boltarr believes the address the proxy passes on (`X-Forwarded-For`, read from the right, so a caller can't fake it by sending its own header).
+- A request **from anywhere else**: that header is ignored — a device can't pretend to be another by writing it.
+- *Only from* and **Home network** now see the **real** caller, so a leaked key used through your proxy from outside your home is refused.
+
+Tips:
+
+- List the proxy's **own address**, not a whole range: every device in a listed range could claim to be any address (Boltarr marks ranges *Whole range*).
+- **Cloudflare Tunnel, Caddy or Tailscale serve on the same machine as Boltarr:** their requests come from `127.0.0.1` — add `127.0.0.1` as a reverse proxy.
+- **NPM in Docker on the same machine:** its address is a Docker one (often `172.17.0.1` or `172.18.0.x`) — the *Refused from* line shows exactly which.
+- Each proxy has a tick **may also say who is logged in** (off by default) — only for a login service such as Authelia or Authentik, see [Login and Security](Login-and-Security#login-service-in-front-trusted-proxy).
 
 ## Use it
 
@@ -47,8 +80,8 @@ curl -H "Authorization: Bearer blt_..." http://<boltarr-ip>:12100/api/v1/hosts
 ```
 
 - A key in the address (`?api_key=…`) is refused: addresses end up in logs.
-- A wrong, revoked or expired key, or a request from another address, gets `401` with no further detail.
-- The list shows when each key was **last used** (updated at most once a minute).
+- A wrong, revoked, expired or switched-off key gets `401` (`Invalid API key`).
+- A **valid** key used from a place its *Only from* doesn't allow gets `403` (`This API key isn't allowed from this address`). The address Boltarr saw is shown only in Settings, on the key's row — not to the caller.
 
 ## Revoke, expiry and restores
 

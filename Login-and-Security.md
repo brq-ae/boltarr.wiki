@@ -7,6 +7,7 @@ Boltarr holds your network map, your SSH key list and the keys for your AI and a
 - **[Forgot the password?](#forgot-the-password)** — a reset command inside the image.
 - **[Scripts and the API](#scripts-and-the-api-the-x-boltarr-header)** — the `X-Boltarr` header.
 - **[API keys](API-Keys)** — let another app read Boltarr's data (read-only).
+- **[Reverse proxies](API-Keys#behind-a-reverse-proxy)** — let Boltarr see the real device behind Nginx Proxy Manager, Traefik, Caddy or a tunnel.
 - **[Browser security](#browser-security-strict-mode)** — strict mode and **Settings → Login & Security**.
 - **[Saved secrets](#saved-secrets-stay-where-they-were-saved)** — keys and tokens aren't sent to a new address on their own.
 
@@ -44,13 +45,15 @@ Does Boltarr sit behind a login service like **Authelia** or **Authentik**? Bolt
 
 The login service checks who you are, then passes your username to Boltarr in a header (usually `Remote-User`). Boltarr only believes that header when the request comes from an address you listed. Anyone else who sends it is ignored.
 
-In **Settings → Login & Security → 🔒 Login → Login service in front (optional)** (login must be on first):
+Set it up (login must be on first):
 
-1. **Its IP address(es)** — the address of the login service or reverse proxy as Boltarr sees it, e.g. `172.18.0.5`. Several? Separate them with commas.
-2. **User header** — the header with the username. Default `Remote-User`.
+1. **Settings → Login & Security → 🔀 Reverse proxies**: add the login service's address as Boltarr sees it (e.g. `172.18.0.5`) and tick **may also say who is logged in**. *(Before v0.33.0 this was the "Its IP address(es)" box; upgrading moves your addresses there with the tick on.)*
+2. **Settings → Login & Security → 🔒 Login → Login service in front**: the **User header** with the username (default `Remote-User`).
 3. Tick **Trust the login service** and click **Save**.
 
-> ⚠️ Use the login service's **own** address. A whole range (like `172.18.0.0/16`) trusts every device or container in it to say who is logged in. Boltarr shows a warning under the box when you enter a range.
+Boltarr checks the address the request **arrives from** (never a forwarded one), so listing a proxy only to see real addresses — tick off — never lets it sign anyone in.
+
+> ⚠️ Use the login service's **own** address. A whole range (like `172.18.0.0/16`) trusts every device or container in it to say who is logged in. Boltarr marks a range **Whole range** and warns before adding one.
 
 When you're signed in through the login service, the **⎋ Log out** button is hidden: log out in the login service instead.
 

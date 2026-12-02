@@ -52,7 +52,7 @@ If you find something wrong, please **[open an issue](https://github.com/brq-ae/
 
 ## Is there an API?
 
-Yes, a **read-only** one (v0.32.0): other apps can read your devices, services, subnets and changes with an API key. Keys can only read, work from one address each, and can be revoked at any time. See [API Keys](API-Keys).
+Yes, a **read-only** one (v0.32.0): other apps can read your devices, services, subnets and changes with an API key. Keys can only read, can be limited to the addresses you choose (also behind a reverse proxy), and can be revoked at any time. See [API Keys](API-Keys).
 
 ## Is it safe to run with login off?
 
