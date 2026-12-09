@@ -5,7 +5,7 @@ Short answers to the questions people ask most. Each one links to the page with 
 - **General** · [Data](#does-boltarr-send-any-data-out) · [Host networking](#why-does-it-need-host-networking-and-net_raw--net_admin-is-that-safe) · [AI](#do-i-need-the-ai-part) · [Running 24/7](#do-i-need-to-keep-boltarr-running-all-the-time) · [Hardware](#does-it-run-on-a-raspberry-pi-synology-truenas) · [License](#is-it-free-whats-the-license) · [Made with AI](#was-boltarr-made-with-ai) · [Who's behind it](#whos-behind-it-will-it-be-maintained)
 - **Map and devices** · [Drawing the map](#does-boltarr-draw-my-network-map-by-itself) · [Two MACs / "DIY"](#why-does-a-device-show-two-macs-or-the-maker-diy) · [Possible IP conflict](#what-does--possible-ip-conflict-mean) · [Phones as new devices](#why-does-my-phone-keep-showing-up-as-a-new-device-or-its-mac-changes) · [No MAC on other VLANs](#why-dont-devices-on-another-vlan-or-subnet-show-a-mac-or-maker) · [MACs on all VLANs](#can-boltarr-see-macs-on-all-my-vlans)
 - **Alerts** · [What changed?](#what-does-1-network-change---mean-and-how-do-i-see-what-changed) · [ARP spoofing](#can-boltarr-detect-someone-intercepting-my-traffic-arp-spoofing)
-- **Setup and security** · [Login off](#is-it-safe-to-run-with-login-off) · [Forgot password](#i-forgot-my-password) · [Reverse proxy](#i-use-nginx-proxy-manager-traefik-caddy-or-cloudflare-tunnel-do-i-need-to-set-anything) · [SSH keys](#can-boltarr-log-in-to-my-devices-does-it-hold-my-ssh-keys) · [API](#is-there-an-api) · [First scan slow](#why-is-the-first-scan-slow)
+- **Setup and security** · [Login off](#is-it-safe-to-run-with-login-off) · ["Didn't open at"](#boltarr-says-didnt-open-at-) · [Forgot password](#i-forgot-my-password) · [Reverse proxy](#i-use-nginx-proxy-manager-traefik-caddy-or-cloudflare-tunnel-do-i-need-to-set-anything) · [SSH keys](#can-boltarr-log-in-to-my-devices-does-it-hold-my-ssh-keys) · [API](#is-there-an-api) · [First scan slow](#why-is-the-first-scan-slow)
 
 ---
 
@@ -114,6 +114,10 @@ It's not a full intrusion detector like arpwatch or Zeek, and a device that **co
 ### Is it safe to run with login off?
 
 On a home network you trust, it works — but know what it means: **anything on your network can see and change everything in Boltarr**, including downloading a backup with your saved tokens (ntfy, Telegram, status page, AI key). Boltarr says so in a bar at the top while login is off. Turning on login takes a minute: **Settings → Login & Security**. See **[[Login and Security]]**.
+
+### Boltarr says "didn't open at …"
+
+Since v0.35.0 Boltarr only opens at addresses it knows, to stop other websites from reaching it through your browser. Open it by its **IP address** (that always works), then allow your address in **Settings → Login & Security → 🌐 Addresses**. See **[Addresses Boltarr opens at](Login-and-Security#addresses-boltarr-opens-at)**.
 
 ### I forgot my password
 

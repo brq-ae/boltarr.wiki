@@ -69,7 +69,9 @@ Want to keep what's there now as well? The restore window has a link to **downlo
 
 - The database is always restored.
 - Settings are restored only if the backup **includes settings** (normal backups do). If it doesn't, your current settings are kept.
-- Restored settings include the login. After restoring, log in with the password that was set **when the backup was made**. Forgot it? See **Forgot the password?** on **[[Login and Security]]**.
+- **Your login stays as it is now** (v0.35.0). A restore never brings back an older password, an old login session or a removed login service — and never turns login off. The same goes for your **Reverse proxies** list and your **SSH keys**: a key you removed after the backup (say, for a lost laptop) doesn't come back and isn't put on devices again. Everything else — devices, history, settings, alert and AI tokens — comes from the backup. **API keys** follow the same rule (see **[[API Keys]]**).
+- **Restoring onto a Boltarr without a password** (a new machine, a dead SD card): if the backup has a login, the restore check asks for **the login password from that backup** — so you can't end up locked out. Choose **Restore with its login** (you're logged in straight away) or **Restore without its login** (Boltarr then asks you to create a new password). If the backup has SSH keys and this Boltarr has none, the backup's come back.
+- **Addresses** you allowed (Settings → Login & Security → Addresses) are kept: today's and the backup's together.
 
 ### When a restore is refused
 

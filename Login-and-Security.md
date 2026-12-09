@@ -7,6 +7,7 @@ Boltarr holds your network map, your SSH key list and the keys for your AI and a
 - **[Forgot the password?](#forgot-the-password)** — a reset command inside the image.
 - **[Scripts and the API](#scripts-and-the-api-the-x-boltarr-header)** — the `X-Boltarr` header.
 - **[API keys](API-Keys)** — let another app read Boltarr's data (read-only).
+- **[Addresses Boltarr opens at](#addresses-boltarr-opens-at)** — why Boltarr may say *"didn't open at …"*, and how to allow your address.
 - **[Reverse proxies](API-Keys#behind-a-reverse-proxy)** — let Boltarr see the real device behind Nginx Proxy Manager, Traefik, Caddy or a tunnel.
 - **[Browser security](#browser-security-strict-mode)** — strict mode and **Settings → Login & Security**.
 - **[Saved secrets](#saved-secrets-stay-where-they-were-saved)** — keys and tokens aren't sent to a new address on their own.
@@ -70,6 +71,18 @@ Run the reset command on the machine Boltarr runs on. It **turns login off** and
 The login page has the same help under **Forgot your password?**. The reset also turns off **Trust the login service**, so set that up again afterwards.
 
 ---
+
+## Addresses Boltarr opens at
+
+*New in v0.35.0.* A trick called **DNS rebinding** lets a website you visit point its own web address at your Boltarr and then use it through your browser. Without a password that would give it everything. So Boltarr checks **the address you opened it at** (the name in your browser's address bar):
+
+- **Always works:** an IP address (e.g. `http://192.168.1.20:12100`), `localhost`, a plain name (`nas`), home names ending in `.local`, `.lan`, `.home`, `.internal`, `.localdomain` or `.home.arpa`, a tunnel or proxy running on the Boltarr machine itself, a **[listed reverse proxy](API-Keys#behind-a-reverse-proxy)**, and API keys.
+- **Any other address** (like `boltarr.example.com`) must be **allowed**: **Settings → Login & Security → 🌐 Addresses**. Refused addresses appear there under **Recently refused** with an **Allow** button. **Only allow names you type into your browser yourself** — an address you don't recognise may be a website trying to reach Boltarr. **✕** dismisses one from the list (it stays refused); if it's refused again it comes back with its count, marked *Came back after you dismissed it*.
+- **With login on**, a stranger's address can't use your login anyway, so only the login screen itself is checked. Addresses you were already using when you upgraded keep working.
+- **Without a password**, an unknown address shows *"Boltarr didn't open at …"*. Open Boltarr by its **IP address** and allow it — the IP always works.
+- **Upgrading from an earlier version:** a reverse proxy running **in Docker on the same machine** (like Nginx Proxy Manager) isn't refused for about 30 days; Boltarr shows a bar with **List it as a reverse proxy**.
+- **Tailscale names** (`*.ts.net`) need allowing once; Tailscale IPs (100.x) always work.
+- **Locked out anyway?** Set the environment variable `BOLTARR_ALLOWED_HOSTS=*` on the container and restart: the check is off (Settings says so). Remove it once you've allowed your address.
 
 ## Scripts and the API: the `X-Boltarr` header
 
