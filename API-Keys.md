@@ -52,6 +52,7 @@ Each key shows what you need to keep it tidy:
 - **Last used** — when, and **from which address** (updated at most once a minute).
 - **Refused from …** — when a valid key was used from a place its *Only from* doesn't allow: the address Boltarr saw, how often, and when last. This is where to look when an app gets `403`.
 - **Not used for 90 days** — a key nothing has used for a long time is often a forgotten one. Revoke it if you don't need it.
+- **Alert when a key keeps being refused** (v0.35.1): when a **valid** key is refused **3 times in a row** (from an address its *Only from* doesn't allow), Boltarr sends **one** alert — *"API key "Inventory" is being refused"* — so you know its app stopped getting data. It alerts again only after the key has worked once more. Wrong keys never alert. Switch: **Settings → Alerts → API key being refused** (on by default).
 - **Switched off** / **Expired** — see [Revoke, expiry and restores](#revoke-expiry-and-restores).
 
 ## Behind a reverse proxy
@@ -66,6 +67,7 @@ If the other app reaches Boltarr through **Nginx Proxy Manager, Traefik, Caddy, 
 
 Tips:
 
+- **If you remove a proxy from the list later**, Boltarr sees the proxy's address again, so keys limited to the apps behind it are refused (`403`). Boltarr asks before removing, and the key's row then shows *Refused from <the proxy's address>* with a button to add it back.
 - List the proxy's **own address**, not a whole range: every device in a listed range could claim to be any address (Boltarr marks ranges *Whole range*).
 - **Cloudflare Tunnel, Caddy or Tailscale serve on the same machine as Boltarr:** their requests come from `127.0.0.1` — add `127.0.0.1` as a reverse proxy.
 - **NPM in Docker on the same machine:** its address is a Docker one (often `172.17.0.1` or `172.18.0.x`) — the *Refused from* line shows exactly which.

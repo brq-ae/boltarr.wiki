@@ -36,6 +36,7 @@ A few rules keep the feed honest:
 - **Per-type toggles** — choose which change types push. Defaults: New host, Port opened, Host offline and Host online on; Port closed, MAC changed and Hostname changed off.
 - **MAC changed** also sends *Also answers as …* and *Possible IP conflict* (both off unless you tick it).
 - **Router answered by another device's network card** — *on by default*, for every scope. Your router's (or gateway's / firewall's) address starts answering with the network card of another device: what someone pretending to be your router looks like. It needs the device type set to router, gateway or firewall.
+- **API key being refused** — *on by default*. A valid API key was refused 3 times in a row, so the app using it isn't getting data. See **[[API Keys]]**.
 - **Attach device MAC to alerts (offline/online, scan summary, digest)** — handy for spotting a **roaming device** that keeps its MAC while its IP hops between access points.
 - **Include alias IPs in offline/online alerts** — a host's extra IPs are pinged on their own. Untick to keep their offline/online in the feed without sending alerts.
 
