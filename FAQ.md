@@ -99,13 +99,25 @@ Running Boltarr on the router itself isn't possible on pfSense or OPNsense (they
 
 ### What does "1 network change — …" mean, and how do I see what changed?
 
-It's the summary sent after a scan. The title names the scan (e.g. *"1 network change — "Nightly" schedule, static devices in Home LAN"*); each line below is one change, with **before → after** for names and MACs (e.g. *"🏷️ 1 hostname change: 192.168.1.9: pc-typo → pc-office"*). For everything that changed, open **Scans → Changes**, or a device's **Changes** tab. See **[[Change Tracking and Alerts]]**.
+It's the summary sent after a scan. The title names the scan (e.g. *"1 network change — "Nightly" schedule, static devices in Home LAN"*); each line below is one change, with **before → after** for names and MACs (e.g. *"🏷️ 1 hostname change: 192.168.1.9: pc-typo → pc-office"*). For everything that changed, open **Activity → Changes**, or a device's **Changes** tab. See **[[Change Tracking and Alerts]]**.
 
 ### Can Boltarr detect someone intercepting my traffic (ARP spoofing)?
 
 Partly. If your **router's address** starts answering with the network card of another device Boltarr knows, it alerts you — that's what a device pretending to be your router looks like (on by default; set your router's device type to router, gateway or firewall). Boltarr also flags two network cards answering for one address.
 
 It's not a full intrusion detector like arpwatch or Zeek, and a device that **copies another device's MAC** looks like that device to every check of this kind. See **[[Change Tracking and Alerts]]**.
+
+### A warning says "alerts aren't being sent". What do I do?
+
+Press **Check ntfy settings →** (or Telegram) on the warning, fix the server, topic or token, and press **📲 Send test**. The warning clears itself as soon as a real alert goes through. If you don't use that channel, switch it off. The **×** hides the warning for up to an hour. See **[[Problems]]**.
+
+### Where are the Changes now?
+
+In **Activity → Changes** (since v0.37.0). Activity has two tabs: **Changes** (what happened on your network) and **Problems** (what Boltarr couldn't do for you).
+
+### How do I report a bug?
+
+Open **Activity → Problems**, press **Copy for a bug report** on the problem (or **Copy a report of recent problems**), check the text, **Copy**, then **Open a new issue on GitHub** and paste it. Your addresses and device names are left out unless you choose otherwise. See **[[Problems]]**.
 
 ---
 
@@ -134,6 +146,10 @@ No. Boltarr keeps only your **public** SSH keys (never private keys) and which d
 ### Is there an API?
 
 Yes, a **read-only** one: other apps (dashboard widgets, Home Assistant, your scripts) can read your devices, services, subnets and changes with an API key. Keys can only read, can be limited to the addresses you choose — also behind a reverse proxy (v0.33.0) — and can be revoked at any time. Since v0.34.0 it also lists every MAC a device answers with. See **[[API Keys]]**.
+
+### Does the browser's Back button work? Can I bookmark a page?
+
+Yes (v0.37.0). Each page and its tab is a step: the address ends in e.g. `#activity/problems` or `#settings/alerts`. **Back** and **Forward** move between them, **refresh** keeps you on the same page, and a bookmark opens it directly (after logging in, if needed). Pop-up windows and the device panel aren't steps — **Esc** closes them. With unsaved Settings changes, Back asks first.
 
 ### Why is the first scan slow?
 

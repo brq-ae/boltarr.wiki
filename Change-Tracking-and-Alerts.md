@@ -17,7 +17,11 @@ Boltarr compares every scan with the last known state, records what changed, and
   - *MAC changed* also covers (v0.34.0): **Also answers as …** (a device answering with a MAC Boltarr hadn't seen for it) and **Possible IP conflict** (two real network cards answering at once — see **[[Device Names and MACs]]**).
 - **Keep history for** N days (default 90).
 
-See them in **Scans → Changes** (whole-network feed; click a row to jump to that host, **Clear all** empties it) or a host's **Changes** tab.
+See them in **Activity → Changes** (whole-network feed; click a row to jump to that host, **Clear all** empties it) or a host's **Changes** tab. *(Before v0.37.0 this was Scans → Changes.)*
+
+- The feed also shows when a **monitored service went down or came back up** (from **[[Services and Monitoring]]**; only real changes between up and down — not paused or "not set up"). Service history is kept as long as the Changes history.
+- **All · Devices · Services** above the feed shows everything, only device changes, or only service up/down.
+- The other tab, **Activity → Problems**, lists what Boltarr *couldn't* do (an alert that couldn't be sent, a failed scan…) — see **[[Problems]]**.
 
 A few rules keep the feed honest:
 

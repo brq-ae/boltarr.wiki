@@ -85,6 +85,8 @@ A channel that failed is skipped for 30 seconds, so a dead server can't slow eve
 
 Nothing is kept while notifications are turned **off** — there would be nowhere to send it.
 
+When a channel can't send, Boltarr also shows a warning at the top of every page (amber if another channel still works, red if nothing gets through) and lists it in **Activity → Problems**, with a **Check … settings →** button. It clears itself when an alert goes through. See **[[Problems]]**.
+
 ## What can notify you
 
 - **Service monitor** — down + recovery (**[[Services and Monitoring]]**).

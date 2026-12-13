@@ -24,7 +24,7 @@ Create as many schedules as you like — for example a light hourly sweep plus a
   - **On chosen days** — tick the **Days** and set **At time**, for example Mon–Fri at 02:00.
 - **Active window** *(optional)* — "only run between HH:MM and HH:MM". Outside it, a due run is skipped until the window opens again. It works across midnight (for example 22:00–06:00). Great for keeping hourly sweeps to daytime, so nothing light runs during a nightly deep scan. It only affects automatic runs — **Run now** and liveness ignore it.
 - **Enabled** — untick to pause the schedule without deleting it.
-- **🔕 Silent: record changes, send no alert** — the scan runs and records changes as usual, but sends no ntfy alert. Its changes still show in the Changes tab and in the daily digest. This also applies to **Run now**.
+- **🔕 Silent: record changes, send no alert** — the scan runs and records changes as usual, but sends no ntfy alert. Its changes still show in **Activity → Changes** and in the daily digest. This also applies to **Run now**.
 
 ![the New schedule dialog filled in for a nightly Full scan, with an active window and the Silent box visible](images/schedule-new.png)
 

@@ -7,7 +7,7 @@
 
 Boltarr uses **nmap** to find the devices on your network and the ports they have open. Every scan updates the host list, the map and the change feed.
 
-The **Scans** page has four sub-tabs: **Run · Schedules · Scan Log · Changes**.
+The **Scans** page has three sub-tabs: **Run · Schedules · Scan Log**. What scans find changed is in **Activity → Changes** (see **[[Change Tracking and Alerts]]**); a scan that failed is also listed in **Activity → Problems** (see **[[Problems]]**).
 
 > **Quick start:** on the **Subnets** page, every subnet has a **▶ Scan** button. It runs a scan with the standard settings (top 1000 ports, service + version, OS detection). Use **Scans → Run** when you want to choose the options yourself.
 

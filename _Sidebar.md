@@ -22,6 +22,7 @@
 - [[Search and Export]]
 - [[Services and Monitoring]]
 - [[Change Tracking and Alerts]]
+- [[Problems]]
 - [[Topology and VLANs]]
 - [[SSH Keys]]
 
