@@ -40,7 +40,7 @@ A few examples (not the full list):
 
 ## Things you use always show
 
-If you already use something, it stays on screen at every level. For example: you have VLANs, schedules, SSH keys or planned maintenance, or you turned on the login service in front. It gets a small grey tag with the level it belongs to (**Intermediate** or **Advanced**). Hover the tag: *Shown because you use it.*
+If you already use something, it stays on screen at every level. For example: you have VLANs, schedules, SSH keys or planned maintenance, or you turned on the login service in front. It gets a small grey tag with the first letter of the level it belongs to (**I** for Intermediate, **A** for Advanced). Hover the tag for the full words: *Shown because you use it. It belongs to the Advanced level.*
 
 Delete the last one and it hides again at your level.
 
