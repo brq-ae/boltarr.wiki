@@ -87,24 +87,24 @@ Since v0.20, **Restore** swaps the data in place — no restart is needed. If a 
 ## The public status page won't update / shows the wrong section
 
 - **Not updating at all:** Boltarr pushes on state changes + a heartbeat about every minute. Go to **Settings → Status page** and look at the line under **🌐 Push now**: **Last push failed** shows the reason. Press **Push now** to try again, and check the URL and token match the status app.
-- **"Push is LAN-only" / 403:** the **Status app URL** must be the app's **LAN** address (e.g. `http://192.168.1.20:12102`), not your public `https://status.example.com` address. Pushes through a reverse proxy are refused.
+- **"Push is LAN-only" / 403:** the **Status app URL** must be the page's **home-network** address (e.g. `http://192.168.1.20:12102`), not your public `https://status.example.com` address. Updates through a reverse proxy, or from a public address, are refused.
 - **"Too big (413)":** the status app is an old image with a 512 KB limit. Update the status app image (the new limit is 4 MB).
 - **Stale content:** the status app only displays the **last** payload Boltarr sent. If you updated Boltarr, make sure the *running* Boltarr is the new version, then push again.
-- **A router/AP/switch shows under "Hosts" not "Networking":** the split is by **device type**. Set the host's type to router/gateway/switch/unmanaged-switch/firewall/ap (Edit Host → Device Type), then it lands under **Networking**.
+- **Problems says "Your status page is an older version":** update the status page image (`brqae/boltarr-statuspage`). Until then it shows the old look.
+- **A device disappeared after updating to v0.39.0:** updating unticks every device's public tick once, to be safe. Tick it again in **Settings → Status page → 👁 What visitors see**.
+- **A router/AP/switch shows under "Devices" not "Network":** the split is by **device type**. Set the device's type to router/gateway/switch/unmanaged-switch/firewall/ap (Edit Host → Device Type), then it lands under **Network**.
 - **A public service is missing:** a service shows only when it's public **and** monitored or paused. If monitoring was turned fully **off**, it leaves the page.
 - **Two Boltarr instances** both pushing to the same status app will overwrite each other — only one should have the push enabled.
 
-## The status page says "Status may be out of date"
+## The status page says "Status unknown"
 
-**Cause:** no update has arrived from Boltarr for longer than the limit (**Show "may be out of date" after**, default 5 minutes). Boltarr normally pushes about every minute, so this means Boltarr is stopped, or it can't reach the status app.
+**Cause:** no update has arrived from Boltarr for longer than the limit (**Show "Status unknown" after**, default 5 minutes). Boltarr normally pushes about every minute, so this means Boltarr is stopped, or it can't reach the status app.
 
-**Fix:** check Boltarr is running, then look at **Last push failed** under **Push now** in **Settings → Status page**. The banner goes away with the next successful push. If your Boltarr is often busy or restarts on purpose, raise the minutes.
+**Fix:** check Boltarr is running, then look at **Last push failed** under **Push now** in **Settings → Status page**. The page goes back to normal with the next successful push. If your Boltarr is often busy or restarts on purpose, raise the minutes.
 
-## I can't stay logged in to the status page admin
+## Where is the status page's Login button?
 
-**Cause:** the admin cookie is HTTPS-only (`STATUS_COOKIE_SECURE=true`). Over plain `http://` the browser drops it.
-
-**Fix:** open the page through your HTTPS address. For local testing over http only, set `STATUS_COOKIE_SECURE=false` in the status app's `.env` and restart it. See **[[Public Status Page]]**.
+Since v0.39.0 the status page has **no login and no admin panel**: it only shows what Boltarr sends. Set everything in **Boltarr → Settings → Status page**. To see private equipment from outside, use Boltarr over a VPN. See **[[Public Status Page]]**.
 
 ## Schedules / quiet hours / digest fire at the wrong time
 

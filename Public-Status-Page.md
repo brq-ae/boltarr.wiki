@@ -1,118 +1,137 @@
 # Public Status Page
 
-![Boltarr public status page](https://github.com/user-attachments/assets/de5f4f5a-3a1a-4767-b672-d9cbd43aa170)
+![The public status page on a phone: "Prowlarr is down" at the top, Happening now with the owner's note, a notice, and Services with history bars](images/statuspage-visitor.png)
 
-*The sanitized public page — public names, up/down, uptime and last-hour tick bars. No IPs, ports, or internal detail.*
+*The public page, made to read well on a phone. It follows each visitor's light/dark setting unless you pick your own colours.*
 
+Boltarr can feed a **separate, public status page** that shows your family, friends or users what's working, **without exposing Boltarr itself** (which holds your network map and SSH keys).
 
-Boltarr can feed a **separate, public status page** — showing your users what's up — **without exposing Boltarr itself** (which holds your network map and SSH keys).
+Boltarr only sends **what you ticked as public**: the public name, up/down, uptime and history. It also sends your look, notices, notes and planned maintenance. It **never sends IPs, ports or internal details**. The page only ever receives; it can't reach back into Boltarr.
 
-Boltarr only ever pushes a **sanitized** summary — public name, up/down, uptime, ticks, outages — **never IPs, ports, or internal detail** — one-way, over your LAN, to a small separate status app.
+> **New in v0.39.0:** the status page is **display-only**. Its old admin panel and login are gone, so there's nothing on the page to break into. Everything is set in **Boltarr → Settings → Status page**. See [Upgrading from v0.38 or older](#upgrading-from-v038-or-older).
 
-## Architecture
+## How it fits together
 
 ```
-Boltarr (internal, LAN)  ──push (Bearer token)──►  Status app (public-facing)  ──►  visitors
+Boltarr (internal)  ──home network: push with a token──►  status page  ──HTTPS──►  visitors
 ```
 
-The status app is a tiny container in the repo under [`statuspage/`](https://github.com/brq-ae/boltarr/tree/master/statuspage). Run it **on a separate host** from Boltarr.
-
-> **Security:** keep Boltarr off the box that hosts the public page. The status app's `/push` endpoint is **LAN-only**: it refuses any push that came through a reverse proxy, even with the right token, so nobody can post fake statuses through your public address. Boltarr's push goes straight to the app over the LAN, so it keeps working. For a second layer you can also block `/push` at your proxy (e.g. `location /push { deny all; }` in Nginx).
+The status page is a small container from the repo's [`statuspage/`](https://github.com/brq-ae/boltarr/tree/master/statuspage) folder (image `brqae/boltarr-statuspage`, for amd64 and arm64, so a Raspberry Pi works). Run it **on a separate box** from Boltarr.
 
 ## Set it up
 
-**1. Deploy the status app** (on its own host): copy `.env.example` → `.env`, set a `STATUS_TOKEN`, `docker compose up -d`. It serves a read-only page on its port (default `12102`). The compose file pulls the prebuilt image `brqae/boltarr-statuspage:latest`.
+**1. Start the status page** (on its own box): copy `.env.example` to `.env`, set a `STATUS_TOKEN`, then run `docker compose up -d`. It serves the page on port `12102`.
 
-- The container **runs as a normal user** (user/group `1000` by default). It hands its `data` folder to that user on start. To pick another user — e.g. `99`/`100` on Unraid — set `PUID` and `PGID` in `.env`. If the folder can't be handed over (some network shares refuse it), it logs a warning and runs as root.
-- Optional settings in `.env`: `STATUS_ADMIN_PASSWORD` (turns on the admin login), `STATUS_COOKIE_SECURE`, `TRUST_PROXY`, `STATUS_PUSH_VIA_PROXY`. The comments in `.env.example` explain each one.
+- The container **runs as a normal user** (`1000` by default; on Unraid set `PUID=99` and `PGID=100` in `.env`).
+- Updates are accepted **only from home-network addresses** and **never through a reverse proxy**, even with the right token. Nobody can post a fake status through your public address.
 
-**2. Mark things public:**
-- **Services** — the **Public** switch in the Services table, or **Public status page → show publicly** in the service panel, optionally with a **Public name**. A service shows when it is public **and** monitored or paused. Turning monitoring fully off removes it.
-- **Hosts** — a host's **Edit** dialog → tick **Show on public status page** + a **Public name** (shown instead of the IP).
-
-**3. Configure the push** in **Settings → Status page:**
+**2. Connect Boltarr** in **Settings → Status page → 🌐 Public status page**:
 
 - **Enabled**.
-- **Status app URL** — the app's **LAN** address, e.g. `http://192.168.1.20:12102`. Not your public `https://status.example.com` address: pushes through a proxy are refused.
-- **Token** — the same value as `STATUS_TOKEN` in the app's `.env`. **Generate** makes a random one for you to copy into `.env`.
-- **Show "may be out of date" after** N minutes without an update from Boltarr (default 5) — see *The page* below.
-- **🌐 Push now** — saves these values and pushes once, to check it works.
+- **Status app URL**: the page's **home-network** address, e.g. `http://192.168.1.20:12102`. Don't use your public `https://status.example.com` address: updates through a proxy are refused.
+- **Token**: the same value as `STATUS_TOKEN` in the page's `.env`. **Generate** makes one for you to copy.
+- **Show "Status unknown" after** N minutes without an update (default 5). See [When Boltarr goes quiet](#when-boltarr-goes-quiet).
+- **🌐 Push now** sends once to check it works. The line under it shows **Last push OK** or **Last push failed** with the reason.
 
-Under **Push now**, Boltarr shows the last result: **Last push OK** *time*, or **Last push failed** *time*: *the error*.
+Boltarr sends on every change, and at least once a minute anyway.
 
-Like the ntfy token, a saved status page token is not sent to a new URL on its own. Type it again, or tick **Send my saved status page token to this new address**.
+**3. Choose what visitors see** (next section), then set the look.
 
-Boltarr pushes on any status change plus a heartbeat at least every ~60s — so the page stays fresh even if you lengthen the [probe interval](Services-and-Monitoring#how-often); only *detection* slows, not the page. One push can be up to **4 MB**, enough for large pages. (Older status app images allowed 512 KB — if you see *"The status page refused the update as too big (413)"*, update the status app image.)
+![Settings → Status page: the Look card with themes and colours, and a live preview of the page beside it](images/settings-statuspage.png)
 
-![Settings → Status page with an example LAN URL (http://192.168.1.20:12102), the "may be out of date" minutes box, and Push now](images/settings-statuspage.png)
+## What visitors see
 
-## The page
+Only items with the **🌐 public tick** are sent. Everything else stays in Boltarr and can't leak.
 
-> 👁 **View level:** At Basic, the Public fields and the Services Public column are hidden until the status page is turned on (a service that's already public keeps them). See **[[View Levels]]**.
+- **Services**: the **Public** switch in the Services table, or **show publicly** in a service's panel. Add a **Public name** if you don't want the real one shown. A service shows while it's public **and** monitored or paused.
+- **Devices**: **Show on public status page** + a **Public name** in the device's Edit window.
+- **Network**: public devices whose type is router, gateway, switch, unmanaged switch, firewall or access point.
 
-Up to three sections, each shown only if it has something to show:
+The **👁 What visitors see** card lists all three groups. Each has a switch to make every item in it public or private at once (with Undo), and you can tick items one by one.
 
-- **Services** — your public services.
-- **Hosts** — public hosts (server, NAS, etc.).
-- **Networking** — public hosts whose device type is router / gateway / switch / unmanaged-switch / firewall / AP.
+> **Need to check your private equipment from outside?** Use Boltarr itself over a VPN (WireGuard, Tailscale). The public page only ever has the public items.
 
-Each entry shows a status dot, an **uptime %**, and a **history bar** — both the window and the bar period are configurable (see *Display* below). **Click a card** to open that item's own recent outages.
+### The page, top to bottom
 
-The top banner reads **All systems operational**, **Some systems are down**, or **Maintenance in progress**. A legend explains the dot colours (**Operational / Down / Maintenance / Unknown**). Below the sections, a **Past incidents** timeline lists each outage with when it went down, when it recovered, and how long (e.g. `down 02:14 → back 03:26 · 1h 12m`).
+1. **The answer**: **Everything is working**, **Plex is down** (or **3 things are down**), **Planned maintenance in progress** or **Status unknown**.
+2. **Happening now**: what's down or in maintenance right now, with how long, and your note if you left one. Hidden when all is well.
+3. **Notices** you post from Boltarr.
+4. **Services, Devices and Network**, each with a summary like "1 of 6 down". Every item shows its state word, its uptime and its **history bars**. **Tap an item** to see its recent outages.
+5. **Upcoming maintenance** from Boltarr's planned maintenance.
+6. **Past incidents**: who was down, when, and for how long.
+7. **Footer**: your footer text and **Times in …** (Boltarr's timezone).
 
-**Paused services.** A public service you **pause** in Boltarr stays on the page:
+Each state has its own shape **and** word, so the page doesn't depend on colour alone:
 
-- Without a reason it's tagged **Paused** (grey).
-- With a reason it's tagged **Maintenance** (orange) with your note, and its history bars turn orange for that time.
-- If you set an end time, it shows *"until …"*.
-- Paused time is left out of the uptime %.
+| Shape | State |
+|-------|-------|
+| ● | Working |
+| ▲ | Down |
+| rounded square | Maintenance |
+| ○ | Unknown |
+| ‖ | Paused |
 
-See [Pause and maintenance](Services-and-Monitoring#pause-and-maintenance).
+The bars use the "working" colour for a good stretch, orange for **part of the time**, the "down" colour for **all of it**, and the maintenance colour for planned work.
 
-**Maintenance planned in Boltarr** *(v0.28.0)*. When you plan maintenance in Boltarr (**Services → 🗓 Maintenance**) and it covers a public service or device, the page shows it by itself:
+The page refreshes every minute while it's open. It keeps your place, and any item you opened stays open.
 
-- **Before:** under **Upcoming maintenance**, with its time and your note, and on the month calendar.
-- **During:** the **Maintenance in progress** banner, and the covered items tagged orange **Maintenance**.
+## The look
 
-It only shows public items. Maintenance that covers nothing public isn't sent to the page at all. You can't edit these windows on the status page; change them in Boltarr. See [Planned maintenance](Services-and-Monitoring#planned-maintenance).
+In **Settings → Status page → 🎨 Look**, with a live preview beside it (press **Down / Working / Unknown** to see each state):
 
-**"Status may be out of date".** If no update has arrived from Boltarr for a while (5 minutes by default, set in Boltarr), an amber banner (the Maintenance colour) reads *"Status may be out of date — last update N min ago"*. It means Boltarr is stopped, or can't reach the status app — visitors know the page may not be current. It goes away by itself with the next push.
+- **Theme**: start from the default (checked for easy reading in light and dark) or a ready-made one, then change any **colour**. Each colour shows how easy it is to read (**Easy to read / A bit faint / Hard to read**) and can suggest a clearer shade. It's only advice: your choice is kept.
+- **Stripe**: up to three colours, as a line along the top of the page or on top of each card.
+- **Page name**, **tagline**, **footer**.
+- **Logo** and **tab icon** (PNG, JPEG, WebP, ICO or SVG, up to 256 KB). Boltarr sends them only when they change.
+- **Font**: **System** (each device's own), **Inter** (the same everywhere) or **Cairo** (for Arabic text). Fonts ship inside the image; nothing loads from outside.
+- **Light or dark**: follow each visitor's phone, or always light, or always dark.
+- **History bars show**: **30 days**, **7 days** (one bar per day), **24 hours** (one per hour) or **the last hour** (one per check).
 
-![the public page showing a paused service tagged "Maintenance" with its note, next to normal services](images/statuspage-maint-crop.png)
+**Save look** sends it with the next update. **Back to the default look** undoes your changes.
 
-![the amber "Status may be out of date — last update N min ago" banner at the top of the page](images/statuspage-stale.png)
+## Notices and notes
 
-> **Router/AP/switch showing under "Hosts" instead of "Networking"?** Set the host's **device type** correctly (Edit Host), then push again. See **[[Troubleshooting]]**.
+- **📣 Notices**: a title, a message and a kind (**Info / Maintenance / Important**), with an optional start and end time. A notice shows only between those times.
+- **"We're on it" notes**: in a public service's or device's panel, write a short note (up to 300 characters) such as *"Back by 18:00"*. It shows under the item while it's down or in maintenance, and **clears itself when the item is back up**.
 
-## Admin panel
+## Planned maintenance
 
-![Boltarr status-page admin panel](https://github.com/user-attachments/assets/c0db94c1-192b-4e69-87c1-b0495470db8b)
+Maintenance you plan in **Boltarr → Services → 🗓 Maintenance** that covers a public item shows by itself:
 
-*The admin panel — section gating, branding, display windows, announcements, and the maintenance controls, all managed from the page itself.*
+- **Before:** under **Upcoming maintenance**, with its time, your note and what it covers.
+- **During:** the covered items show **Maintenance** (not "down"), and the answer at the top reads **Planned maintenance in progress**.
 
-The status page has its own **admin panel** — use the **Login** button on the page itself (set `STATUS_ADMIN_PASSWORD` in the status app's `.env`; leave it blank to turn login off). It uses a signed session cookie (~30 days) with CSRF protection, and limits login tries (8 failures → 15-minute lockout, plus an overall cap), so it's safe to expose over **HTTPS**. Logging in reveals a settings panel:
+Maintenance that covers nothing public isn't sent. See [Planned maintenance](Services-and-Monitoring#planned-maintenance).
 
-- **Visibility** — mark each section (**Services / Hosts / Networking**) **Public** or **Private**, or use **Make all Public / Make all Private**. Defaults: Services public, Hosts and Networking private. A private section is still received but shown **only to a logged-in admin** — so you can check private things from anywhere by logging in, while the public sees only what you choose. Gating is per *section*, not per item.
+A public service you **pause** stays on the page: **Paused** without a reason, **Maintenance** with one (your reason shown). Paused time is left out of the uptime. See [Pause and maintenance](Services-and-Monitoring#pause-and-maintenance).
 
-- **Branding** — set the page's **Brand name, Tagline, Footer text**, **logo**, a separate **favicon** (the browser-tab icon; **Same as logo** by default), the **Font** (**System (the visitor's own)**, **Inter**, or **Cairo (Latin + Arabic)** — bundled in the image, nothing loads from outside), and the full **colour palette** (accent, background, surface, operational/down/maintenance/unknown, optional **Gradient stripe on cards**). Everything is stored on the status app; the repo ships neutral defaults.
+## When Boltarr goes quiet
 
-- **Display** — pick the **Uptime % (shown next to the name)** window and the **History bar period** independently, each one of **1 hour / 24 hours / 7 days / 30 days**. The 1-hour bar shows **one tick per check** (per-minute at the default interval).
+If no update arrives for the minutes you set (5 by default), the page **never pretends all is well**:
 
-- **Announcements** — post a banner (**Info / Maintenance / Critical**) with an optional start/end time. Shows at the top of the page.
+- the answer reads **Status unknown**, with when Boltarr last sent news;
+- every item and bar turns grey.
 
-- **Maintenance schedule** — schedule **planned, announced** maintenance directly on the status page (for work Boltarr doesn't need to know about; otherwise plan it in Boltarr, see above): one-off or recurring (**daily / weekly / monthly-by-date / monthly-Nth-weekday**) with a start/end time. Visitors see an upcoming list, a month calendar, and an "in progress" banner while a window is live. The status page's own **timezone** is set here (**Change zone**); it drives the calendar and maintenance windows.
+It goes back to normal with the next update.
 
-- **Past incidents** — **Clear past incidents** hides everything resolved up to now (an ongoing incident stays; new ones still appear). Boltarr keeps its own history — this only clears the page's list.
-
-> **"Automated maintenance" was removed in v0.38.0.** It only relabelled a dip on this page and never stopped Boltarr's alerts. Plan maintenance in **Boltarr → Services → 🗓 Maintenance** instead — it can repeat (e.g. every Sunday), pauses alerts, leaves the time out of uptime and shows here by itself. Old automated windows are kept but no longer used; the admin panel says how many, so you can re-create them in Boltarr.
+![The page after Boltarr stopped sending: "Status unknown — Last update 17 min ago", every item grey with "Last known at…"](images/statuspage-stale.png) Point an outside monitor (e.g. Uptime Kuma) at **`/healthz`**: it answers `ok` while updates are fresh and **503** when they've stopped.
 
 ## Exposing it to the internet
 
-Point a subdomain (e.g. `status.example.com`) at the status app's `IP:12102` through your reverse proxy, **with HTTPS**.
+Point a subdomain (e.g. `status.example.com`) at the page's `IP:12102` through your reverse proxy, **with HTTPS**. There's no login to protect, so there's nothing else to harden. Optional extras in the page's `.env`:
 
-- Keep `STATUS_COOKIE_SECURE=true` (the default). The admin login cookie needs HTTPS; over plain `http://` you won't stay logged in.
-- Set a long, unique `STATUS_ADMIN_PASSWORD`.
-- Behind a proxy, set `TRUST_PROXY=true` **only** if your proxy sets a correct `X-Forwarded-For` — the login limits then use the visitor's real address.
-- Leave `STATUS_PUSH_VIA_PROXY=false` unless your Boltarr really must push through a proxy.
+- `STATUS_ALLOWED_HOSTS=status.example.com,192.168.1.20`: the page answers only to these names.
+- `STATUS_PUSH_VIA_PROXY=true`: only if your Boltarr really must send through a proxy (not recommended).
 
-The full list is in the status app's [README](https://github.com/brq-ae/boltarr/tree/master/statuspage).
+For a second layer, block `/push` at the proxy too (Nginx: `location /push { deny all; }`). The full list is in the page's [README](https://github.com/brq-ae/boltarr/tree/master/statuspage).
+
+## Upgrading from v0.38 or older
+
+**Update both Boltarr and the status page image.**
+
+- **Devices are made private once.** To be safe, updating Boltarr unticks every device's public tick a single time. Tick the ones you want back in **👁 What visitors see**. **Services keep their ticks**: check the list, in case one shouldn't be public.
+- The page's **admin panel and login are gone.** Branding, visibility, announcements and the calendar now live in Boltarr. `STATUS_ADMIN_PASSWORD`, `STATUS_SESSION_SECRET`, `STATUS_COOKIE_SECURE` and `TRUST_PROXY` are no longer used; you can delete them from `.env`.
+- Your old look isn't copied over: set it again in **🎨 Look** (a few clicks).
+- **Old Boltarr + new page:** the page keeps your old branding and shows only the sections that were public before. A small line asks you to update Boltarr.
+- **New Boltarr + old page:** Boltarr's **[[Problems]]** page says **"Your status page is an older version — update its image"**.
+- **Old "Automated maintenance"** on the page was already retired in v0.38.0. Plan maintenance in Boltarr instead.

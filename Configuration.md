@@ -18,7 +18,7 @@ Almost everything is set from **⚙ Settings** (bottom of the side menu). Boltar
 | **General** | 🌍 Timezone, 👁 View level, 👋 Welcome (show the welcome window again) | below, **[[View Levels]]**, **[[First Scan]]** |
 | **Alerts** | 📱 Where alerts go (ntfy), ✈️ Where alerts go (Telegram), ◈ Service alerts (alert after N minutes down, hold when the host is offline), 🔔 Device & network alerts (what alerts, scan summary, daily digest), 🌙 Quiet hours | **[[Notifications]]**, **[[Change Tracking and Alerts]]** |
 | **Monitoring** | ◈ Service checks (how often), 📡 Device up/down (liveness), 🔔 Changes history (what's recorded), 🕓 IP History | **[[Services and Monitoring]]**, **[[Subnets and IP History]]** |
-| **Status page** | 🌐 Public status page: push URL and token, "may be out of date" time | **[[Public Status Page]]** |
+| **Status page** | 🌐 Public status page (push URL, token, "Status unknown" time), 🎨 Look, 📣 Notices, 👁 What visitors see | **[[Public Status Page]]** |
 | **AI** | 🤖 AI server (provider, model, timeouts, Context, Test AI), 🗂 AI history | **[[AI Assistant]]** |
 | **Login & Security** | 🔒 Login (and the login service in front), 🛡 Allowed dashboards, 🛡 Strict mode | **[[Login and Security]]** |
 | **Data** | ⬇ Backup, ⬆ Restore, ⚠ Danger zone (reset all uptime, factory reset) | **[[Backup and Restore]]** |
@@ -83,7 +83,7 @@ statuspage:
   enabled: false
   url: "http://192.168.1.20:12102"   # the separate status app
   token: ""                           # shared secret (also set in the status app's .env)
-  stale_minutes: 5                    # page shows "may be out of date" after N minutes without an update
+  stale_minutes: 5                    # page shows "Status unknown" after N minutes without an update
 
 # Host liveness (the ping tier)
 liveness:
