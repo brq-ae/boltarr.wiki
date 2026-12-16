@@ -22,7 +22,7 @@ Repeats don't add rows: a problem shows how many times it happened, first and la
 
 ## Take me there
 
-Each open problem has a button to where you can fix it, for example **Check ntfy settings →** (opens **Settings → Alerts** at the ntfy card), **Check status page settings**, **Check AI settings**, **Open this subnet**, **Open this scan schedule**. Press the browser's **Back** button to return to the list.
+Each open problem has a button to where you can fix it, for example **Check ntfy settings →** (opens **Settings → Alerts** at the ntfy card), **Check status page settings**, **Check AI settings**, **Open this subnet**, **Open this scan in the Scan log** (it opens that run with its list of devices that couldn’t be scanned). Press the browser's **Back** button to return to the list.
 
 ## Hide
 
