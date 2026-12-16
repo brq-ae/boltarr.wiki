@@ -102,17 +102,9 @@ The status page has its own **admin panel** — use the **Login** button on the 
 
 - **Maintenance schedule** — schedule **planned, announced** maintenance directly on the status page (for work Boltarr doesn't need to know about; otherwise plan it in Boltarr, see above): one-off or recurring (**daily / weekly / monthly-by-date / monthly-Nth-weekday**) with a start/end time. Visitors see an upcoming list, a month calendar, and an "in progress" banner while a window is live. The status page's own **timezone** is set here (**Change zone**); it drives the calendar and maintenance windows.
 
-- **Automated maintenance** — recurring **expected** downtime you *don't* want to announce (e.g. a nightly backup). Choose the **services/hosts it covers** and the days + time window. While a covered item dips *inside* its window, its **incident, tick square, and live dot turn amber "Scheduled maintenance"** instead of red — the downtime still **counts toward uptime**; only the *cause* is relabelled. If it runs **past** the window, the overrun stays red (so a genuinely long night still stands out). Never appears on the public calendar.
+- **Past incidents** — **Clear past incidents** hides everything resolved up to now (an ongoing incident stays; new ones still appear). Boltarr keeps its own history — this only clears the page's list.
 
-- **Past incidents** (inside *Automated maintenance*) — **Clear past incidents** hides everything resolved up to now (an ongoing incident stays; new ones still appear). Boltarr keeps its own 31-day history — this only clears the page's list.
-
-> **Automated maintenance vs. pausing in Boltarr:** automated maintenance is set on the status page and only *relabels* a dip — the time still counts toward uptime. A **pause with a reason** is set in Boltarr, shows **Maintenance** on the page, and the time is left out of uptime.
-
-**Automated maintenance in action.** Define a recurring window and tick the services it covers (below). While a covered service dips *inside* that window, its incident, tick and dot render amber **"Scheduled maintenance"** on the public page — while a genuine outage in the same view stays a normal incident.
-
-![Automated maintenance window setup](https://github.com/user-attachments/assets/13167172-068f-4554-b5e9-cc180f23bb3e)
-
-![Amber scheduled maintenance next to a real incident on the public page](https://github.com/user-attachments/assets/a6540a1c-4d9a-43ae-8c4f-f85aa96e1998)
+> **"Automated maintenance" was removed in v0.38.0.** It only relabelled a dip on this page and never stopped Boltarr's alerts. Plan maintenance in **Boltarr → Services → 🗓 Maintenance** instead — it can repeat (e.g. every Sunday), pauses alerts, leaves the time out of uptime and shows here by itself. Old automated windows are kept but no longer used; the admin panel says how many, so you can re-create them in Boltarr.
 
 ## Exposing it to the internet
 

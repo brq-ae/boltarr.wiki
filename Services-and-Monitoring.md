@@ -97,18 +97,31 @@ You can also pause from the AI chat (**[[AI Assistant]]**): it suggests a card, 
 
 ![the "Pause monitoring" box with a Reason and an Until time filled in](images/pause-box.png)
 
+## Quiet services
+
+*New in v0.38.0.* For a service that drops out often and doesn't matter much (a game server, a camera that sleeps at night): open its **✎ Edit** and tick **🔕 Quiet — keep checking, but don't send instant alerts**.
+
+- It is still **checked**, its **uptime** still counts, and down / back up still show in **Activity → Changes**, the **daily digest** and on the **[[Public Status Page]]**. Only the instant phone alerts stop.
+- Never a "down" without its "back up": if a "down" alert already went out when you make it quiet, you still get the matching "back up".
+- Turn quiet **off** while it's down and you get "is down" within a minute.
+- Its device still alerts normally when it goes offline.
+- A **🔕** shows next to the service in the list and in its panel, and **Settings → Alerts** counts quiet services in its 🔕 line.
+
+> 👁 **View level:** the Quiet tick box is shown from Intermediate (at Basic only once a service is quiet).
+
 ## Planned maintenance
 
-> 👁 **View level:** 🗓 Maintenance is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
+> 👁 **View level:** the 🗓 Maintenance tab is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
 
-*New in v0.28.0.* Know you'll be working on something next Sunday night? Plan it ahead, and Boltarr pauses and resumes monitoring for you.
+*New in v0.28.0; its own tab and repeating windows since v0.38.0.* Know you'll be working on something next Sunday night? Plan it ahead, and Boltarr pauses and resumes monitoring for you.
 
-Open **Services → 🗓 Maintenance → ＋ Plan maintenance** and fill in:
+Open **Services → 🗓 Maintenance** (a tab next to List and Topology) → **＋ Plan maintenance**, or press **🗓 Plan maintenance for this** in a device's or service's panel (the form opens on top, with it already ticked). Fill in:
 
 - **Title**: e.g. "NAS disk upgrade". It's shown on the status page and as the pause reason.
 - **Note** *(optional)*: e.g. "Files and photos are unavailable meanwhile". Also shown on the status page.
 - **Starts / Ends**: in Boltarr's timezone (**Settings → General**).
 - **Devices** and/or **Services**: what the work covers. Picking a device covers **all its services**. Each list has a filter box, and ticked items stay at the top.
+- **Repeats** *(optional, folded)*: **Every week on** the days you tick, **Every month on day** N (31 = the month's last day in shorter months), or **Every month on the** first / second / third / fourth / last weekday — plus an optional **Until** date. The start sets the time of day and the first date; the end sets how long each run lasts. Each run lasts exactly that long, even on the nights the clocks change.
 
 ![the Plan maintenance form with a title, note, start and end, one device and one service ticked](images/maint-form.png)
 
@@ -120,11 +133,14 @@ Open **Services → 🗓 Maintenance → ＋ Plan maintenance** and fill in:
 | **While it runs** | Each covered service that is being monitored pauses with the title as its reason: orange **Maint**, **no alerts**, no downtime counted (see [Pause and maintenance](#pause-and-maintenance)). The covered devices' "went offline" / "back online" alerts are held. |
 | **When it ends** | Monitoring comes back on by itself. A covered device that is **still offline** sends its normal "went offline" alert then. |
 
-The list shows each window as **Planned**, **In progress** or **Done**, with what it covers and your note:
+The tab lists **Running now**, **Repeating**, **Upcoming** and **Done** (folded):
 
-- **In progress**: **+30 min** and **+1 h** if you're running late, **✎ Edit** (title, note and end; what it covers can't change once it has started), and **✓ Done** to end it now.
-- **Planned**: **✎ Edit** or **Delete**.
-- **Done**: stays in the list for 14 days, then goes by itself. **Remove** takes it away sooner.
+- **Running now**: **+30 min** and **+1 h** if you're running late, **✎ Edit** (title, note and end; what it covers can't change once it has started), and **✓ Done** to end it now.
+- **Repeating**: one line per series, e.g. *"Weekly backup · Every Sunday 03:00–04:00 · next: Sun 21 Dec"*. **Show the next runs** lists them with **Skip this one** (a skipped date has an **undo**) and **✎ Change**, which asks **This time only** (that run shows *(changed)*) or **Every time**. **✎ Edit (every time)** and **Delete** act on the whole series; deleting it lets a run that is happening now finish.
+- **Upcoming**: one-off windows, **✎ Edit** or **Delete**.
+- **Done**: stays for 14 days, then goes by itself. **Remove** takes it away sooner.
+
+A device's or service's panel shows **🛠 Next maintenance: …** when one is planned for it.
 
 ![the Planned maintenance list with one window in progress and one planned](images/maint-list.png)
 
@@ -136,7 +152,8 @@ Good to know:
 
 - If you pause or resume a covered service **by hand** during the window, it stays the way you set it. The window won't turn it back on.
 - A service that's **off** (not monitored) stays off.
-- Windows start and end within a minute of their time. If Boltarr was stopped through the whole window, it simply ends when Boltarr starts again.
+- Windows start and end within a minute of their time. If Boltarr was stopped through the whole window, it simply ends when Boltarr starts again (a repeating run Boltarr missed isn't made up afterwards).
+- Two windows that overlap on the same service: it stays paused until the **last** one ends (since v0.38.0).
 - On the **[[Public Status Page]]** only **public** services and devices are shown. Maintenance that covers nothing public stays private.
 
 ## Host up/down & uptime (liveness)

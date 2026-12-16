@@ -111,6 +111,14 @@ It's not a full intrusion detector like arpwatch or Zeek, and a device that **co
 
 Press **Check ntfy settings →** (or Telegram) on the warning, fix the server, topic or token, and press **📲 Send test**. The warning clears itself as soon as a real alert goes through. If you don't use that channel, switch it off. The **×** hides the warning for up to an hour. See **[[Problems]]**.
 
+### A service keeps dropping and alerting me. Can I quiet it without losing its history?
+
+Yes (v0.38.0): open the service's **✎ Edit** and tick **🔕 Quiet**. It's still checked and its uptime, Changes and digest line stay; only the instant phone alerts stop. See **[[Services and Monitoring]]**.
+
+### My backup runs every Sunday. Do I have to plan maintenance each week?
+
+No (v0.38.0): in **Services → 🗓 Maintenance → ＋ Plan maintenance**, open **Repeats** and pick *Every week on Sunday*. Skip a week or change one run with **This time only**. See **[[Services and Monitoring]]**.
+
 ### Where are the Changes now?
 
 In **Activity → Changes** (since v0.37.0). Activity has two tabs: **Changes** (what happened on your network) and **Problems** (what Boltarr couldn't do for you).
