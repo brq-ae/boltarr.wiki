@@ -19,7 +19,7 @@ Boltarr compares every scan with the last known state, records what changed, and
 
 See them in **Activity → Changes** (whole-network feed; click a row to jump to that host, **Clear all** empties it) or a host's **Changes** tab. *(Before v0.37.0 this was Scans → Changes.)*
 
-- The feed also shows when a **monitored service went down or came back up** (from **[[Services and Monitoring]]**; only real changes between up and down — not paused or "not set up"). Service history is kept as long as the Changes history.
+- The feed also shows when a **monitored service went down or came back up** (from **[[Services and Monitoring]]**; only real changes between up and down — not paused or "not set up"). Since v0.39.1 an outage that's over is **one row**: *Service Plex was down 12m (14:02–14:14)*. One that's still going says *went down — still down*. Service history is kept as long as the Changes history.
 - **All · Devices · Services** above the feed shows everything, only device changes, or only service up/down.
 - The other tab, **Activity → Problems**, lists what Boltarr *couldn't* do (an alert that couldn't be sent, a failed scan…) — see **[[Problems]]**.
 

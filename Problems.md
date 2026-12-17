@@ -37,7 +37,7 @@ While alerts can't be sent, a line shows at the top of every page:
 - **Amber** — *"⚠ ntfy alerts aren't being sent — Telegram still works."* (one channel fails, another still works)
 - **Red** — *"⚠ Alerts aren't being sent — your phone won't hear about outages until this is fixed."* (nothing gets through)
 
-It has **Check … settings →**, **See Problems**, and **×**. The × hides it for this visit; it comes back as soon as anything changes (amber turns red, another channel fails, or it was fixed and broke again), after an hour if it's still failing, or when you reload. The count on **Activity** stays meanwhile.
+It has **Check … settings →**, **See Problems**, and **×**. On a phone you can also **swipe it right or flick it up**: the same as ×. The × hides it for this visit; it comes back as soon as anything changes (amber turns red, another channel fails, or it was fixed and broke again), after an hour if it's still failing, or when you reload. The count on **Activity** stays meanwhile.
 
 **📲 Send test** in Settings never changes Problems — a test with settings you haven't saved yet can't raise or clear the warning.
 
@@ -45,7 +45,7 @@ It has **Check … settings →**, **See Problems**, and **×**. The × hides it
 
 **Copy for a bug report** (on a problem, or **Copy a report of recent problems**) shows the text first, and you can edit it. It has Boltarr's version, the platform, your browser and the problem(s) with times — and, for failures seen in the browser, the last few messages that popped up just before.
 
-- Your **addresses, MACs and device names are replaced** (IP-1, MAC-1, host-1…) unless you tick **Include my real addresses and device names**.
+- Your **addresses, MACs and device names are replaced** (IP-1, MAC-1, host-1…), including short IPv6 addresses (`fe80::…`, `2001:db8::5`) and Cisco-style MACs (`0011.2233.4455`), unless you tick **Include my real addresses and device names**.
 - Tokens, passwords and your ntfy topic are always removed.
 - Nothing is sent anywhere. After **Copy**, **Open a new issue on GitHub** opens a new issue with a short title — paste the text in yourself.
 

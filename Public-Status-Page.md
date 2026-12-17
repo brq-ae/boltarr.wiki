@@ -31,7 +31,7 @@ The status page is a small container from the repo's [`statuspage/`](https://git
 - **Status app URL**: the page's **home-network** address, e.g. `http://192.168.1.20:12102`. Don't use your public `https://status.example.com` address: updates through a proxy are refused.
 - **Token**: the same value as `STATUS_TOKEN` in the page's `.env`. **Generate** makes one for you to copy.
 - **Show "Status unknown" after** N minutes without an update (default 5). See [When Boltarr goes quiet](#when-boltarr-goes-quiet).
-- **🌐 Push now** sends once to check it works. The line under it shows **Last push OK** or **Last push failed** with the reason.
+- **🌐 Push now** sends once to check it works. The line under it shows **Last push OK 14:41 (1 min ago)** or **Last push failed** with the reason. It keeps itself up to date while the tab is open.
 
 Boltarr sends on every change, and at least once a minute anyway.
 

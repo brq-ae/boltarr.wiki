@@ -20,7 +20,7 @@ Login is **optional**, with one admin account (username + password).
 
 - **New install:** the first time you open Boltarr it asks you to create a login (**Welcome — create your admin login**). You can pick **Skip for now — set it later in Settings**.
 - **Upgraded from an older version:** login stays off, so nothing changes by itself. Turn it on in **Settings → Login & Security**.
-- While login is off, a bar at the top says **🔓 Login is off — anyone on your network can see and change everything in Boltarr, including your saved tokens.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser.
+- While login is off, a bar at the top says **🔓 Login is off — anyone on your network can see and change everything in Boltarr, including your saved tokens.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser (on a phone, swiping the bar away does the same).
 
 ![the "Welcome — create your admin login" screen on a fresh install](images/welcome-setup.png)
 
