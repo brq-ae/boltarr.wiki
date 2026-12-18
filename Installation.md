@@ -46,9 +46,9 @@ http://<host-ip>:12100
 
 ### First start: create a login
 
-On a brand-new install, Boltarr first asks you to **create your admin login** (username + a password of 8 or more characters). We recommend it: anyone who can open Boltarr can change things on your network map. You can also click **Skip for now — set it later in Settings**. See **[[Login and Security]]**.
+On a brand-new install, Boltarr first asks you to **choose a password** (8 or more characters; the username `admin` is already filled in, and **Suggest one** makes one for you). We recommend it: anyone who can open Boltarr can change things on your network map. You can also click **Skip — anyone on your Wi-Fi can change or reset Boltarr** and set it later in Settings. See **[[Login and Security]]**.
 
-![the first-start "Welcome — create your admin login" screen](images/welcome-setup.png)
+![the first-start "Welcome — choose a password" screen](images/welcome-setup.png)
 
 ### Pin a version (optional)
 

@@ -18,11 +18,11 @@ Boltarr holds your network map, your SSH key list and the keys for your AI and a
 
 Login is **optional**, with one admin account (username + password).
 
-- **New install:** the first time you open Boltarr it asks you to create a login (**Welcome — create your admin login**). You can pick **Skip for now — set it later in Settings**.
+- **New install:** the first time you open Boltarr it asks for a password (**Welcome — choose a password**). The username is already filled in (`admin`, **Change** if you like), so you type one password (8+ characters). **Suggest one** makes a strong one for you to copy into your password manager. The screen also shows the reset command with **Copy**, in case you forget it later. You can pick **Skip — anyone on your Wi-Fi can change or reset Boltarr** and set it later in Settings.
 - **Upgraded from an older version:** login stays off, so nothing changes by itself. Turn it on in **Settings → Login & Security**.
-- While login is off, a bar at the top says **🔓 Login is off — anyone on your network can see and change everything in Boltarr, including your saved tokens.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser (on a phone, swiping the bar away does the same).
+- While login is off, a bar at the top says **🔓 Login is off — any device on your Wi-Fi, including a kid's laptop, can see and change everything in Boltarr, including your saved tokens.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser (on a phone, swiping the bar away does the same).
 
-![the "Welcome — create your admin login" screen on a fresh install](images/welcome-setup.png)
+![the "Welcome — choose a password" screen on a fresh install](images/welcome-setup.png)
 
 ### Turn login on
 
@@ -30,7 +30,9 @@ Login is **optional**, with one admin account (username + password).
 
 How it works:
 
-- A browser stays logged in for **30 days**.
+- **Keep me logged in on this device** (ticked by default): that browser stays logged in until it goes **60 days without a visit**. Each time you use Boltarr the 60 days start again, so a device you use every week never asks; an old tablet or a lost phone logs itself out. Untick it on a shared computer: you're logged out when the browser closes.
+- Updating Boltarr doesn't log you out.
+- **Before the few things you can't undo, Boltarr asks for your password again**, even while you're logged in: **Restore**, **Factory reset**, a **backup without a password**, adding or trusting a **reverse proxy**, the **login service** settings, and **creating an API key**. Once typed, these stay unlocked for 5 minutes in that browser. Signed in through a login service (Authelia, Authentik)? Boltarr never sees that password, so you type **CONFIRM** instead. Everyday changes never ask. With login off, nothing asks.
 - After 5 wrong passwords from one address, each new try has to wait. The wait starts at 15 seconds, doubles each time, and stops at 5 minutes. A correct login clears it.
 - **⎋ Log out** in the top bar logs that browser out.
 - **Change password** (current password + new one twice) logs out every **other** browser. The one you're using stays in.

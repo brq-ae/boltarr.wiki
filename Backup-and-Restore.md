@@ -5,6 +5,7 @@ Everything Boltarr knows lives in two files in its `data/` folder: the database 
 All of it is in **⚙ Settings → Data**:
 
 - **⬇ Backup** — download a backup, with an optional password.
+- **📄 Export everything** — all your data as spreadsheets you can open without Boltarr.
 - **⬆ Restore** — check a backup, then put it back.
 - **↺ Reset all uptime** — start every uptime history fresh.
 - **↺ Factory reset** — wipe all network data.
@@ -36,6 +37,23 @@ Good to know:
 
 ---
 
+## Export everything
+
+**📄 Export everything → Download export** gives you a zip of spreadsheets (CSV) you can open in Excel, Numbers, LibreOffice or any text editor, plus a **README.txt** that says what each file holds:
+
+- devices (with other MACs seen and extra addresses), ports, links, VLANs, subnets;
+- services and what they depend on, planned and repeating maintenance;
+- scan schedules, scan profiles, the scan log;
+- changes, devices' online/offline history, services' up/down history;
+- SSH keys and who has access where, status page notices and notes, problems, API keys (names only), reverse proxies;
+- your settings.
+
+It uses names and addresses, not Boltarr's internal numbers. Times are in UTC.
+
+**Never in it:** passwords, tokens, keys, the ntfy topic, API key codes, or a login inside a service address (shown as `<hidden>`). AI history and Boltarr's technical logs are left out too. It still holds your network map (addresses, names, notes), so keep it somewhere private.
+
+It's for reading and keeping, **not for restoring**: to move or restore Boltarr, use **⬇ Backup**.
+
 ## Restore
 
 A restore **replaces everything** in Boltarr with the backup. So it happens in two steps: first Boltarr checks the file and shows you what's in it, then you confirm.
@@ -59,7 +77,7 @@ Then you see what's in it:
 
 ### 2. Restore
 
-Click **Restore now**. A progress screen shows the steps. Background checks pause for a few seconds, the backup is copied in, and the page reloads by itself when it's done. **No restart is needed.**
+Click **Restore now**. With login on, Boltarr first asks for your password again (it can't be undone). A progress screen shows the steps. Background checks pause for a few seconds, the backup is copied in, and the page reloads by itself when it's done. **No restart is needed.**
 
 If notifications are set up, ntfy gets a message: *Boltarr was restored from a backup*, with the backup's date and how many hosts and services it has.
 
@@ -95,7 +113,7 @@ In **Settings → Data → ⚠ Danger zone**, **↺ Factory reset** permanently 
 
 1. Choose **Keep settings** (ticked by default). That keeps your settings: ntfy, status page, timezone, AI and so on. Untick it to reset everything to a fresh install.
 2. Type `DELETE` to confirm.
-3. Click **↺ Factory reset**.
+3. Click **↺ Factory reset**. With login on, Boltarr asks for your password again first.
 
 The built-in scan profiles come back on their own. No restart is needed. Like a restore, a factory reset is refused while a scan is running.
 
