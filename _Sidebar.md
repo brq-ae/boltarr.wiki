@@ -25,6 +25,7 @@
 - [[Change Tracking and Alerts]]
 - [[Problems]]
 - [[Topology and VLANs]]
+  - [[Containers and VMs]]
 - [[SSH Keys]]
 
 **Integrations**

@@ -52,6 +52,8 @@ Connect a container/VM to the **host it runs on**, using the **Virtual** link �
 
 So: `NUC → switch` (wired cable), and `container → NUC` (virtual link).
 
+Since v0.42.0 that link means **"runs on"**: the host is drawn as a box with its containers and VMs inside, and their panel says where they run. See **[[Containers and VMs]]**.
+
 **Why:** a container has no cable of its own — it goes out through its host's network card (and on bridge networking it sits behind the host's NAT). Drawing it to its host matches reality, shows what fails together (host down → its containers down, which lines up with the host↔service correlation in **[[Services and Monitoring]]**), and keeps the graph tidy.
 
 > **Rule of thumb:** physical boxes connect to what they're *cabled* to; virtual things connect to the machine they *run on*, via the virtual link.

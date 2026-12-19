@@ -18,6 +18,8 @@ Top to bottom, always in the same order:
    - devices that should always be on and **haven't been seen for a while**: *"old-kodi hasn't been seen for 75 days — Server is a type that should always be on"*;
    - **Login is off**, when you haven't set a password (see [Login](#login-is-off)).
 
+   When a machine is offline, its containers and VMs are on the same line: *"Unraid is offline, along with 12 containers and 2 VMs"* (see **[[Containers and VMs]]**).
+
    Your PC or phone going offline is daily life, so it's never listed here. "A while" is **Settings → Monitoring → IP History → Stale after** (30 days by default).
 3. **New on your network**, in the last 24 hours, with the maker (*"Samsung device"*). **Name it** opens the device's Edit window; once named, it's no longer "new". A device using a **private Wi-Fi address** (most phones) says so, because it may show up as new again.
 4. **Recent changes**, in the last 24 hours and in plain words: *"NAS was offline for 4m"*, *"Plex went down"*, *"A new device joined"*. **+N more in Activity** opens the full list.
