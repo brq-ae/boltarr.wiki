@@ -19,7 +19,7 @@ Boltarr compares every scan with the last known state, records what changed, and
 
 See them in **Activity → Changes** (whole-network feed; click a row to jump to that host, **Clear all** empties it) or a host's **Changes** tab. *(Before v0.37.0 this was Scans → Changes.)*
 
-- The feed also shows when a **monitored service went down or came back up** (from **[[Services and Monitoring]]**; only real changes between up and down — not paused or "not set up"). Since v0.39.1 an outage that's over is **one row**: *Service Plex was down 12m (14:02–14:14)*. One that's still going says *went down — still down*. Service history is kept as long as the Changes history.
+- The feed also shows when a **monitored service went down or came back up** (from **[[Services and Monitoring]]**; only real changes between up and down — not paused or "not set up"). Since v0.39.1 an outage that's over is **one row**: *Service Plex was down 12m (14:02–14:14)*. One that's still going says *went down — still down*. Since v0.41.0 the same goes for devices (*Was offline for 4m (09:10–09:14)*) and, with the [internet check](Home-Screen#internet-check) on, the internet (*The internet was down 14m*). Service history is kept as long as the Changes history.
 - **All · Devices · Services** above the feed shows everything, only device changes, or only service up/down.
 - The other tab, **Activity → Problems**, lists what Boltarr *couldn't* do (an alert that couldn't be sent, a failed scan…) — see **[[Problems]]**.
 
@@ -50,7 +50,7 @@ A few rules keep the feed honest:
 - **Summary after each scan** — one grouped message per scan, e.g. *"3 network changes — “Nightly” schedule, static devices in Home LAN"*, listing only what changed, with before → after for names and MACs (e.g. *"🏷️ 1 hostname change: 192.168.1.9: pc-typo → pc-office"*). Scans from a **🔕 Silent** schedule send no summary (see **[[Scheduled Scans]]**); during quiet hours the summary is skipped too. Either way the changes stay in the feed and go into the next daily digest.
 - **Daily digest at** HH:MM (default 08:00) — a roundup of the last 24 hours. See below.
 
-Per-host opt-outs live in the host's **Edit** dialog: **Don't alert on MAC change for this host** and **Don't alert when this host goes offline/online**. All alerts follow **quiet hours** — see **[[Notifications]]**.
+Per-host opt-outs live in the host's **Edit** dialog: **Don't alert on MAC change for this host** and **Don't tell me when this device is away**. All alerts follow **quiet hours** — see **[[Notifications]]**.
 
 ## Daily digest
 

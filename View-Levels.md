@@ -34,6 +34,7 @@ A few examples (not the full list):
 | Ports, Options and Timing in **Scans → Run** | Time limit per host, NSE scripts, the command preview, saving a scan profile |
 | ⟳ Probe and Reset uptime on a device's panel | ⇌ Merge and the SSH tab on a device's panel |
 | Delete one scan in the Scan Log, Clear all changes | Selecting several scans to delete |
+| Home: number boxes, recent changes, least reliable services, coming up | Home: addresses next to names |
 | | Settings: IP History, Login service in front, Allowed dashboards, Strict mode, Danger zone |
 
 ![Topology at Basic: no Multi-Link button and no Hierarchy tab. VLANs and SSH Keys show with the grey Advanced tag, because this network uses them](images/levels-basic-topology.png)

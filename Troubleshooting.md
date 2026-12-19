@@ -125,7 +125,7 @@ Check, in order:
 2. **The last send result**, under **Send test**. **Last send failed** shows ntfy's own error (wrong server, topic, or token; server unreachable). **N alerts waiting to be sent** means alerts are kept and will go out as one message once ntfy answers.
 3. **Quiet hours** — alerts are held during the window and delivered when it ends.
 4. **Change-alert scope** — **Settings → Alerts → 🔔 Device & network alerts → Alert for**. If set to **Static hosts only**, only static hosts alert; **unknown**-classified hosts *never* alert. Set a subnet's DHCP range so hosts classify correctly (**[[Subnets and IP History]]**).
-5. **Per-host opt-outs** — the host's **Edit** dialog may have **Don't alert when this host goes offline/online** ticked.
+5. **Per-host opt-outs** — the host's **Edit** dialog may have **Don't tell me when this device is away** ticked.
 6. **Silent schedules** — scans from a **🔕 Silent** schedule send no scan summary (their changes still go into the digest).
 7. **Service-down alerts** need the service **monitored** (not paused, not "Not set up"), and only fire after the grace period (**Alert after service down for**). If its host is offline and the host's offline alert was sent, the service alerts are held — you get the one host alert instead.
 

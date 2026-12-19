@@ -20,7 +20,8 @@ Login is **optional**, with one admin account (username + password).
 
 - **New install:** the first time you open Boltarr it asks for a password (**Welcome — choose a password**). The username is already filled in (`admin`, **Change** if you like), so you type one password (8+ characters). **Suggest one** makes a strong one for you to copy into your password manager. The screen also shows the reset command with **Copy**, in case you forget it later. You can pick **Skip — anyone on your Wi-Fi can change or reset Boltarr** and set it later in Settings.
 - **Upgraded from an older version:** login stays off, so nothing changes by itself. Turn it on in **Settings → Login & Security**.
-- While login is off, a bar at the top says **🔓 Login is off — any device on your Wi-Fi, including a kid's laptop, can see and change everything in Boltarr, including your saved tokens.** **Set a password** opens the Login settings. **Not now** hides the bar for 30 days in that browser (on a phone, swiping the bar away does the same).
+- While login is off, a small **🔓 Login off** marker sits in the top bar on every page (on a phone, just 🔓). Tap it to read what it means: *any device on your Wi-Fi, including a kid's laptop, can see and change everything in Boltarr, including your saved tokens*. **Set a password** opens the Login settings. The marker stays until a password is set.
+- Home's **Needs attention** also starts with that warning, with **Set a password** and **Not now** (hides that row for 30 days in that browser). On a brand-new install it's a step in Home's checklist instead. See **[[Home Screen]]**.
 
 ![the "Welcome — choose a password" screen on a fresh install](images/welcome-setup.png)
 

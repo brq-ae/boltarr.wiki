@@ -18,6 +18,7 @@ This wiki shows you how to use Boltarr, from install to day-to-day. New here? Fo
 
 ## Find your way around
 
+- **Start here:** [[Home Screen|Home screen]] — what Boltarr opens on: the answer first, then what needs you
 - **Network:** [[Scanning]] · [[Scheduled Scans]] · [[Subnets and IP History]] · [[Hosts]] · [[Device Names and MACs]] · [[Search and Export]] · [[Topology and VLANs]] · [[SSH Keys]]
 - **Monitoring & alerts:** [[Services and Monitoring]] · [[Change Tracking and Alerts]] · [[Problems]] · [[Notifications]] · [[Public Status Page]]
 - **AI:** [[AI Assistant]] — chat, AI cards you confirm, Analyze, Explain on outages, digest summary
@@ -27,7 +28,7 @@ This wiki shows you how to use Boltarr, from install to day-to-day. New here? Fo
 
 - **Network scanning needs host networking in Docker.** nmap can't discover your LAN from Docker's default *bridge* network. See **[[Installation]]**. This trips up most first-timers.
 - **AI is optional.** Boltarr works fully without it. When you use it, the AI only *suggests* changes; nothing happens until you click.
-- **Your data stays local.** Everything lives in a small SQLite database and a config file under `data/`. Its pages load nothing from the internet (no outside scripts or fonts), so Boltarr works offline too.
+- **Your data stays local.** Everything lives in a small SQLite database and a config file under `data/`. Its pages load nothing from the internet (no outside scripts or fonts), so Boltarr works offline too. Boltarr only contacts the internet for things you set up: alerts, an online AI, the optional internet check.
 - **Back it up.** **Settings → Data → ⬇ Backup** makes a password-protected backup. See **[[Backup and Restore]]**.
 
 ## Links

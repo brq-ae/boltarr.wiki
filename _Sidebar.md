@@ -14,6 +14,7 @@
 - [[View Levels]]
 
 **Features**
+- [[Home Screen|Home screen]]
 - [[Scanning]]
 - [[Scheduled Scans]]
 - [[Subnets and IP History]]
