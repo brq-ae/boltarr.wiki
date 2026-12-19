@@ -14,11 +14,11 @@ Top to bottom, always in the same order:
    - *Your internet is down since 14:02 (12m). Your devices at home are fine.* (only with the [internet check](#internet-check) on).
 2. **Needs attention:**
    - monitored **services that are down**;
-   - **devices on a fixed address that are offline**;
-   - devices on a fixed address that **haven't been seen for a while**: *"Printer hasn't been seen for 40 days — it has a fixed address, so Boltarr expected it"*;
+   - **devices that should always be on and are offline** (see [Which devices count](#which-devices-count));
+   - devices that should always be on and **haven't been seen for a while**: *"old-kodi hasn't been seen for 75 days — Server is a type that should always be on"*;
    - **Login is off**, when you haven't set a password (see [Login](#login-is-off)).
 
-   "A fixed address" is the same rule Boltarr uses for offline alerts: a device outside your subnet's DHCP range, or one you marked static. Phones that just left the house never show here. "A while" is **Settings → Monitoring → IP History → Stale after** (30 days by default).
+   Your PC or phone going offline is daily life, so it's never listed here. "A while" is **Settings → Monitoring → IP History → Stale after** (30 days by default).
 3. **New on your network**, in the last 24 hours, with the maker (*"Samsung device"*). **Name it** opens the device's Edit window; once named, it's no longer "new". A device using a **private Wi-Fi address** (most phones) says so, because it may show up as new again.
 4. **Recent changes**, in the last 24 hours and in plain words: *"NAS was offline for 4m"*, *"Plex went down"*, *"A new device joined"*. **+N more in Activity** opens the full list.
 5. **Number boxes**: devices home, services up, networks. Each opens its page.
@@ -31,6 +31,18 @@ Tap any row to open that service or device. The only button on a row is **Name i
 > 👁 **View level:** Basic shows 1–3 and the map link. Intermediate and Advanced add 4–7. Advanced also shows addresses next to names. See **[[View Levels]]**.
 
 Home refreshes by itself once a minute while it's on screen. It asks Boltarr for one small summary, and when nothing changed Boltarr answers "nothing new".
+
+## Which devices count
+
+Since v0.41.1 the **device type** decides (set it in the device's **Edit** window). The type list is split into two groups, and a hint under it says which one you picked:
+
+| Always on: listed on Home when offline | Comes and goes: offline is normal |
+|---|---|
+| Router, Gateway, Modem (internet box), Firewall, Switch, Switch (simple, no settings), Access point, Server, NAS, VM, Container, Camera (wired, always on), UPS (battery backup), Hub (smart-home bridge) | PC, Workstation, Laptop, Phone, Tablet, TV / media player, Game console, Printer, Smart home (plugs, bulbs, sensors), Unknown |
+
+- **Unknown** counts as *always on* only when it has a fixed address (outside your DHCP range, or marked static). If some devices have no type, Home says *"N devices have no type… Give them a type"*, which opens Hosts filtered to them.
+- **Alerts don't change:** if your PC's or phone's online/offline alerts are on, you still get them, for example on Telegram. The type only decides what Home calls a problem.
+- A NUC or Raspberry Pi that runs things 24/7: set it to **Server**. A battery doorbell: **Smart home**.
 
 ## "Don't tell me when this device is away"
 

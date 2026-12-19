@@ -55,7 +55,7 @@ Names that were already in Boltarr before v0.27.0 count as yours, so nothing cha
 
 - **IP address** — yes, you can change it. It's a full rename: the host keeps its notes, ports, services, SSH access, history and topology links, all moved to the new IP. It's refused if the new IP already belongs to another host, or is another host's alias (use Merge instead).
 - **Hostname / Label** — your name for it. Empty = the network's name (shown underneath).
-- **Device Type** — router, gateway, switch, unmanaged-switch, firewall, server, nas, workstation, pc, laptop, iot, camera, printer, phone, tablet, tv, container, vm, ap or unknown. It sets the node color on the map and the **Network** group on the status page.
+- **Device Type** — split into **Always on** (router, gateway, modem, firewall, switch, simple switch, access point, server, NAS, VM, container, camera, UPS, hub) and **Comes and goes** (PC, workstation, laptop, phone, tablet, TV / media player, game console, printer, smart home, unknown). It decides whether Home lists the device when it's offline (see **[[Home Screen]]**), and sets the node colour on the map and the **Network** group on the status page.
 - **MAC Address, Vendor, OS / Firmware, Notes** — typing a MAC adds the `:` separators for you.
 - **Port Count**, **Has WiFi**, **DNS Server**, **DHCP Server** — extra facts about the device. **DHCP Server** shows a **DHCP Pool** box to note the range it hands out.
 - **Classification** — **Auto (from subnet DHCP range)**, **Force static** or **Force dynamic**.
