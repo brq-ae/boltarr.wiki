@@ -34,6 +34,26 @@ Tap any row to open that service or device. The only button on a row is **Name i
 
 Home refreshes by itself once a minute while it's on screen. It asks Boltarr for one small summary, and when nothing changed Boltarr answers "nothing new".
 
+## Favourites
+
+*Since v0.43.0.* Pick the devices you want to see at a glance, even when everything is fine. Open a device and tap **☆ Favourite** next to its name: it turns **★ Favourite** and the device gets a tile on Home. Tap it again to remove it. Favourites are saved in Boltarr, so every browser and phone shows the same ones, and they're kept in backups. A favourite stays a favourite when its address changes or when it's merged with another device.
+
+**Where:** in Home's right column, under the number boxes and above **Least reliable** (at the Basic view level, first in the right column). On a phone the same block comes just above Least reliable.
+
+**Each tile** shows a dot (its shape changes with the state, so it doesn't rely on colour), the name, and one fact:
+
+| Tile says | When |
+|---|---|
+| **Online · up 12 days** | It's online, and has been since then (*up 30+ days* past Boltarr's 31 days of history) |
+| **Offline for 25 min** | It's offline |
+| **Away for 3 h** (grey) | It's offline and you set *Don't tell me when this device is away* (phones, laptops) |
+| **In maintenance** (🛠) | Planned maintenance covers it right now |
+| **Not checked yet** | Boltarr hasn't checked it yet |
+
+At **Advanced**, its address shows under the name. Online favourites come first, then the rest, by name. Tap a tile to open the device. With more than 8, Home shows the first 8 and **Show all N**.
+
+This board is only "which of my favourites are online". Problems still go to **Needs attention**, so an offline favourite that should always be on is listed there too.
+
 ## Which devices count
 
 Since v0.41.1 the **device type** decides (set it in the device's **Edit** window). The type list is split into two groups, and a hint under it says which one you picked:
