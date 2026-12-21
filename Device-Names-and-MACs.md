@@ -50,6 +50,30 @@ If your devices use Pi-hole or AdGuard as their DNS, that server needs to pass r
 
 Then run `nslookup` again and scan.
 
+## When a name goes stale
+
+Your router hands a name to an **address**, and that address can later go to another device (a camera can end up showing a phone's old name). So after every scan Boltarr asks the router again about every address it saw:
+
+| The router says | What happens |
+|---|---|
+| The same name | Confirmed. |
+| "No such name" | The device panel shows the name in *italics* with **· not confirmed**, and *"Not confirmed by the router since …"* under **Hostname**. |
+| Still "no such name" 48 hours later (at least 2 scans) | The name is cleared and kept in the device's history: **Previously seen as: …** |
+| The name again | It's back to normal and the clock starts over. |
+| A different name | The new one is shown; the old one goes to the history. |
+| Nothing (a timeout or an error) | Nothing changes. |
+
+If most named devices lose their names in the same scan, Boltarr takes it as a DNS hiccup and changes nothing. **A name you typed is never touched**: only the name the network reports. The 48 hours is fixed.
+
+## A device that moves address
+
+A phone, tablet or laptop on DHCP gets a new address now and then, and each old address keeps its own row. When rows share a MAC address, Boltarr treats them as **one device**:
+
+- the current address shows **Also seen at …** (tap one to open it);
+- each old row says **This device moved to …** and is hidden from **Hosts** and **Home**. Nothing is merged or deleted: pick **↪ Moved (old addresses)** in the Hosts filter, or search the exact address.
+
+It only does this for changing (DHCP) addresses, never for two rows that are online at the same time (a clone or a proxy), and never for routers, switches or access points (they can answer for other devices). Boltarr needs to see MAC addresses for this, so it works on the networks Boltarr is directly attached to.
+
 ## Short names
 
 Boltarr shows a name the network reports **up to the first dot**: `nas.lan.example.com` shows as **nas**, in the app, on the map and in alerts.
