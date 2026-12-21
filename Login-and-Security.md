@@ -43,7 +43,7 @@ How it works:
 
 ### Login service in front (trusted proxy)
 
-> 👁 **View level:** Login service in front is Advanced only. At Basic and Intermediate it's hidden, unless you already use it. See **[[View Levels]]**.
+> 👁 **View level:** Login service in front is Full only. At Simple and Homelab it's hidden, unless you already use it. See **[[View Levels]]**.
 
 Does Boltarr sit behind a login service like **Authelia** or **Authentik**? Boltarr can trust it, so you only sign in once.
 
@@ -105,7 +105,7 @@ Without it, the request is refused with `403 Missing X-Boltarr header`. With log
 
 ## Browser security (strict mode)
 
-> 👁 **View level:** Allowed dashboards and Strict mode are Advanced only. See **[[View Levels]]**.
+> 👁 **View level:** Allowed dashboards and Strict mode are Full only. See **[[View Levels]]**.
 
 Every Boltarr page tells your browser exactly what it may load (a *Content Security Policy*):
 

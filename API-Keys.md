@@ -30,7 +30,7 @@ Each answer has a fixed list of fields. Your **notes**, service **addresses** (w
 
 ## Make a key
 
-**⚙ Settings → Login & Security → 🔑 API keys** (shown on the Advanced level; at other levels it shows once you have a key, or search for "api key").
+**⚙ Settings → Login & Security → 🔑 API keys** (shown on the Full level; at other levels it shows once you have a key, or search for "api key").
 
 1. **Name** — what it's for, e.g. *Homepage widget*.
 2. **Only from** — where the key may be used from:

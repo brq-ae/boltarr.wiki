@@ -56,7 +56,7 @@ Boltarr shows a name the network reports **up to the first dot**: `nas.lan.examp
 
 - The full name is kept. It shows on hover, in the device panel (**Network name**), when you edit the name and in Export, and search finds it.
 - **Names you set yourself are always shown as you typed them**, dots and all.
-- To see full names everywhere: **Settings → General → 🏷️ Device names** → untick **Short names** (shown at the **Advanced** view level; see **[[View Levels]]**).
+- To see full names everywhere: **Settings → General → 🏷️ Device names** → untick **Short names** (shown at the **Full** view level; see **[[View Levels]]**).
 
 ## Private (random) MAC addresses
 

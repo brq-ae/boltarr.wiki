@@ -119,7 +119,7 @@ The built-in scan profiles come back on their own. No restart is needed. Like a 
 
 ![Settings → Data → ⚠ Danger zone with Reset all uptime, and Factory reset with Keep settings and the DELETE box](images/factory-reset.png)
 
-> 👁 **View level:** the Danger zone is Advanced only. Search for "danger" to open it at any level. See **[[View Levels]]**.
+> 👁 **View level:** the Danger zone is Full only. Search for "danger" to open it at any level. See **[[View Levels]]**.
 
 ---
 

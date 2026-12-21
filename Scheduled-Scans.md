@@ -11,7 +11,7 @@ Create as many schedules as you like — for example a light hourly sweep plus a
 
 ## What a schedule has
 
-> 👁 **View level:** Scans → Schedules is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
+> 👁 **View level:** Scans → Schedules is shown from Homelab. At Simple it's hidden, unless you already use it. See **[[View Levels]]**.
 
 - **Name** — for example "Nightly deep scan". It shows as a **⏱** badge on the runs in the Scan Log.
 - **Subnet** — **All subnets** or one specific subnet.

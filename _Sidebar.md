@@ -12,6 +12,8 @@
 - [[First Scan]]
 - [[Configuration]]
 - [[View Levels]]
+- [[Explanations in Boltarr|Explanations]]
+- [[Glossary]]
 
 **Features**
 - [[Home Screen|Home screen]]

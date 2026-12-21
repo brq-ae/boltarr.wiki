@@ -12,7 +12,7 @@ This wiki shows you how to use Boltarr, from install to day-to-day. New here? Fo
 2. **[[First Scan]]** — add a subnet and discover your network in a few clicks.
 3. **[[Login and Security]]** — set a password so only you can change things.
 4. **[[Configuration]]** — every setting explained, with a sample `config.yaml`.
-5. **[[View Levels]]** — Basic, Intermediate or Advanced: show as little or as much as you like.
+5. **[[View Levels]]** — Simple, Homelab or Full: show as little or as much as you like.
 6. **[[Troubleshooting]]** — answers to the common "why isn't this working?" questions.
 7. **[[FAQ]]** — short answers to common questions: data, permissions, AI, who maintains it.
 

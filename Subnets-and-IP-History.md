@@ -62,7 +62,7 @@ Where you see them:
 
 ## IP History
 
-> 👁 **View level:** Hosts → IP History and its settings are Advanced only, and also show at Intermediate once a subnet has a DHCP range. See **[[View Levels]]**.
+> 👁 **View level:** Hosts → IP History and its settings are Full only, and also show at Homelab once a subnet has a DHCP range. See **[[View Levels]]**.
 
 **Hosts → IP History** answers "which fixed address can I use for a new device?". It lists every address in a subnet's **static range** (the subnet minus its DHCP pool) and how long since each one last answered.
 

@@ -6,7 +6,7 @@ Boltarr keeps a list of your SSH public keys and which hosts (and users) should 
 
 ## Store keys
 
-> 👁 **View level:** The SSH Keys page and a device's SSH tab are Advanced only. At Basic and Intermediate they're hidden, unless you already use it. Search for "ssh" to open them at any level. See **[[View Levels]]**.
+> 👁 **View level:** The SSH Keys page and a device's SSH tab are Full only. At Simple and Homelab they're hidden, unless you already use it. Search for "ssh" to open them at any level. See **[[View Levels]]**.
 
 Open the **SSH Keys** page. Under **Add Public Key**, enter a **Label** (for example "Work laptop") and the **Public Key** (one line, like `ssh-ed25519 AAAA… me@laptop`), then click **Add Key**.
 

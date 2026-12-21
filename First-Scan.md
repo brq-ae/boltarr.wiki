@@ -9,7 +9,7 @@ Go to `http://<host-ip>:12100`. The left sidebar has the main pages — **Topolo
 **On a brand-new install, a 👋 Welcome window opens first.** It asks three things:
 
 - **Your timezone**, already filled in from your browser. Boltarr uses it for schedule times and every time it shows.
-- **How much to show**: Basic, Intermediate or Advanced (see **[[View Levels]]**).
+- **How much to show**: Simple, Homelab or Full (see **[[View Levels]]**).
 - **Your network**, already filled in from the network Boltarr itself is on, for example `192.168.1.0/24`. The **(?)** next to it explains what it means. Most people can leave it as it is.
 
 Click **Add my network**: Boltarr saves your timezone, adds the network and opens **Home**, where a short checklist shows the next step: press **Find my devices** (you can watch *"found 12 so far"*), then skip to step 3 below. See **[[Home Screen]]**. **Skip** closes the window without adding anything; you can open it again any time from **Settings → General → 👋 Welcome → Show the welcome again**.

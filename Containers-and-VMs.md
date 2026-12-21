@@ -8,7 +8,7 @@
 
 Give the device the type **Container** or **VM** (in its **Edit** window). Its panel then shows, in the **Info** tab next to Device type:
 
-- **Runs on: Unraid →**. Tap the name to open Unraid's panel. At the **Advanced** view level its address shows under the name.
+- **Runs on: Unraid →**. Tap the name to open Unraid's panel. At the **Full** view level its address shows under the name.
 - When Unraid is offline: *"Unraid is offline, so this container is too."*
 - **Change** picks another machine.
 - **Runs on: ? Which machine is this on?** when it isn't set yet. It opens a list of machines with a search box. Boltarr **never guesses** and nothing is picked for you: one tap on a row sets it. Machines that are likely come first, with a plain fact:

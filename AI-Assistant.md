@@ -67,7 +67,7 @@ For OpenAI-compatible and Anthropic models, Boltarr doesn't know the window size
 
 ## Chat
 
-> 👁 **View level:** At Basic, 💬 Chat, Analyze Network, a device's Analyze and the digest AI summary are hidden until AI is set up. Then they show as usual. See **[[View Levels]]**.
+> 👁 **View level:** At Simple, 💬 Chat, Analyze Network, a device's Analyze and the digest AI summary are hidden until AI is set up. Then they show as usual. See **[[View Levels]]**.
 
 Click **💬 Chat** in the top bar. The **Network Assistant** opens beside the page. Pick a model in its header, type a question, and press **Send**.
 

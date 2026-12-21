@@ -23,7 +23,7 @@ Almost everything is set from **⚙ Settings** (bottom of the side menu). Boltar
 | **Login & Security** | 🔒 Login (and the login service in front), 🛡 Allowed dashboards, 🛡 Strict mode | **[[Login and Security]]** |
 | **Data** | ⬇ Backup, ⬆ Restore, ⚠ Danger zone (reset all uptime, factory reset) | **[[Backup and Restore]]** |
 
-At **Basic** and **Intermediate**, some cards and fields are hidden or sit in a **More options** fold (for example IP History, Allowed dashboards, Strict mode and the Danger zone are Advanced only). Pick **Advanced** to see them all, or search for them. See **[[View Levels]]**.
+At **Simple** and **Homelab**, some cards and fields are hidden or sit in a **More options** fold (for example IP History, Allowed dashboards, Strict mode and the Danger zone are Full only). Pick **Full** to see them all, or search for them. See **[[View Levels]]**.
 
 ### Timezone
 

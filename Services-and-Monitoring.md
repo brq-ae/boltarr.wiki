@@ -107,11 +107,11 @@ You can also pause from the AI chat (**[[AI Assistant]]**): it suggests a card, 
 - Its device still alerts normally when it goes offline.
 - A **🔕** shows next to the service in the list and in its panel, and **Settings → Alerts** counts quiet services in its 🔕 line.
 
-> 👁 **View level:** the Quiet tick box is shown from Intermediate (at Basic only once a service is quiet).
+> 👁 **View level:** the Quiet tick box is shown from Homelab (at Simple only once a service is quiet).
 
 ## Planned maintenance
 
-> 👁 **View level:** the 🗓 Maintenance tab is shown from Intermediate. At Basic it's hidden, unless you already use it. See **[[View Levels]]**.
+> 👁 **View level:** the 🗓 Maintenance tab is shown from Homelab. At Simple it's hidden, unless you already use it. See **[[View Levels]]**.
 
 *New in v0.28.0; its own tab and repeating windows since v0.38.0.* Know you'll be working on something next Sunday night? Plan it ahead, and Boltarr pauses and resumes monitoring for you.
 

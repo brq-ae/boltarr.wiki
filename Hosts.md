@@ -37,17 +37,15 @@ Scans used to overwrite names you'd typed. Since v0.27.0, a **hostname, vendor o
 
 Boltarr still keeps the name the **network** reports (what the device calls itself):
 
-- A name of yours that differs from the network's has a **dotted underline**. **Hover** over it to see "Network name: …". This works in the Hosts table, the host panel, the map and search.
-- On a **phone** (no hover), the host panel shows the network name as a small **grey line** under your name.
-- **Edit Host** shows **Network name: …** under the Hostname box, with a **(?)** that explains it.
+- A name of yours that differs from the network's has an **ⓘ** after it. Tap or click it to see *"Network calls it: …"* (since v0.44.0; it used to be a dotted underline you had to hover). This works in the Hosts table and the host panel, on phones too.
+- **Edit Host** shows **Network name: …** under the Hostname box, with an **ⓘ** that explains it.
 - **Clear the name** (empty box) to go back to the network's name. The same works for vendor and OS.
 - The **MAC address** always comes from the scan.
 
-A name the network reports is shown **short** (`nas`, not `nas.lan.example.com`). Hover shows the full name. Missing names, short names and phones with no maker: see **[[Device Names and MACs]]**.
+A name the network reports is shown **short** (`nas`, not `nas.lan.example.com`). The device panel shows the full name. Missing names, short names and phones with no maker: see **[[Device Names and MACs]]**.
 
 Names that were already in Boltarr before v0.27.0 count as yours, so nothing changes by itself after the update.
 
-![a hostname with a dotted underline and its "Network name: …" tooltip showing](images/hosts-net-name-tooltip.png)
 
 ## Editing a host
 
@@ -62,7 +60,7 @@ Names that were already in Boltarr before v0.27.0 count as yours, so nothing cha
 - **Alert opt-outs** — **Don't alert on MAC change for this device** (for example a phone with a random MAC) and **Don't tell me when this device is away** (no phone alerts when it goes offline or comes back, and it isn't listed on Home; it's still monitored). A device with either one on shows **🔕** next to its status dot in the list (hover it to see which). Its panel says which alerts are off, warns when an outage wouldn't notify you, and has a button to turn each one back on with one click. **Settings → Alerts** tells you how many devices have alerts off, with **Show them**.
 - **🛠 In planned maintenance** — while a planned maintenance window that covers the device is running, **🛠** shows next to its status dot (and in the phone's device bar), and its panel says *"In planned maintenance: <title> until <time> — its offline/online alerts are held"*. See **[[Services and Monitoring]]** for planning maintenance.
 - **Keyboard** — press **Tab** to reach the device list: it's **one stop** for the whole list (the ticks and ✎ pens are for the mouse). On a device: **↑ ↓** move, **PgUp / PgDn** jump 10, **Home / End** first / last, **Enter** opens it (the cursor goes into the panel; **Tab** moves through its buttons and stays inside it; **Escape** closes it and brings you back to the same row), **Space** ticks it, **Shift+↑↓** ticks while moving (then use **Delete selected**), **Escape** clears the ticks, **F2** or **E** edits the whole row (v0.38.0): **Tab / Shift+Tab** move through the columns you show — name → MAC → maker → type → static/dynamic → OS → notes — without waiting; a changed field shows **•** and the field you're on has a thick outline. **Enter**, or Tab past the last field, saves the row once (**Saved 3 changes · Undo** puts the whole row back); **Escape** puts a field back, and on an unchanged field closes the row. A wrong MAC isn't saved and keeps the row open. A hint line shows these keys while you're in the list.
-- **Undo** — after you change a name, maker, OS, MAC, type or note in the list, a message says **Saved** with an **Undo** button.
+- **Undo** — after you change a name, maker, OS, MAC, type or note in the list, a message says **Saved** with an **Undo** button. With the keyboard, press **Alt+U** while the message shows (it works for every message that has an Undo).
 - **Don't show DHCP warnings for this device** — for example when it has a DHCP reservation. See **[[Subnets and IP History]]**.
 - **Show on public status page** + a **Public name** — see **[[Public Status Page]]**.
 - **Gateway (Level 1)** — marks the root of your network hierarchy (see **[[Topology and VLANs]]**).
@@ -71,7 +69,7 @@ Names that were already in Boltarr before v0.27.0 count as yours, so nothing cha
 
 ## Analyze (AI)
 
-> 👁 **View level:** At Basic, Analyze and the Analysis tab are hidden until AI is set up (a device with earlier results keeps its tab). See **[[View Levels]]**.
+> 👁 **View level:** At Simple, Analyze and the Analysis tab are hidden until AI is set up (a device with earlier results keeps its tab). See **[[View Levels]]**.
 
 **Analyze** asks your AI model to look at the host: its ports, services and links. The answer is saved in the **Analysis** tab, with earlier runs below it. If the host's type is still **unknown**, Analyze fills it in from the AI's answer. It never changes a type that is already set. See **[[AI Assistant]]**.
 
@@ -83,7 +81,7 @@ A **⚠** next to a host's type means a **DHCP warning** — for example a serve
 
 ## Devices with two addresses (merge)
 
-> 👁 **View level:** ⇌ Merge is Advanced only. See **[[View Levels]]**.
+> 👁 **View level:** ⇌ Merge is Full only. See **[[View Levels]]**.
 
 A machine with two IPs (for example wired and Wi-Fi)? Open one and click **⇌ Merge**. Pick the other one under **Merge into it (delete)**: that entry is deleted and its connections, ports, services and aliases move to the one you keep. It then shows as one host with an extra address:
 
