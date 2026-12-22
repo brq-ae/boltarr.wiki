@@ -28,6 +28,10 @@ Click **+ Add subnet** (or click a row to edit). Fill in:
 - **CIDR** — for example `192.168.1.0/24`.
 - **Description** *(optional)* — for example `Main home network`.
 - **DHCP range** *(optional)* — the first and last address of the pool, for example `192.168.1.100` to `192.168.1.254`. Copy it from your router's DHCP settings.
+- **Lease time** *(optional; Homelab and Full views)* — how long your router lends an address to a device before it may give it to another one: 1 hour, 2 hours, 12 hours, 24 hours, 7 days, or your own number of hours. Left blank, Boltarr assumes **24 hours**.
+  - **Ask the router** asks your router the way a phone joining the Wi-Fi would, and fills the field in from its answer. Nothing is taken and nothing is saved until you press **Save**. It only works for the network Boltarr is plugged into (and needs host networking, as in the install guides); for other networks, type the time from your router's DHCP page.
+  - If **two DHCP servers** answer, Boltarr says so: usually only one device should hand out addresses (a common mistake is a Pi-hole and the router both doing it).
+  - What Boltarr uses it for: which MACs a DHCP address lists as **Also answers as**, and what it means when a different device answers at an address — see **[[Device Names and MACs]]**.
 
 ## Static, dynamic and unknown
 

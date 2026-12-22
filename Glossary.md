@@ -3,13 +3,14 @@
 *Every term Boltarr explains with an ⓘ, in one place. Tap the ⓘ after a word in the app to see the same text.*
 
 - **Access port**: A switch port that carries one VLAN only, for a single device such as a PC or a camera.
-- **AI model**: The AI that answers in Chat and Analyze, running on your own computer (like Ollama) or a service (like OpenAI or Anthropic).
+- **AI model** (Artificial Intelligence): The AI that answers in Chat and Analyze, running on your own computer (like Ollama) or a service (like OpenAI or Anthropic).
 - **API key** (Application Programming Interface): A key another app (a dashboard, a script) uses to read Boltarr's data without logging in. It can only read, never change anything.
 - **ARP** (Address Resolution Protocol): How devices on the same network find each other's MAC address from an IP address. Boltarr uses it to spot two devices on one address.
 - **CIDR** (Classless Inter-Domain Routing): The short way to write a network's range: 192.168.1.0/24 means the 254 addresses from 192.168.1.1 to .254. A smaller number after / means a bigger range.
 - **Container**: An app running inside another machine, like Plex in Docker on your NAS. With its own address it shows as its own device.
 - **Context size**: How much text the AI model can read at once, counted in tokens (about 4 letters each). Bigger lets it see more of your network but needs more memory.
 - **DHCP** (Dynamic Host Configuration Protocol): How your router hands out IP addresses automatically, so each new phone or laptop gets one without you typing anything.
+- **DHCP lease** (Dynamic Host Configuration Protocol): How long your router lends an address to a device before it may give it to another one, for example 24 hours. Boltarr uses it to tell a device that left from one that's still there.
 - **DHCP pool** (Dynamic Host Configuration Protocol): The range of addresses your router hands out automatically, for example .100 to .199. Devices outside it usually have a fixed address.
 - **DNS** (Domain Name System): Turns names like nas.lan or example.com into IP addresses. Your router or a Pi-hole usually does this for your home.
 - **Fixed (static) address**: An address that doesn't change: set on the device itself, or reserved for it in your router. Servers and printers usually have one.
