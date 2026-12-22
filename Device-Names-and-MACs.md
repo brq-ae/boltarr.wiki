@@ -72,7 +72,7 @@ A phone, tablet or laptop on DHCP gets a new address now and then, and each old 
 - the current address shows **Also seen at …** (tap one to open it);
 - each old row says **This device moved to …** and is hidden from **Hosts** and **Home**. Nothing is merged or deleted: pick **↪ Moved (old addresses)** in the Hosts filter, or search the exact address.
 
-It only does this for changing (DHCP) addresses, never for two rows that are online at the same time (a clone or a proxy), and never for routers, switches or access points (they can answer for other devices). Boltarr needs to see MAC addresses for this, so it works on the networks Boltarr is directly attached to.
+It only does this for changing (DHCP) addresses, never for two rows that are online at the same time (a clone or a proxy), and never for routers, switches or access points (they can answer for other devices). Boltarr needs to see MAC addresses for this, so it works on the networks Boltarr is directly attached to. An old row stays hidden however long the device itself is away. To get rid of old rows for good, pick **↪ Moved** in the Hosts filter, tick them and delete them: the device's current row keeps its own history.
 
 ## Short names
 
