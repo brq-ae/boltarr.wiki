@@ -72,7 +72,7 @@ A phone, tablet or laptop on DHCP gets a new address now and then, and each old 
 - the current address shows **Also seen at …** (tap one to open it);
 - each old row says **This device moved to …** and is hidden from **Hosts** and **Home**. Nothing is merged or deleted: pick **↪ Moved (old addresses)** in the Hosts filter, or search the exact address.
 
-It only does this for changing (DHCP) addresses, never for two rows that are online at the same time (a clone or a proxy), and never for routers, switches or access points (they can answer for other devices). Boltarr needs to see MAC addresses for this, so it works on the networks Boltarr is directly attached to. An old row stays hidden however long the device itself is away. To get rid of old rows for good, pick **↪ Moved** in the Hosts filter, tick them and delete them: the device's current row keeps its own history.
+Rows are matched by the MAC that answered at each address **last**: an address's older MACs belong to whoever had it before. It only does this for changing (DHCP) addresses, never for two rows that are online at the same time (a clone or a proxy), and never for routers, switches or access points (they can answer for other devices). Boltarr needs to see MAC addresses for this, so it works on the networks Boltarr is directly attached to. An old row stays hidden however long the device itself is away. To get rid of old rows for good, pick **↪ Moved** in the Hosts filter, tick them and delete them: the device's current row keeps its own history.
 
 ## Short names
 
@@ -108,6 +108,8 @@ Some machines answer for **one address with two (or more) MACs**. *New in v0.34.
 3. a tie keeps the one already shown — so it doesn't flip between scans.
 
 The others appear under it in the device panel: *"Also answers as 02:11:22:33:44:55 (made-up MAC — often a virtual interface on the same machine)"*. The maker shown is the main MAC's maker. In the API, `mac` is the main one and `other_macs` lists the rest.
+
+**On a changing (DHCP) address**, only MACs seen within a day of the address's last sighting are listed. An older one belonged to whoever had that address before, not to this device. (Fixed addresses list every MAC.)
 
 The first time a device answers with a MAC Boltarr hasn't seen for it, the Changes feed gets **one** line ("Also answers as …"). Answers switching back and forth after that stay quiet.
 
