@@ -67,7 +67,7 @@ That's a pause. Someone (or an AI card) slid the **Monitor** switch off and chos
 
 **What it means:** the rest of the scan worked. Open **⚠ N hosts couldn't be scanned** on the scan's row to see which hosts and why. Their ports are **left as they were** — they are not marked as closed.
 
-**Fix:** if it keeps happening on the same host, raise **Time limit per host** (0 = no limit), use a lighter profile for it, or check that the host isn't overloaded. See **[[Scanning]]**.
+**Fix:** since v0.46.2 a device that runs out of time gets a longer second try at the end and then a quick ports-only look, so its ports are still updated ("…updated with a quick look" is information, not an error). If a device is skipped even after the quick look, raise **Time limit per host** (0 = no limit), use a lighter profile for it, or check that the host isn't overloaded. See **[[Scanning]]**.
 
 A scan that **failed** completely shows nmap's own error in red on its row.
 

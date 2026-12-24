@@ -40,7 +40,12 @@ Build a scan from options. A live **Command preview** shows exactly the nmap com
   - **Skip discovery (`-Pn`)** — don't ping first; every address gets the port scan. Use it for devices that ignore ping. It's much slower, so Boltarr refuses it on ranges bigger than 4,096 addresses.
   - **UDP (`-sU`)** — also scan UDP ports (slower).
 - **Timing** — how fast nmap goes: **T0 — paranoid** (slowest) · **T1 — sneaky** · **T2 — polite** (gentle) · **T3 — normal** · **T4 — aggressive (default)** · **T5 — insane** (fastest). The slow speeds T0–T2 work again since v0.27.0; before that nmap refused them and the scan showed as "cancelled".
-- **Time limit per host** *(minutes; 0 = no limit, default 15)* — if one device takes longer than this, Boltarr skips it and carries on with the rest. The skipped device's ports are **left as they were**, so a slow device never shows as "all ports closed".
+- **Time limit per host** *(minutes; 0 = no limit, default 15)* — a scan works in three rounds, so a slow device never holds up the rest:
+  1. **every device gets 3 minutes** (a typical device takes about 25 seconds);
+  2. **at the end, the ones that ran out get this time limit**;
+  3. **the ones still not done get a quick ports-only look** (no version or OS detection): their open ports are saved and the software versions found earlier are kept. The Scan Log says *"took longer than … for the full look — its ports were updated with a quick look"*.
+
+  Only if even the quick look runs out of time are a device's ports **left as they were**, so a slow device never shows as "all ports closed". With a limit of 3 minutes or less, round 2 is skipped. A schedule uses the limit of the profile it runs.
 - **NSE scripts** *(optional)* — nmap script names, for example `snmp-info,http-title,ssl-cert`.
 
 Click **▶ Run scan**. Boltarr switches to the **Scan Log** so you can watch it.
